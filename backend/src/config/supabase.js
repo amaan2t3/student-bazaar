@@ -11,14 +11,24 @@ if (!globalThis.WebSocket) {
 const configuredUrl = process.env.SUPABASE_URL;
 const configuredAnonKey = process.env.SUPABASE_ANON_KEY;
 
+const isValidSupabaseUrl = (value) => {
+  if (!value || value.includes('your-project')) return false;
+
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) && Boolean(url.hostname);
+  } catch {
+    return false;
+  }
+};
+
 export const isSupabaseConfigured = Boolean(
-  configuredUrl &&
+  isValidSupabaseUrl(configuredUrl) &&
   configuredAnonKey &&
-  !configuredUrl.includes('your-project') &&
   configuredAnonKey !== 'your-anon-public-key'
 );
-const supabaseUrl = configuredUrl || 'http://127.0.0.1:54321';
-const supabaseAnonKey = configuredAnonKey || 'supabase-not-configured';
+const supabaseUrl = isSupabaseConfigured ? configuredUrl : 'http://127.0.0.1:54321';
+const supabaseAnonKey = isSupabaseConfigured ? configuredAnonKey : 'supabase-not-configured';
 
 if (!isSupabaseConfigured) {
   console.warn('[Supabase] Authentication and protected API routes are disabled until SUPABASE_URL and SUPABASE_ANON_KEY are configured.');
