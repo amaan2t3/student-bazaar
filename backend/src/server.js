@@ -1,7 +1,9 @@
+
 import express from 'express';
 import cors from 'cors';
 import morgan from 'morgan';
 import dotenv from 'dotenv';
+
 import authRoutes from './routes/authRoutes.js';
 import sellerRoutes from './routes/sellerRoutes.js';
 import projectRoutes from './routes/projectRoutes.js';
@@ -16,7 +18,11 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+// Normalize origins
 const normalizeOrigin = (origin) => {
+  if (!origin) return '';
+
   try {
     return new URL(origin.trim()).origin;
   } catch {
@@ -24,48 +30,108 @@ const normalizeOrigin = (origin) => {
   }
 };
 
+// Allowed frontend origins
 const allowedClientOrigins = new Set([
   'http://localhost:5173',
+  'http://127.0.0.1:5173',
   'https://student-bazaar-rho.vercel.app',
+
   ...(process.env.CLIENT_URL || '')
     .split(',')
     .map(normalizeOrigin)
-    .filter(Boolean)
+    .filter(Boolean),
 ]);
 
+// Check whether the origin is allowed
 const isAllowedClientOrigin = (origin) => {
-  if (allowedClientOrigins.has(normalizeOrigin(origin))) return true;
-  if (process.env.NODE_ENV === 'production') return false;
+  if (!origin) return true;
 
+  const normalizedOrigin = normalizeOrigin(origin);
+
+  if (allowedClientOrigins.has(normalizedOrigin)) {
+    return true;
+  }
+
+  // Allow localhost during development
+  if (process.env.NODE_ENV !== 'production') {
+    try {
+      const url = new URL(origin);
+
+      return (
+        url.protocol === 'http:' &&
+        ['localhost', '127.0.0.1'].includes(url.hostname)
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  // Allow Vercel preview deployments for this project
   try {
     const url = new URL(origin);
-    return url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname);
+
+    return (
+      url.protocol === 'https:' &&
+      /^student-bazaar(?:-[a-z0-9-]+)?\.vercel\.app$/i.test(url.hostname)
+    );
   } catch {
     return false;
   }
 };
 
-// Middleware
-app.use(cors({
+// CORS configuration
+const corsOptions = {
   origin: (origin, callback) => {
-    if (!origin || isAllowedClientOrigin(origin)) {
-      return callback(null, true);
+    if (isAllowedClientOrigin(origin)) {
+      return callback(null, origin || true);
     }
-    return callback(new Error(`CORS blocked origin: ${origin}`));
+
+    console.warn(`[CORS blocked]: ${origin}`);
+    return callback(null, false);
   },
-  credentials: true
-}));
+
+  credentials: true,
+
+  methods: [
+    'GET',
+    'POST',
+    'PUT',
+    'PATCH',
+    'DELETE',
+    'OPTIONS',
+  ],
+
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'apikey',
+    'X-Requested-With',
+  ],
+
+  maxAge: 86400,
+};
+
+// Middleware
+app.use(cors(corsOptions));
+
+// Explicit preflight handling
+app.options(/.*/, cors(corsOptions));
+
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(morgan('dev'));
 
-// Root and API v1 index endpoint
+// Root and API index
 app.get(['/', '/api/v1'], (req, res) => {
   res.status(200).json({
     success: true,
     message: 'studentBazaar API v1 is active and running',
-    database: isSupabaseConfigured ? 'Supabase PostgreSQL' : 'Not configured',
-    authentication: isSupabaseConfigured ? 'Supabase Auth' : 'Disabled',
+    database: isSupabaseConfigured
+      ? 'Supabase PostgreSQL'
+      : 'Not configured',
+    authentication: isSupabaseConfigured
+      ? 'Supabase Auth'
+      : 'Disabled',
     endpoints: {
       health: '/api/v1/health',
       projects: '/api/v1/projects',
@@ -75,23 +141,28 @@ app.get(['/', '/api/v1'], (req, res) => {
       customRequests: '/api/v1/custom-requests',
       contact: '/api/v1/contact',
       team: '/api/v1/team',
-      admin: '/api/v1/admin'
-    }
+      admin: '/api/v1/admin',
+    },
   });
 });
 
-// Health check endpoint
+// Health check
 app.get('/api/v1/health', (req, res) => {
   res.status(200).json({
+    success: true,
     status: 'healthy',
     service: 'studentBazaar API',
-    database: isSupabaseConfigured ? 'Supabase PostgreSQL' : 'Not configured',
-    authentication: isSupabaseConfigured ? 'Supabase Auth' : 'Disabled',
-    timestamp: new Date().toISOString()
+    database: isSupabaseConfigured
+      ? 'Supabase PostgreSQL'
+      : 'Not configured',
+    authentication: isSupabaseConfigured
+      ? 'Supabase Auth'
+      : 'Disabled',
+    timestamp: new Date().toISOString(),
   });
 });
 
-// API Routes
+// API routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/sellers', sellerRoutes);
 app.use('/api/v1/projects', projectRoutes);
@@ -101,24 +172,40 @@ app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/contact', contactRoutes);
 app.use('/api/v1/team', teamRoutes);
 
-// 404 Route Handler
-app.use('*', (req, res) => {
+// 404 handler (Express 5 compatible)
+app.use((req, res) => {
   res.status(404).json({
     success: false,
-    message: `API endpoint not found: ${req.method} ${req.originalUrl}`
+    message: `API endpoint not found: ${req.method} ${req.originalUrl}`,
   });
 });
 
-// Global Error Handler
+// Global error handler
 app.use((err, req, res, next) => {
   console.error('[Unhandled Server Error]:', err);
+
+  if (res.headersSent) {
+    return next(err);
+  }
+
   res.status(err.status || 500).json({
     success: false,
-    message: err.message || 'Internal Server Error'
+    message:
+      process.env.NODE_ENV === 'production'
+        ? 'Internal Server Error'
+        : err.message || 'Internal Server Error',
   });
 });
 
+// Start server
 app.listen(PORT, '0.0.0.0', () => {
-  console.log(`🚀 studentBazaar Express Backend running on http://localhost:${PORT}`);
-  console.log(`📡 Supabase: ${isSupabaseConfigured ? 'Configured' : 'Not configured; protected routes disabled'}`);
+  console.log(
+    `🚀 studentBazaar backend running on port ${PORT}`
+  );
+
+  console.log(
+    `📡 Supabase: ${
+      isSupabaseConfigured ? 'Configured' : 'Not configured'
+    }`
+  );
 });
