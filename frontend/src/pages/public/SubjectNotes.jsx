@@ -1,17 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  BookOpen,
-  Search,
-  ChevronDown,
-  FileText,
-  Download,
-  Filter,
-  RefreshCw,
-  ExternalLink,
-  BookMarked,
-  GraduationCap,
-  Layers
-} from 'lucide-react';
+
 import noteService from '../../services/noteService';
 import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE } from '../../data/academicData';
 import Badge from '../../components/common/Badge';
@@ -98,7 +86,7 @@ export const SubjectNotes = () => {
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <BookMarked className="w-5 h-5 text-[#C89D42]" />
+
                 <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">Academic Resource Library</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Subject Notes</h1>
@@ -107,7 +95,7 @@ export const SubjectNotes = () => {
               </p>
             </div>
             <div className="flex items-center gap-2 text-sm text-slate-500">
-              <GraduationCap className="w-4 h-4" />
+
               <span>{loading ? '—' : notes.length} notes available</span>
             </div>
           </div>
@@ -120,7 +108,7 @@ export const SubjectNotes = () => {
           <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
             {/* Search */}
             <div className="relative flex-1 min-w-0 max-w-xs">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+
               <input
                 type="text"
                 value={search}
@@ -138,7 +126,7 @@ export const SubjectNotes = () => {
                     <option key={d.id} value={d.id}>{d.name}</option>
                   ))}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+
               </div>
 
               {/* Semester */}
@@ -147,7 +135,7 @@ export const SubjectNotes = () => {
                   <option value="">All Semesters</option>
                   {SEMESTERS.map(s => <option key={s} value={s}>Semester {s}</option>)}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+
               </div>
 
               {/* Subject */}
@@ -156,7 +144,7 @@ export const SubjectNotes = () => {
                   <option value="">All Subjects</option>
                   {availableSubjects.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+
               </div>
 
               {hasFilters && (
@@ -164,7 +152,7 @@ export const SubjectNotes = () => {
                   onClick={resetFilters}
                   className="h-9 px-3 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors inline-flex items-center gap-1.5"
                 >
-                  <RefreshCw className="w-3 h-3" /> Reset
+                   Reset
                 </button>
               )}
             </div>
@@ -176,13 +164,13 @@ export const SubjectNotes = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-24 lg:pb-8">
         {loading ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3">
-            <RefreshCw className="w-6 h-6 text-slate-400 animate-spin" />
+
             <p className="text-sm text-slate-500">Loading notes…</p>
           </div>
         ) : error ? (
           <div className="flex flex-col items-center justify-center py-24 gap-3">
             <div className="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-red-400" />
+
             </div>
             <p className="text-sm font-medium text-slate-700">{error}</p>
             <button onClick={fetchNotes} className="text-xs text-slate-500 hover:text-slate-700 underline underline-offset-2">Try again</button>
@@ -190,7 +178,7 @@ export const SubjectNotes = () => {
         ) : notes.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-24 gap-4">
             <div className="w-14 h-14 rounded-full bg-slate-100 flex items-center justify-center">
-              <BookOpen className="w-7 h-7 text-slate-400" />
+
             </div>
             <div className="text-center">
               <p className="text-sm font-semibold text-slate-700">No notes found</p>
@@ -207,7 +195,7 @@ export const SubjectNotes = () => {
                 {/* Degree header */}
                 <div className="flex items-center gap-3 mb-5">
                   <div className="flex items-center gap-2">
-                    <Layers className="w-4 h-4 text-[#C89D42]" />
+
                     <h2 className="text-base font-bold text-slate-900">{degree}</h2>
                   </div>
                   <div className="flex-1 h-px bg-slate-200" />
@@ -227,7 +215,7 @@ export const SubjectNotes = () => {
                             {/* Subject label */}
                             <div className="px-4 py-3 border-b border-slate-100 bg-slate-50 flex items-center justify-between">
                               <div className="flex items-center gap-2">
-                                <BookOpen className="w-3.5 h-3.5 text-slate-500" />
+
                                 <span className="text-sm font-semibold text-slate-700">{subject}</span>
                               </div>
                               <Badge variant="default" size="sm">{subjectNotes.length} {subjectNotes.length === 1 ? 'note' : 'notes'}</Badge>
@@ -239,7 +227,7 @@ export const SubjectNotes = () => {
                                 <div key={note.id} className="px-4 py-3">
                                   <div className="flex items-start justify-between gap-3">
                                     <div className="flex items-start gap-3 min-w-0 flex-1">
-                                      <FileText className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
+
                                       <div className="min-w-0">
                                         <button
                                           className="text-sm font-medium text-slate-800 hover:text-slate-900 text-left leading-snug"
@@ -274,7 +262,7 @@ export const SubjectNotes = () => {
                                         rel="noopener noreferrer"
                                         className="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-md transition-colors"
                                       >
-                                        <Download className="w-3 h-3" />
+
                                         Download
                                       </a>
                                     )}

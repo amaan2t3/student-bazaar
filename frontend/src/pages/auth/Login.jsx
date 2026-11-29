@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Code2, Lock, Mail, ArrowRight, AlertCircle, CheckCircle2 } from 'lucide-react';
+
 import { useAuth } from '../../context/AuthContext';
 import Button from '../../components/common/Button';
 import  image  from '../../../src/assets/Logo-Icon.png';
@@ -80,7 +80,7 @@ export const Login = () => {
   return (
     <div className="min-h-[80vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-6 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
-        
+
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-xl  flex items-center justify-center mx-auto shadow-md shadow-emerald-600/20">
@@ -97,13 +97,13 @@ export const Login = () => {
         {/* Error Alert */}
         {(localError || authError) && (
           <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+
             <span>{localError || authError}</span>
           </div>
         )}
         {resetMessage && (
           <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-700 flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
+
             <span>{resetMessage}</span>
           </div>
         )}
@@ -184,7 +184,6 @@ export const Login = () => {
             size="md"
             isLoading={loading}
             className="w-full shadow-md"
-            rightIcon={<ArrowRight className="w-4 h-4" />}
           >
             Sign In to Account
           </Button>

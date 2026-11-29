@@ -16,15 +16,25 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
-const allowedClientOrigins = new Set(
-  (process.env.CLIENT_URL || 'http://localhost:5173')
+const normalizeOrigin = (origin) => {
+  try {
+    return new URL(origin.trim()).origin;
+  } catch {
+    return '';
+  }
+};
+
+const allowedClientOrigins = new Set([
+  'http://localhost:5173',
+  'https://student-bazaar-rho.vercel.app',
+  ...(process.env.CLIENT_URL || '')
     .split(',')
-    .map((origin) => origin.trim())
+    .map(normalizeOrigin)
     .filter(Boolean)
-);
+]);
 
 const isAllowedClientOrigin = (origin) => {
-  if (allowedClientOrigins.has(origin)) return true;
+  if (allowedClientOrigins.has(normalizeOrigin(origin))) return true;
   if (process.env.NODE_ENV === 'production') return false;
 
   try {

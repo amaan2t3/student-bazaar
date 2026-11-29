@@ -521,6 +521,18 @@
     "ast_hash": "2e97ad397f8b781edfab1206d75802ef",
     "semantic_hash": ""
   },
+  ".codex/hooks.json": {
+    "mtime": 1795970139.6196315,
+    "seen": 1795970158.161381,
+    "ast_hash": "fb827706cde530ead25e6f0378120f9a",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1795970139.619347,
+    "seen": 1795970158.164835,
+    "ast_hash": "9c9200425215c39e62e5f02c4a881233",
+    "semantic_hash": ""
+  },
   "backend/package-lock.json": {
     "mtime": 1795274075.3705182,
     "seen": 1795338638.1350393,

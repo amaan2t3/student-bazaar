@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Heart, FileCode2, Database, FileText, ShoppingCart, PackageOpen, ArrowUpRight } from 'lucide-react';
+
 import { useCart } from '../../context/CartContext';
 
 export const ProjectCard = ({ project }) => {
@@ -21,7 +21,7 @@ export const ProjectCard = ({ project }) => {
           />
         ) : (
           <div className="flex h-full items-center justify-center text-slate-400 bg-slate-50" aria-label="No project image">
-            <PackageOpen className="h-9 w-9 stroke-1 text-slate-300" />
+
           </div>
         )}
 
@@ -42,14 +42,14 @@ export const ProjectCard = ({ project }) => {
             toggleWishlist(project.id);
           }}
           className={`absolute top-2.5 right-2.5 p-1.5 rounded-md transition-colors ${
-            wishlisted 
-              ? 'bg-rose-50 text-rose-600 border border-rose-200' 
+            wishlisted
+              ? 'bg-rose-50 text-rose-600 border border-rose-200'
               : 'bg-white/90 text-slate-500 hover:text-rose-600 hover:bg-white border border-slate-200/80 shadow-xs'
           }`}
           title={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
         >
-          <Heart className={`w-3.5 h-3.5 ${wishlisted ? 'fill-current' : ''}`} />
+
         </button>
       </div>
 
@@ -62,7 +62,7 @@ export const ProjectCard = ({ project }) => {
               {project.subject}
             </span>
             <div className="flex items-center gap-1 text-amber-700 font-medium text-xs">
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+
               <span>{project.rating?.toFixed(1) || '5.0'}</span>
               <span className="text-slate-400 font-normal">({project.reviewsCount || 0})</span>
             </div>
@@ -83,13 +83,13 @@ export const ProjectCard = ({ project }) => {
           {/* Included Deliverables Row */}
           <div className="pt-2 flex items-center gap-2 text-[11px] text-slate-500">
             <span className="inline-flex items-center gap-1 bg-slate-50 border border-slate-200/60 rounded px-1.5 py-0.5">
-              <FileCode2 className="w-3 h-3 text-slate-400" /> Code
+               Code
             </span>
             <span className="inline-flex items-center gap-1 bg-slate-50 border border-slate-200/60 rounded px-1.5 py-0.5">
-              <Database className="w-3 h-3 text-slate-400" /> SQL
+               SQL
             </span>
             <span className="inline-flex items-center gap-1 bg-slate-50 border border-slate-200/60 rounded px-1.5 py-0.5">
-              <FileText className="w-3 h-3 text-slate-400" /> SRS
+               SRS
             </span>
           </div>
 
@@ -121,14 +121,14 @@ export const ProjectCard = ({ project }) => {
             <button
               onClick={() => addToCart(project)}
               className={`p-1.5 rounded-md transition-colors border ${
-                inCart 
-                  ? 'bg-emerald-50 text-emerald-700 border-emerald-300' 
+                inCart
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-300'
                   : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-slate-900'
               }`}
               title={inCart ? 'In cart' : 'Add to cart'}
               aria-label={inCart ? 'Item in cart' : 'Add to cart'}
             >
-              <ShoppingCart className="w-3.5 h-3.5" />
+
             </button>
 
             <Link
@@ -136,7 +136,7 @@ export const ProjectCard = ({ project }) => {
               className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-medium transition-colors shadow-xs"
             >
               <span>Details</span>
-              <ArrowUpRight className="w-3 h-3" />
+
             </Link>
           </div>
         </div>

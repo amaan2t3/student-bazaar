@@ -1,18 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  ShieldCheck, 
-  CheckCircle2, 
-  UploadCloud, 
-  Github, 
-  Globe, 
-  Code2, 
-  Clock, 
-  AlertCircle, 
-  Sparkles,
-  ArrowRight,
-  GraduationCap
-} from 'lucide-react';
+
 import { useAuth } from '../../context/AuthContext';
 import sellerService from '../../services/sellerService';
 import Button from '../../components/common/Button';
@@ -58,9 +46,9 @@ export const BecomeSeller = () => {
   }, [user]);
 
   const toggleSpecialization = (tech) => {
-    setSpecializations(prev => 
-      prev.includes(tech) 
-        ? prev.filter(t => t !== tech) 
+    setSpecializations(prev =>
+      prev.includes(tech)
+        ? prev.filter(t => t !== tech)
         : [...prev, tech]
     );
   };
@@ -137,7 +125,7 @@ export const BecomeSeller = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      
+
       {/* Header Banner */}
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft/30 text-navy text-xs font-semibold">
@@ -155,7 +143,7 @@ export const BecomeSeller = () => {
       {existingApp && existingApp.status === 'pending' && (
         <div className="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-amber-900 space-y-3 shadow-sm">
           <div className="flex items-center gap-2 font-bold text-base text-amber-800">
-            <Clock className="w-5 h-5 text-amber-600" />
+
             <span>Your Seller Application is Under Review</span>
           </div>
           <p className="text-xs sm:text-sm text-amber-800/90 leading-relaxed">
@@ -172,17 +160,17 @@ export const BecomeSeller = () => {
       {/* Application Form */}
       {(!existingApp || existingApp.status === 'rejected') && (
         <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-          
+
           {error && (
             <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+
               <span>{error}</span>
             </div>
           )}
 
           {success && (
             <div className="p-3.5 bg-ivory border border-gold-soft rounded-xl text-xs text-navy flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 shrink-0 text-gold" />
+
               <span>{success}</span>
             </div>
           )}
@@ -264,8 +252,8 @@ export const BecomeSeller = () => {
                     type="button"
                     onClick={() => toggleSpecialization(tech)}
                     className={`text-xs px-3 py-1.5 rounded-lg border transition-all ${
-                      selected 
-                        ? 'bg-gold text-white border-gold font-semibold shadow-sm' 
+                      selected
+                        ? 'bg-gold text-white border-gold font-semibold shadow-sm'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
@@ -296,7 +284,7 @@ export const BecomeSeller = () => {
               5. University Student ID Card Verification <span className="text-red-500">*</span>
             </label>
             <div className="border-2 border-dashed border-slate-200 hover:border-gold rounded-xl p-4 text-center bg-slate-50 hover:bg-ivory/20 transition-all cursor-pointer relative">
-              <UploadCloud className="w-8 h-8 text-slate-400 mx-auto mb-1" />
+
               <div className="text-xs text-slate-700 font-medium">
                 <span className="text-navy-mid font-semibold">{idCardFile}</span> (Attached for verification)
               </div>

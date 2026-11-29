@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Sparkles, 
-  UploadCloud, 
-  ShieldCheck, 
-  CheckCircle2, 
-  AlertCircle,
-} from 'lucide-react';
+
 import { useAuth } from '../../context/AuthContext';
 import customRequestService from '../../services/customRequestService';
 import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE, getUniversityPricingTier } from '../../data/academicData';
@@ -108,7 +102,7 @@ export const CustomProjectRequest = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      
+
       {/* Header */}
       <div className="text-center max-w-2xl mx-auto space-y-3 mb-8">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft/30 text-navy text-xs font-semibold">
@@ -126,7 +120,7 @@ export const CustomProjectRequest = () => {
         /* Submission Success Card */
         <div className="bg-white rounded-2xl border border-gold-soft p-8 sm:p-10 shadow-lg text-center space-y-5 animate-in fade-in">
           <div className="w-16 h-16 rounded-full bg-gold-soft/30 text-navy-mid flex items-center justify-center mx-auto">
-            <CheckCircle2 className="w-9 h-9" />
+
           </div>
 
           <div className="space-y-1">
@@ -182,10 +176,10 @@ export const CustomProjectRequest = () => {
       ) : (
         /* The Form */
         <form onSubmit={handleSubmit} className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-          
+
           {error && (
             <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 shrink-0" />
+
               <span>{error}</span>
             </div>
           )}
@@ -348,7 +342,7 @@ export const CustomProjectRequest = () => {
                 onChange={handleFileUpload}
                 className="absolute inset-0 opacity-0 cursor-pointer"
               />
-              <UploadCloud className="w-8 h-8 text-slate-400 mx-auto mb-1" />
+
               <div className="text-xs text-slate-700 font-medium">
                 {attachmentName ? (
                   <span className="text-navy-mid font-semibold">{attachmentName} (Attached)</span>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Loader2 } from 'lucide-react';
+
 
 export const Button = ({
   children,
@@ -40,7 +40,10 @@ export const Button = ({
       {...props}
     >
       {isLoading ? (
-        <Loader2 className="w-4 h-4 animate-spin text-current" />
+        <span
+          aria-hidden="true"
+          className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-r-transparent"
+        />
       ) : (
         leftIcon && <span className="shrink-0">{leftIcon}</span>
       )}

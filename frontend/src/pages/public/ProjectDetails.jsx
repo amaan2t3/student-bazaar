@@ -1,24 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { 
-  Star, 
-  Heart, 
-  CheckCircle2, 
-  FileText, 
-  Database, 
-  Code2, 
-  ShieldCheck, 
-  Download, 
-  Terminal, 
-  UserCircle, 
-  Award, 
-  Clock, 
-  ArrowLeft,
-  Share2,
-  Sparkles,
-  HelpCircle,
-  MessageSquare
-} from 'lucide-react';
+
 import { useCart } from '../../context/CartContext';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
@@ -89,7 +71,7 @@ export const ProjectDetails = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      
+
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-2 text-xs text-slate-500">
         <Link to="/" className="hover:text-gold transition-colors">Home</Link>
@@ -103,10 +85,10 @@ export const ProjectDetails = () => {
 
       {/* Main Grid: 2 Columns */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
+
         {/* LEFT COLUMN: 7 to 8 Columns (Project Media & Detailed Tabs) */}
         <div className="lg:col-span-8 space-y-6">
-          
+
           {/* Header Title & Academic Metadata */}
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
@@ -127,7 +109,7 @@ export const ProjectDetails = () => {
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-slate-600 pt-1">
               <div className="flex items-center gap-1 text-amber-600 font-bold">
-                <Star className="w-4 h-4 fill-current" />
+
                 <span>{project.rating.toFixed(1)}</span>
                 <span className="text-slate-400 font-normal">({project.reviewsCount} ratings)</span>
               </div>
@@ -222,7 +204,7 @@ export const ProjectDetails = () => {
 
             {/* TAB PANELS */}
             <div className="p-6 text-sm text-slate-700 leading-relaxed">
-              
+
               {/* Tab 1: Overview */}
               {activeTab === 'overview' && (
                 <div className="space-y-6">
@@ -246,7 +228,7 @@ export const ProjectDetails = () => {
 
                   <div className="bg-ivory rounded-xl p-4 border border-gold-soft text-xs text-emerald-900 space-y-1">
                     <div className="font-bold flex items-center gap-1.5 text-navy">
-                      <ShieldCheck className="w-4 h-4 text-gold" />
+
                       Academic Defense Ready
                     </div>
                     <p className="text-navy/90 leading-relaxed">
@@ -265,7 +247,7 @@ export const ProjectDetails = () => {
                   <div className="space-y-2.5">
                     {project.packageIncludes.map((item, idx) => (
                       <div key={idx} className="flex items-center gap-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
-                        <CheckCircle2 className="w-5 h-5 text-gold shrink-0" />
+
                         <span className="text-xs sm:text-sm font-medium text-slate-800">{item.name}</span>
                         <span className="ml-auto text-[10px] bg-gold-soft/30 text-navy px-2 py-0.5 rounded font-semibold">
                           VERIFIED
@@ -284,7 +266,7 @@ export const ProjectDetails = () => {
                     <ul className="space-y-2 text-xs sm:text-sm">
                       {project.systemRequirements.map((req, idx) => (
                         <li key={idx} className="flex items-center gap-2 text-slate-600">
-                          <Terminal className="w-4 h-4 text-gold shrink-0" />
+
                           <span>{req}</span>
                         </li>
                       ))}
@@ -324,7 +306,7 @@ export const ProjectDetails = () => {
 
         {/* RIGHT COLUMN: 4 to 5 Columns (Sticky Purchase & Seller Card) */}
         <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
-          
+
           {/* Purchase Card */}
           <div className="bg-white rounded-lg border border-slate-200/90 p-5 shadow-subtle space-y-4">
             <div>
@@ -344,7 +326,6 @@ export const ProjectDetails = () => {
                 size="md"
                 onClick={handleInstantBuy}
                 className="w-full text-xs font-semibold shadow-xs"
-                leftIcon={<Download className="w-4 h-4" />}
               >
                 Buy Now &bull; Instant Download
               </Button>
@@ -364,7 +345,7 @@ export const ProjectDetails = () => {
                   onClick={() => toggleWishlist(project.id)}
                   className={`w-full text-xs ${wishlisted ? 'text-rose-600' : ''}`}
                 >
-                  <Heart className={`w-3.5 h-3.5 mr-1.5 ${wishlisted ? 'fill-current' : ''}`} />
+
                   {wishlisted ? 'Saved' : 'Wishlist'}
                 </Button>
               </div>
@@ -373,15 +354,15 @@ export const ProjectDetails = () => {
             {/* Guarantees List */}
             <div className="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-600">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+
                 <span>Instant signed secure download link</span>
               </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+
                 <span>Zero broken dependencies guarantee</span>
               </div>
               <div className="flex items-center gap-2">
-                <FileText className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+
                 <span>Editable SRS Word / PDF document</span>
               </div>
             </div>
@@ -403,7 +384,7 @@ export const ProjectDetails = () => {
                 <h5 className="font-semibold text-slate-900 text-xs">{project.seller.name}</h5>
                 <p className="text-[11px] text-slate-500 font-medium">{project.seller.university}</p>
                 <div className="flex items-center gap-1 text-[11px] text-amber-700 font-medium mt-0.5">
-                  <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+
                   <span>{project.seller.rating.toFixed(2)}</span>
                   <span className="text-slate-400 font-normal">({project.seller.salesCount} sold)</span>
                 </div>
@@ -418,7 +399,6 @@ export const ProjectDetails = () => {
               variant="outline"
               size="sm"
               className="w-full text-xs"
-              leftIcon={<MessageSquare className="w-3.5 h-3.5" />}
               onClick={() => alert(`Pre-order inquiry chat modal with ${project.seller.name} will open here.`)}
             >
               Message Creator

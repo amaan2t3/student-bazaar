@@ -1,17 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Settings,
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Globe,
-  Save,
-  CheckCircle2,
-  AlertCircle,
-  RefreshCw,
-  ExternalLink
-} from 'lucide-react';
+
 import contactService from '../../services/contactService';
 import Button from '../../components/common/Button';
 
@@ -110,7 +98,7 @@ export const ContactSettings = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 text-gold-soft text-xs font-semibold mb-1">
-            <Settings className="w-3.5 h-3.5" />
+
             <span>Page Content &amp; Channels</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -129,14 +117,14 @@ export const ContactSettings = () => {
             className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 shadow-sm"
           >
             <span>View Public /contact</span>
-            <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+
           </a>
           <button
             onClick={fetchSettings}
             className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm"
             title="Refresh"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+
           </button>
         </div>
       </div>
@@ -144,7 +132,7 @@ export const ContactSettings = () => {
       {actionSuccess && (
         <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs sm:text-sm text-emerald-800 flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+
             <span>{actionSuccess}</span>
           </div>
           <button onClick={() => setActionSuccess('')} className="text-emerald-600 hover:text-emerald-900">&times;</button>
@@ -153,7 +141,7 @@ export const ContactSettings = () => {
       {actionError && (
         <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-xs sm:text-sm text-red-800 flex items-center justify-between shadow-sm">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+
             <span>{actionError}</span>
           </div>
           <button onClick={() => setActionError('')} className="text-red-600 hover:text-red-900">&times;</button>
@@ -215,7 +203,7 @@ export const ContactSettings = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-slate-400" />
+
                   Primary Support Email
                 </label>
                 <input
@@ -231,7 +219,7 @@ export const ContactSettings = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-slate-400" />
+
                   Phone / WhatsApp Support
                 </label>
                 <input
@@ -248,7 +236,7 @@ export const ContactSettings = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-slate-400" />
+
                 Physical Campus Hub / Address
               </label>
               <input
@@ -265,7 +253,7 @@ export const ContactSettings = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-slate-400" />
+
                   Operating Hours
                 </label>
                 <input
@@ -299,7 +287,7 @@ export const ContactSettings = () => {
           {/* Section 3: Social Links */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-4">
             <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-              <Globe className="w-4 h-4 text-slate-400" />
+
               3. Social Network Links
             </h3>
 
@@ -369,7 +357,7 @@ export const ContactSettings = () => {
               disabled={saving}
               className="px-8 py-3.5 font-bold flex items-center gap-2 rounded-2xl shadow-md text-sm"
             >
-              <Save className="w-4 h-4" />
+
               {saving ? 'Saving Changes...' : 'Save & Publish Contact Settings'}
             </Button>
           </div>

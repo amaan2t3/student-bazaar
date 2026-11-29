@@ -1,20 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Download, 
-  ShieldCheck, 
-  Clock, 
-  CheckCircle2, 
-  FileCode2, 
-  Database, 
-  FileText, 
-  Terminal, 
-  ShoppingBag, 
-  ExternalLink,
-  AlertCircle,
-  Copy,
-  Sparkles
-} from 'lucide-react';
+
 import { useAuth } from '../../context/AuthContext';
 import orderService from '../../services/orderService';
 import Button from '../../components/common/Button';
@@ -25,7 +11,7 @@ export const MyDownloads = () => {
   const [purchases, setPurchases] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  
+
   // Active signed URL vault states: { [projectId]: { signedUrl, expiresAt, secondsRemaining } }
   const [activeTokens, setActiveTokens] = useState({});
   const [generatingForId, setGeneratingForId] = useState(null);
@@ -100,7 +86,7 @@ export const MyDownloads = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
@@ -129,7 +115,7 @@ export const MyDownloads = () => {
         <div className="p-12 text-center text-xs text-slate-400">Loading your purchased packages...</div>
       ) : purchases.length === 0 ? (
         <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center max-w-md mx-auto space-y-4">
-          <ShoppingBag className="w-12 h-12 text-slate-400 mx-auto" />
+
           <h3 className="font-bold text-slate-900 text-base">No purchased projects yet</h3>
           <p className="text-xs text-slate-500">
             Explore our curated catalog to purchase semester projects with complete IEEE documentation.
@@ -148,7 +134,7 @@ export const MyDownloads = () => {
             const activeToken = activeTokens[projectId];
 
             return (
-              <div 
+              <div
                 key={order.id}
                 className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:border-slate-300 transition-all flex flex-col lg:flex-row items-start justify-between gap-6"
               >
@@ -179,19 +165,19 @@ export const MyDownloads = () => {
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-700">
                       <div className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />
+
                         <span>Runnable Source Code (.zip)</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />
+
                         <span>Database Script (.sql / schema)</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />
+
                         <span>Complete SRS Documentation (PDF)</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />
+
                         <span>Viva Defense Presentation Slides</span>
                       </div>
                     </div>
@@ -202,7 +188,7 @@ export const MyDownloads = () => {
                     <div className="bg-ivory border border-emerald-300 p-4 rounded-xl text-xs space-y-2 animate-in fade-in">
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-navy flex items-center gap-1.5">
-                          <Clock className="w-4 h-4 text-navy-mid animate-pulse" />
+
                           <span>Signed Token Active: {formatTimer(activeToken.secondsRemaining)}</span>
                         </span>
                         <span className="text-[10px] text-navy-mid font-medium">Auto-expires for security</span>
@@ -220,7 +206,7 @@ export const MyDownloads = () => {
                           }}
                           className="px-3 py-1.5 bg-gold hover:bg-navy-mid text-white rounded-lg font-semibold text-xs inline-flex items-center gap-1.5 shadow-sm"
                         >
-                          <Download className="w-3.5 h-3.5" />
+
                           <span>Save Archive to Disk (.zip)</span>
                         </a>
                       </div>
@@ -236,13 +222,12 @@ export const MyDownloads = () => {
                     isLoading={generatingForId === projectId}
                     onClick={() => handleGenerateSignedUrl(projectId, proj.title)}
                     className="w-full sm:w-auto shadow-md text-xs sm:text-sm"
-                    leftIcon={<Download className="w-4 h-4" />}
                   >
                     {activeToken ? 'Regenerate Signed Token' : 'Generate Secure Download Link'}
                   </Button>
 
                   <Link to={`/project/${proj.slug}`} target="_blank" className="w-full sm:w-auto">
-                    <Button variant="outline" size="sm" className="w-full text-xs" rightIcon={<ExternalLink className="w-3 h-3" />}>
+                    <Button variant="outline" size="sm" className="w-full text-xs">
                       View Setup Guide
                     </Button>
                   </Link>

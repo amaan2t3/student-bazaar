@@ -1,62 +1,44 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  AlertCircle,
-  ArrowRight,
-  ClipboardCheck,
-  FolderCheck,
-  FolderPlus,
-  ShieldCheck,
-  UserCheck,
-  MessageSquare,
-  Users,
-  Settings
-} from 'lucide-react';
+
 import adminService from '../../services/adminService';
 
 const adminSections = [
   {
     title: 'Manage Ready-Made Projects',
     description: 'Review listings, publish seller projects, and manage the ready-made catalog.',
-    to: '/admin/projects',
-    icon: FolderCheck
+    to: '/admin/projects'
   },
   {
     title: 'Add Ready-Made Project',
     description: 'Create and publish a project directly from the admin panel.',
-    to: '/admin/projects/new',
-    icon: FolderPlus
+    to: '/admin/projects/new'
   },
   {
     title: 'Buyer Custom Requests',
     description: 'Review requests and approve them for seller bidding or reject them.',
-    to: '/admin/custom-requests',
-    icon: ClipboardCheck
+    to: '/admin/custom-requests'
   },
   {
     title: 'Seller Applications',
     description: 'Verify seller credentials and approve or reject applications.',
-    to: '/admin/seller-applications',
-    icon: UserCheck
+    to: '/admin/seller-applications'
   },
   {
     title: 'Contact Messages & Inquiries',
     description: 'Read and respond to inquiries submitted by students and buyers from the Contact page.',
     to: '/admin/contact-messages',
-    icon: MessageSquare,
     badgeKey: 'unread_contact_messages'
   },
   {
     title: 'Manage Our Team',
     description: 'Add, edit, reorder, or remove team members and campus leads displayed on Our Team page.',
-    to: '/admin/team',
-    icon: Users
+    to: '/admin/team'
   },
   {
     title: 'Contact Page Settings',
     description: 'Update support email, phone numbers, university hub address, and operating hours.',
-    to: '/admin/contact-settings',
-    icon: Settings
+    to: '/admin/contact-settings'
   }
 ];
 
@@ -89,7 +71,7 @@ export const AdminDashboard = () => {
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <header className="pb-4 border-b border-slate-200">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-gold-soft text-xs font-semibold mb-2">
-          <ShieldCheck className="w-3.5 h-3.5" />
+
           Admin Control Panel
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Administration Dashboard</h1>
@@ -98,7 +80,7 @@ export const AdminDashboard = () => {
 
       {statsError && (
         <div role="alert" className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0" />
+
           {statsError}
         </div>
       )}
@@ -141,7 +123,7 @@ export const AdminDashboard = () => {
       </section>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4" aria-label="Admin tools">
-        {adminSections.map(({ title, description, to, icon: Icon, badgeKey }) => {
+        {adminSections.map(({ title, description, to, badgeKey }) => {
           const badgeVal = badgeKey && totals ? totals[badgeKey] : null;
 
           return (
@@ -153,7 +135,7 @@ export const AdminDashboard = () => {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div className="w-11 h-11 rounded-xl bg-ivory text-navy flex items-center justify-center">
-                    <Icon className="w-5 h-5" />
+
                   </div>
                   {badgeVal > 0 && (
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white">
@@ -165,7 +147,7 @@ export const AdminDashboard = () => {
                 <p className="text-sm text-slate-500 mt-2 min-h-10">{description}</p>
               </div>
               <span className="inline-flex items-center gap-1 text-sm font-semibold text-navy-mid mt-4">
-                Open <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                Open
               </span>
             </Link>
           );

@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams, Link } from 'react-router-dom';
-import { Search, PackageOpen, Sparkles, AlertCircle } from 'lucide-react';
+
 import ProjectCard from '../../components/cards/ProjectCard';
 import AcademicFilterBar from '../../components/filters/AcademicFilterBar';
 import Button from '../../components/common/Button';
@@ -95,7 +95,7 @@ export const BrowseProjects = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
-      
+
       {/* Top Header & Context */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
@@ -156,7 +156,7 @@ export const BrowseProjects = () => {
         </div>
       ) : loadError ? (
         <div role="alert" className="mx-auto my-8 max-w-xl rounded-lg border border-rose-200 bg-rose-50 p-6 text-center space-y-3">
-          <AlertCircle className="mx-auto h-7 w-7 text-rose-600" />
+
           <p className="text-xs sm:text-sm text-rose-700">{loadError}</p>
           <Button variant="outline" size="sm" onClick={loadProjects}>
             Try Again
@@ -172,7 +172,7 @@ export const BrowseProjects = () => {
         /* Empty State with Custom Request CTA */
         <div className="bg-white rounded-lg border border-slate-200 p-8 sm:p-12 text-center max-w-xl mx-auto space-y-4 my-8 shadow-subtle">
           <div className="w-12 h-12 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center mx-auto border border-slate-200">
-            <PackageOpen className="w-6 h-6 stroke-1" />
+
           </div>
           <h3 className="text-base font-bold text-slate-900">
             No projects matched your exact criteria

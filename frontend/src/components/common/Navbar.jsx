@@ -1,27 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import logo from '../../assets/Logo-Icon.png';
-import {
-  Search,
-  ShoppingCart,
-  Menu,
-  X,
-  LogOut,
-  ChevronDown,
-  ShieldCheck,
-  FolderCheck,
-  ClipboardCheck,
-  UserCheck,
-  MessageSquare,
-  Users,
-  Settings,
-  PlusCircle,
-  DownloadCloud,
-  Layers,
-  HelpCircle,
-  Mail,
-  Shield
-} from 'lucide-react';
+
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import Button from './Button';
@@ -96,7 +76,7 @@ export const Navbar = () => {
       {/* ── 2. Main Standard-Height Navigation Bar ── */}
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20 gap-4">
-          
+
           {/* Left: Brand Logo & Desktop Nav Links */}
           <div className="flex items-center gap-6 xl:gap-8 min-w-0">
             <Link
@@ -134,7 +114,7 @@ export const Navbar = () => {
                 <>
                   <NavLink to="/browse" className={navLinkClass}>Browse Projects</NavLink>
                   <NavLink to="/custom-request" className={navLinkClass}>Custom Request</NavLink>
-                  
+
                   {role === 'seller' ? (
                     <>
                       <NavLink to="/seller/my-projects" className={navLinkClass}>My Projects</NavLink>
@@ -177,7 +157,7 @@ export const Navbar = () => {
                   placeholder="Search projects..."
                   className="w-full pl-8 pr-6 py-1.5 text-xs xl:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-slate-400 rounded-lg placeholder:text-slate-400 focus:outline-none transition-all"
                 />
-                <Search className="w-4 h-4 text-slate-400 absolute left-2.5 top-2 xl:top-2.5 pointer-events-none" />
+
                 <div className="absolute right-2 top-1.5 xl:top-2 flex items-center pointer-events-none text-[10px] text-slate-400 bg-white border border-slate-200 rounded px-1.5 py-0.5">
                   /
                 </div>
@@ -191,7 +171,7 @@ export const Navbar = () => {
                 title="Cart &amp; Orders"
                 aria-label="View shopping cart"
               >
-                <ShoppingCart className="w-5 h-5" />
+
                 {cartCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center bg-slate-900 text-white shadow-xs">
                     {cartCount}
@@ -220,7 +200,7 @@ export const Navbar = () => {
                     alt="User Avatar"
                     className="w-9 h-9 rounded-full object-cover border border-slate-200"
                   />
-                  <ChevronDown className="w-4 h-4 text-slate-400" />
+
                 </button>
 
                 {userDropdownOpen && (
@@ -243,7 +223,7 @@ export const Navbar = () => {
                              <span>Inquiries Inbox</span>
                           </Link>
                           <Link to="/admin/team" className="px-4 py-2 hover:bg-slate-50 flex items-center gap-2.5 text-slate-700">
-                            <Users className="w-4 h-4 text-slate-400" />
+
                             <span>Manage Team</span>
                           </Link>
                         </>
@@ -291,7 +271,7 @@ export const Navbar = () => {
               className="lg:hidden p-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors focus:outline-none"
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileMenuOpen ? 'Close' : 'Menu'}
             </button>
           </div>
 
@@ -315,31 +295,31 @@ export const Navbar = () => {
             <div className="space-y-1">
               {(role === 'admin'
                 ? [
-                    { to: '/admin/dashboard', label: 'Control Panel', icon: ShieldCheck },
-                    { to: '/admin/projects', label: 'Projects Moderation', icon: FolderCheck },
-                    { to: '/admin/custom-requests', label: 'Buyer Requests', icon: ClipboardCheck },
-                    { to: '/admin/seller-applications', label: 'Seller Applications', icon: UserCheck },
-                    { to: '/admin/contact-messages', label: 'Contact Messages', icon: MessageSquare },
-                    { to: '/admin/team', label: 'Our Team', icon: Users },
-                    { to: '/admin/contact-settings', label: 'Contact Settings', icon: Settings }
+                    { to: '/admin/dashboard', label: 'Control Panel' },
+                    { to: '/admin/projects', label: 'Projects Moderation' },
+                    { to: '/admin/custom-requests', label: 'Buyer Requests' },
+                    { to: '/admin/seller-applications', label: 'Seller Applications' },
+                    { to: '/admin/contact-messages', label: 'Contact Messages' },
+                    { to: '/admin/team', label: 'Our Team' },
+                    { to: '/admin/contact-settings', label: 'Contact Settings' }
                   ]
                 : [
-                    { to: '/browse', label: 'Browse Projects', icon: Layers },
-                    { to: '/custom-request', label: 'Custom Project Request', icon: Shield },
-                    { to: '/how-it-works', label: 'How It Works', icon: HelpCircle },
-                    { to: '/academic-integrity', label: 'Academic Integrity', icon: Shield },
-                    { to: '/team', label: 'Our Team', icon: Users },
-                    { to: '/contact', label: 'Contact Us', icon: Mail },
+                    { to: '/browse', label: 'Browse Projects' },
+                    { to: '/custom-request', label: 'Custom Project Request' },
+                    { to: '/how-it-works', label: 'How It Works' },
+                    { to: '/academic-integrity', label: 'Academic Integrity' },
+                    { to: '/team', label: 'Our Team' },
+                    { to: '/contact', label: 'Contact Us' },
                     ...(role === 'seller' ? [
-                      { to: '/seller/my-projects', label: 'My Projects', icon: FolderCheck },
-                      { to: '/seller/add-project', label: 'Upload Project', icon: PlusCircle }
+                      { to: '/seller/my-projects', label: 'My Projects' },
+                      { to: '/seller/add-project', label: 'Upload Project' }
                     ] : []),
                     ...(role === 'buyer' ? [
-                      { to: '/my-downloads', label: 'My Downloads', icon: DownloadCloud },
-                      { to: '/become-seller', label: 'Become a Seller', icon: UserCheck }
+                      { to: '/my-downloads', label: 'My Downloads' },
+                      { to: '/become-seller', label: 'Become a Seller' }
                     ] : [])
                   ]
-              ).map(({ to, label, icon: Icon }) => (
+              ).map(({ to, label,}) => (
                 <NavLink
                   key={to}
                   to={to}
@@ -352,7 +332,7 @@ export const Navbar = () => {
                     }`
                   }
                 >
-                  <Icon className="w-4 h-4 text-slate-400" />
+
                   <span>{label}</span>
                 </NavLink>
               ))}

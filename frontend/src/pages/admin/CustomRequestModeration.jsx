@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2, ClipboardCheck, XCircle } from 'lucide-react';
+
 import customRequestService from '../../services/customRequestService';
 import Button from '../../components/common/Button';
 
@@ -66,7 +66,7 @@ export const CustomRequestModeration = () => {
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <header className="pb-4 border-b border-slate-200">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-gold-soft text-xs font-semibold mb-2">
-          <ClipboardCheck className="w-3.5 h-3.5" />
+
           Buyer Request Review
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">Custom Project Requests</h1>
@@ -77,13 +77,13 @@ export const CustomRequestModeration = () => {
 
       {success && (
         <div role="status" className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-sm text-emerald-800 flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 shrink-0" />
+
           {success}
         </div>
       )}
       {error && (
         <div role="alert" className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0" />
+
           {error}
           <button
             type="button"
@@ -167,7 +167,6 @@ export const CustomRequestModeration = () => {
                     isLoading={actionId === request.id}
                     disabled={actionId !== null}
                     onClick={() => moderateRequest(request, 'open_for_bidding')}
-                    leftIcon={<CheckCircle2 className="w-4 h-4" />}
                   >
                     Approve & Open for Bidding
                   </Button>
@@ -177,7 +176,6 @@ export const CustomRequestModeration = () => {
                     variant="danger"
                     disabled={actionId !== null}
                     onClick={() => moderateRequest(request, 'cancelled')}
-                    leftIcon={<XCircle className="w-4 h-4" />}
                   >
                     Reject Request
                   </Button>

@@ -1,14 +1,14 @@
 import React from 'react';
-import { ShieldCheck, AlertTriangle, CheckCircle2, XCircle, BookOpen } from 'lucide-react';
+
 
 export const AcademicIntegrity = () => {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-      
+
       {/* Title */}
       <div className="space-y-3">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold-soft/30 text-navy text-xs font-semibold">
-          <ShieldCheck className="w-4 h-4 text-navy-mid" />
+
           <span>Ethics & Fair Use Standard</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
@@ -32,11 +32,11 @@ export const AcademicIntegrity = () => {
 
       {/* Permitted vs Prohibited Comparison Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        
+
         {/* Permitted Use */}
         <div className="bg-white rounded-2xl border border-green-200 p-6 space-y-4 shadow-sm">
           <div className="flex items-center gap-2 text-green-700 font-bold text-base">
-            <CheckCircle2 className="w-5 h-5" />
+
             <span>Permitted & Encouraged Use</span>
           </div>
           <ul className="space-y-3 text-xs text-slate-600 leading-relaxed">
@@ -62,7 +62,7 @@ export const AcademicIntegrity = () => {
         {/* Prohibited Misconduct */}
         <div className="bg-white rounded-2xl border border-red-200 p-6 space-y-4 shadow-sm">
           <div className="flex items-center gap-2 text-red-700 font-bold text-base">
-            <XCircle className="w-5 h-5" />
+
             <span>Strictly Prohibited Misconduct</span>
           </div>
           <ul className="space-y-3 text-xs text-slate-600 leading-relaxed">

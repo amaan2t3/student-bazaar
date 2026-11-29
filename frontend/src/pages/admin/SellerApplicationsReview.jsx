@@ -1,17 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  ShieldCheck, 
-  CheckCircle2, 
-  XCircle, 
-  Github, 
-  Globe, 
-  Clock, 
-  ExternalLink, 
-  AlertCircle, 
-  UserCheck,
-  Search,
-  Filter
-} from 'lucide-react';
+
 import sellerService from '../../services/sellerService';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
@@ -60,12 +48,12 @@ export const SellerApplicationsReview = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 text-gold-soft text-xs font-semibold mb-1">
-            <UserCheck className="w-3.5 h-3.5" />
+
             <span>Admin Governance Console</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -80,14 +68,14 @@ export const SellerApplicationsReview = () => {
 
       {actionSuccess && (
         <div className="p-3.5 bg-ivory border border-gold-soft rounded-xl text-xs text-navy flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
+
           <span>{actionSuccess}</span>
         </div>
       )}
 
       {actionError && (
         <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+
           <span>{actionError}</span>
         </div>
       )}
@@ -138,7 +126,7 @@ export const SellerApplicationsReview = () => {
       ) : (
         <div className="space-y-4">
           {filteredApps.map((app) => (
-            <div 
+            <div
               key={app.id}
               className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-slate-300 transition-all flex flex-col lg:flex-row lg:items-center justify-between gap-6"
             >
@@ -153,10 +141,10 @@ export const SellerApplicationsReview = () => {
                     {app.user_email || app.profile?.email}
                   </span>
                   <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${
-                    app.status === 'approved' 
-                      ? 'bg-green-100 text-green-800' 
-                      : app.status === 'rejected' 
-                      ? 'bg-red-100 text-red-800' 
+                    app.status === 'approved'
+                      ? 'bg-green-100 text-green-800'
+                      : app.status === 'rejected'
+                      ? 'bg-red-100 text-red-800'
                       : 'bg-amber-100 text-amber-800'
                   }`}>
                     {app.status}
@@ -187,9 +175,9 @@ export const SellerApplicationsReview = () => {
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs text-slate-700 hover:text-gold font-medium bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg border border-slate-200 transition-colors"
                   >
-                    <Github className="w-3.5 h-3.5" />
+
                     <span>View GitHub Profile</span>
-                    <ExternalLink className="w-3 h-3 text-slate-400" />
+
                   </a>
 
                   {app.portfolio_url && (
@@ -199,9 +187,9 @@ export const SellerApplicationsReview = () => {
                       rel="noreferrer"
                       className="inline-flex items-center gap-1 text-xs text-slate-700 hover:text-gold font-medium bg-slate-100 hover:bg-slate-200 px-2.5 py-1 rounded-lg border border-slate-200 transition-colors"
                     >
-                      <Globe className="w-3.5 h-3.5" />
+
                       <span>Portfolio</span>
-                      <ExternalLink className="w-3 h-3 text-slate-400" />
+
                     </a>
                   )}
 
@@ -223,7 +211,6 @@ export const SellerApplicationsReview = () => {
                       variant="primary"
                       className="w-full sm:w-auto"
                       onClick={() => handleReviewAction(app.id, 'approved')}
-                      leftIcon={<CheckCircle2 className="w-4 h-4" />}
                     >
                       Approve & Grant Seller Role
                     </Button>
@@ -232,7 +219,6 @@ export const SellerApplicationsReview = () => {
                       variant="danger"
                       className="w-full sm:w-auto"
                       onClick={() => handleReviewAction(app.id, 'rejected')}
-                      leftIcon={<XCircle className="w-4 h-4" />}
                     >
                       Reject Application
                     </Button>

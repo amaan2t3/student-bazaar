@@ -1,24 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Users,
-  Plus,
-  Edit2,
-  Trash2,
-  CheckCircle2,
-  AlertCircle,
-  Linkedin,
-  Github,
-  Twitter,
-  GraduationCap,
-  X,
-  RefreshCw,
-  Eye,
-  EyeOff,
-  UploadCloud,
-  Image as ImageIcon,
-  Link2,
-  Camera
-} from 'lucide-react';
+
 import teamService from '../../services/teamService';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
@@ -227,7 +208,7 @@ export const TeamManagement = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-900 text-gold-soft text-xs font-semibold mb-1">
-            <Users className="w-3.5 h-3.5" />
+
             <span>Platform Governance</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -244,13 +225,13 @@ export const TeamManagement = () => {
             className="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 shadow-sm"
             title="Refresh"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
+
           </button>
           <Button
             onClick={handleOpenAdd}
             className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm"
           >
-            <Plus className="w-4 h-4" />
+
             Add Team Member
           </Button>
         </div>
@@ -276,7 +257,7 @@ export const TeamManagement = () => {
         </div>
       ) : members.length === 0 ? (
         <div className="p-12 text-center bg-white rounded-2xl border border-slate-200 shadow-sm space-y-3">
-          <Users className="w-10 h-10 text-slate-300 mx-auto" />
+
           <h3 className="text-base font-bold text-slate-800">No team members added yet</h3>
           <p className="text-xs text-slate-400 max-w-sm mx-auto">
             Click "+ Add Team Member" to add founders, developers, or campus ambassadors with photos or URLs.
@@ -306,7 +287,7 @@ export const TeamManagement = () => {
                       <h3 className="text-base font-bold text-slate-900">{member.name}</h3>
                       <p className="text-xs font-semibold text-[#D6B779]">{member.role}</p>
                       <div className="flex items-center gap-1 text-[11px] text-slate-500 mt-0.5">
-                        <GraduationCap className="w-3 h-3" />
+
                         <span>{member.university}</span>
                       </div>
                     </div>
@@ -332,17 +313,17 @@ export const TeamManagement = () => {
                 <div className="flex items-center gap-2 text-slate-400 text-xs">
                   {member.linkedin_url && (
                     <a href={member.linkedin_url} target="_blank" rel="noopener noreferrer" className="hover:text-blue-600">
-                      <Linkedin className="w-3.5 h-3.5" />
+
                     </a>
                   )}
                   {member.github_url && (
                     <a href={member.github_url} target="_blank" rel="noopener noreferrer" className="hover:text-slate-900">
-                      <Github className="w-3.5 h-3.5" />
+
                     </a>
                   )}
                   {member.twitter_url && (
                     <a href={member.twitter_url} target="_blank" rel="noopener noreferrer" className="hover:text-sky-500">
-                      <Twitter className="w-3.5 h-3.5" />
+
                     </a>
                   )}
                 </div>
@@ -357,12 +338,12 @@ export const TeamManagement = () => {
                 >
                   {member.is_active ? (
                     <>
-                      <EyeOff className="w-3.5 h-3.5" />
+
                       <span>Hide</span>
                     </>
                   ) : (
                     <>
-                      <Eye className="w-3.5 h-3.5" />
+
                       <span>Show</span>
                     </>
                   )}
@@ -375,7 +356,7 @@ export const TeamManagement = () => {
                     onClick={() => handleOpenEdit(member)}
                     className="text-xs px-2.5 py-1"
                   >
-                    <Edit2 className="w-3.5 h-3.5 mr-1" />
+
                     Edit
                   </Button>
                   <button
@@ -383,7 +364,7 @@ export const TeamManagement = () => {
                     className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors"
                     title="Delete member"
                   >
-                    <Trash2 className="w-4 h-4" />
+
                   </button>
                 </div>
               </div>
@@ -401,7 +382,7 @@ export const TeamManagement = () => {
               onClick={() => setModalOpen(false)}
               className="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
             >
-              <X className="w-5 h-5" />
+
             </button>
 
             <div>
@@ -498,7 +479,7 @@ export const TeamManagement = () => {
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
-                      <UploadCloud className="w-3.5 h-3.5" />
+
                       <span>Upload File</span>
                     </button>
                     <button
@@ -513,7 +494,7 @@ export const TeamManagement = () => {
                           : 'text-slate-600 hover:text-slate-900'
                       }`}
                     >
-                      <Link2 className="w-3.5 h-3.5" />
+
                       <span>Image URL</span>
                     </button>
                   </div>
@@ -521,7 +502,7 @@ export const TeamManagement = () => {
 
                 {uploadError && (
                   <div className="p-2.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-1.5">
-                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+
                     <span>{uploadError}</span>
                   </div>
                 )}
@@ -539,7 +520,7 @@ export const TeamManagement = () => {
                           />
                         ) : (
                           <div className="w-16 h-16 rounded-full bg-slate-200 border-2 border-dashed border-slate-300 flex items-center justify-center text-slate-400">
-                            <Camera className="w-6 h-6" />
+
                           </div>
                         )}
                       </div>
@@ -547,7 +528,7 @@ export const TeamManagement = () => {
                       {/* Drop / Browse Area */}
                       <label className="flex-1 cursor-pointer">
                         <div className="border-2 border-dashed border-slate-300 hover:border-[#D6B779] rounded-2xl p-3.5 text-center bg-white transition-all group">
-                          <UploadCloud className="w-6 h-6 text-slate-400 group-hover:text-[#D6B779] mx-auto mb-1 transition-colors" />
+
                           <p className="text-xs font-bold text-slate-800">
                             Click to choose an image from your computer
                           </p>
@@ -567,7 +548,7 @@ export const TeamManagement = () => {
                     {uploadedFileName && (
                       <div className="flex items-center justify-between text-xs text-slate-700 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-2xs">
                         <span className="truncate max-w-[240px] flex items-center gap-1.5 font-medium">
-                          <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+
                           {uploadedFileName}
                         </span>
                         <button
@@ -598,7 +579,7 @@ export const TeamManagement = () => {
                           />
                         ) : (
                           <div className="w-12 h-12 rounded-full bg-slate-200 flex items-center justify-center text-slate-400">
-                            <Camera className="w-5 h-5" />
+
                           </div>
                         )}
                       </div>

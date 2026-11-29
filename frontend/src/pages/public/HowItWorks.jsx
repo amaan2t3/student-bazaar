@@ -1,24 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Search, 
-  Download, 
-  CreditCard, 
-  ShieldCheck, 
-  Upload, 
-  DollarSign, 
-  MessageSquare, 
-  Award,
-  CheckCircle2,
-  FileCode2,
-  Lock
-} from 'lucide-react';
+
 import Button from '../../components/common/Button';
 
 export const HowItWorks = () => {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-      
+
       {/* Hero */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-navy-mid text-xs font-bold uppercase tracking-wider bg-ivory px-3 py-1 rounded-full border border-gold-soft">
@@ -127,7 +115,7 @@ export const HowItWorks = () => {
       {/* Escrow Mechanism Explainer */}
       <div className="bg-slate-900 text-white rounded-2xl p-8 sm:p-10 border border-slate-800 space-y-4">
         <div className="flex items-center gap-2 text-gold-soft text-xs font-bold uppercase tracking-wider">
-          <Lock className="w-4 h-4" />
+
           <span>Financial Protection</span>
         </div>
         <h3 className="text-xl sm:text-2xl font-bold">How the Custom Project Escrow System Works</h3>

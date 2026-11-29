@@ -1,15 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Users,
-  Linkedin,
-  Github,
-  Twitter,
-  GraduationCap,
-  Sparkles,
-  ArrowRight,
-  ShieldCheck,
-  Code
-} from 'lucide-react';
+
 import teamService from '../../services/teamService';
 import Button from '../../components/common/Button';
 import { Link } from 'react-router-dom';
@@ -94,7 +84,7 @@ export const OurTeam = () => {
                       className="w-28 h-28 rounded-full object-cover border-4 border-[#F8F5ED] shadow-md group-hover:scale-105 transition-transform"
                     />
                     <div className="absolute bottom-0 right-0 p-1.5 rounded-full bg-[#101827] text-[#D6B779] shadow-sm">
-                      <Code className="w-3.5 h-3.5" />
+
                     </div>
                   </div>
 
@@ -110,7 +100,7 @@ export const OurTeam = () => {
 
                   {/* University */}
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-50 border border-slate-200 text-[11px] font-medium text-slate-600">
-                    <GraduationCap className="w-3.5 h-3.5 text-slate-400" />
+
                     <span>{member.university}</span>
                   </div>
 
@@ -130,7 +120,7 @@ export const OurTeam = () => {
                       className="p-2 rounded-lg hover:bg-slate-100 hover:text-[#0A66C2] transition-colors"
                       title="LinkedIn"
                     >
-                      <Linkedin className="w-4 h-4" />
+
                     </a>
                   )}
                   {member.github_url && (
@@ -141,7 +131,7 @@ export const OurTeam = () => {
                       className="p-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors"
                       title="GitHub"
                     >
-                      <Github className="w-4 h-4" />
+
                     </a>
                   )}
                   {member.twitter_url && (
@@ -152,7 +142,7 @@ export const OurTeam = () => {
                       className="p-2 rounded-lg hover:bg-slate-100 hover:text-sky-500 transition-colors"
                       title="Twitter"
                     >
-                      <Twitter className="w-4 h-4" />
+
                     </a>
                   )}
                 </div>
@@ -201,7 +191,7 @@ export const OurTeam = () => {
             <Link to="/contact">
               <Button className="px-6 py-3 font-semibold inline-flex items-center gap-2">
                 Get in Touch via Contact Page
-                <ArrowRight className="w-4 h-4" />
+
               </Button>
             </Link>
           </div>

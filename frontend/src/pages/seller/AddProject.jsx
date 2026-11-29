@@ -1,18 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { 
-  UploadCloud, 
-  Sparkles, 
-  CheckCircle2, 
-  AlertCircle, 
-  FileCode2, 
-  Database, 
-  FileText, 
-  Terminal, 
-  ArrowRight, 
-  ArrowLeft,
-  DollarSign
-} from 'lucide-react';
+
 import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE, CATEGORIES } from '../../data/academicData';
 import { useAuth } from '../../context/AuthContext';
 import projectService from '../../services/projectService';
@@ -225,7 +213,7 @@ export const AddProject = () => {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-      
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
@@ -255,13 +243,13 @@ export const AddProject = () => {
           { num: 4, label: 'Setup Guide' },
           { num: 5, label: 'Pricing (PKR)' }
         ].map((s) => (
-          <div 
+          <div
             key={s.num}
             className={`pb-2 border-b-2 transition-colors ${
-              step === s.num 
-                ? 'border-gold text-navy-mid font-bold' 
-                : step > s.num 
-                ? 'border-emerald-400 text-gold' 
+              step === s.num
+                ? 'border-gold text-navy-mid font-bold'
+                : step > s.num
+                ? 'border-emerald-400 text-gold'
                 : 'border-slate-200 text-slate-400'
             }`}
           >
@@ -278,7 +266,7 @@ export const AddProject = () => {
 
       {/* Form Wizard Container */}
       <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
-        
+
         {/* STEP 1: Academic Course Alignment */}
         {step === 1 && (
           <div className="space-y-5 animate-in fade-in">
@@ -459,7 +447,7 @@ export const AddProject = () => {
                   onChange={(e) => setHasSourceCode(e.target.checked)}
                   className="w-4 h-4 accent-emerald-600 rounded"
                 />
-                <FileCode2 className="w-5 h-5 text-gold shrink-0" />
+
                 <div className="text-xs">
                   <span className="font-bold text-slate-800 block">Complete Runnable Source Code (.zip)</span>
                   <span className="text-slate-500">Commented, modular, with zero missing dependencies.</span>
@@ -473,7 +461,7 @@ export const AddProject = () => {
                   onChange={(e) => setHasDatabaseDump(e.target.checked)}
                   className="w-4 h-4 accent-emerald-600 rounded"
                 />
-                <Database className="w-5 h-5 text-gold shrink-0" />
+
                 <div className="text-xs">
                   <span className="font-bold text-slate-800 block">Database Script (.sql / mongo-dump)</span>
                   <span className="text-slate-500">Includes create table schemas, stored procedures, and sample seed records.</span>
@@ -487,7 +475,7 @@ export const AddProject = () => {
                   onChange={(e) => setHasSRS(e.target.checked)}
                   className="w-4 h-4 accent-emerald-600 rounded"
                 />
-                <FileText className="w-5 h-5 text-gold shrink-0" />
+
                 <div className="text-xs">
                   <span className="font-bold text-slate-800 block">Software Requirements Specification (SRS PDF)</span>
                   <span className="text-slate-500">IEEE 830 formatted document with functional & non-functional requirements.</span>
@@ -501,7 +489,7 @@ export const AddProject = () => {
                   onChange={(e) => setHasDiagrams(e.target.checked)}
                   className="w-4 h-4 accent-emerald-600 rounded"
                 />
-                <Sparkles className="w-5 h-5 text-gold shrink-0" />
+
                 <div className="text-xs">
                   <span className="font-bold text-slate-800 block">Architecture & ER Diagrams (High Res)</span>
                   <span className="text-slate-500">Normalized ERD (1NF, 2NF, 3NF proofs) and UML class diagrams.</span>
@@ -515,7 +503,7 @@ export const AddProject = () => {
                   onChange={(e) => setHasSlides(e.target.checked)}
                   className="w-4 h-4 accent-emerald-600 rounded"
                 />
-                <FileText className="w-5 h-5 text-gold shrink-0" />
+
                 <div className="text-xs">
                   <span className="font-bold text-slate-800 block">Viva Defense Presentation Slides (PPTX)</span>
                   <span className="text-slate-500">Ready-to-present PowerPoint deck for university semester evaluation.</span>
@@ -661,23 +649,22 @@ export const AddProject = () => {
         {/* Wizard Navigation Actions */}
         <div className="pt-6 border-t border-slate-100 flex items-center justify-between">
           {step > 1 ? (
-            <Button variant="outline" size="md" onClick={handlePrevStep} leftIcon={<ArrowLeft className="w-4 h-4" />}>
+            <Button variant="outline" size="md" onClick={handlePrevStep}>
               Back
             </Button>
           ) : <div></div>}
 
           {step < 5 ? (
-            <Button variant="primary" size="md" onClick={handleNextStep} rightIcon={<ArrowRight className="w-4 h-4" />}>
+            <Button variant="primary" size="md" onClick={handleNextStep}>
               Continue to Step {step + 1}
             </Button>
           ) : (
-            <Button 
-              variant="primary" 
-              size="lg" 
-              onClick={handleSubmit} 
+            <Button
+              variant="primary"
+              size="lg"
+              onClick={handleSubmit}
               isLoading={loading}
               className="shadow-md"
-              leftIcon={<UploadCloud className="w-5 h-5" />}
             >
               {isEditing ? 'Save Project Changes' : isAdmin ? 'Publish Ready-Made Project' : 'Submit for Admin Review'}
             </Button>
@@ -691,7 +678,7 @@ export const AddProject = () => {
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl text-center space-y-4 animate-in fade-in zoom-in-95">
             <div className="w-14 h-14 rounded-full bg-gold-soft/30 text-navy-mid flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-8 h-8" />
+
             </div>
             <div className="space-y-1">
               <h3 className="text-xl font-bold text-slate-900">

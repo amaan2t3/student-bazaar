@@ -1,19 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import {
-  BookOpen,
-  Plus,
-  Edit2,
-  Trash2,
-  X,
-  RefreshCw,
-  CheckCircle2,
-  AlertCircle,
-  FileText,
-  Download,
-  ChevronDown,
-  Search,
-  BookMarked
-} from 'lucide-react';
+
 import noteService from '../../services/noteService';
 import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE } from '../../data/academicData';
 import Button from '../../components/common/Button';
@@ -174,7 +160,7 @@ export const NotesManagement = () => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <BookMarked className="w-4 h-4 text-[#C89D42]" />
+
                 <span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Admin</span>
               </div>
               <h1 className="text-2xl font-bold text-slate-900">Notes Management</h1>
@@ -183,7 +169,6 @@ export const NotesManagement = () => {
             <Button
               variant="primary"
               size="md"
-              leftIcon={<Plus className="w-4 h-4" />}
               onClick={openAdd}
             >
               Add Note
@@ -196,7 +181,7 @@ export const NotesManagement = () => {
       <div className="bg-white border-b border-slate-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap gap-3 items-center">
           <div className="relative">
-            <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+
             <input
               type="text"
               value={filterSearch}
@@ -210,7 +195,7 @@ export const NotesManagement = () => {
               <option value="">All Degrees</option>
               {DEGREE_OPTIONS.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3 h-3 text-slate-400" />
+
           </div>
           <span className="text-xs text-slate-400 ml-auto">{loading ? '—' : notes.length} notes</span>
         </div>
@@ -220,13 +205,13 @@ export const NotesManagement = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
         {actionSuccess && (
           <div className="flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded-lg px-4 py-2.5 mb-4">
-            <CheckCircle2 className="w-4 h-4 shrink-0" />
+
             {actionSuccess}
           </div>
         )}
         {actionError && !modalOpen && (
           <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-2.5 mb-4">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+
             {actionError}
           </div>
         )}
@@ -236,13 +221,13 @@ export const NotesManagement = () => {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
         {loading ? (
           <div className="flex items-center justify-center py-20 gap-3">
-            <RefreshCw className="w-5 h-5 text-slate-400 animate-spin" />
+
             <span className="text-sm text-slate-500">Loading notes…</span>
           </div>
         ) : notes.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
             <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center">
-              <BookOpen className="w-6 h-6 text-slate-400" />
+
             </div>
             <div className="text-center">
               <p className="text-sm font-semibold text-slate-700">No notes yet</p>
@@ -266,7 +251,7 @@ export const NotesManagement = () => {
                   <tr key={note.id} className="hover:bg-slate-50 transition-colors group">
                     <td className="px-4 py-3">
                       <div className="flex items-start gap-2">
-                        <FileText className="w-4 h-4 text-slate-400 mt-0.5 shrink-0" />
+
                         <div>
                           <p className="font-medium text-slate-800 leading-snug">{note.title}</p>
                           {note.content && (
@@ -288,7 +273,7 @@ export const NotesManagement = () => {
                       {note.file_url ? (
                         <a href={note.file_url} target="_blank" rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs text-[#C89D42] hover:underline font-medium">
-                          <Download className="w-3 h-3" /> Link
+                           Link
                         </a>
                       ) : (
                         <span className="text-xs text-slate-300">—</span>
@@ -320,14 +305,14 @@ export const NotesManagement = () => {
                               className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition-colors"
                               title="Edit"
                             >
-                              <Edit2 className="w-3.5 h-3.5" />
+
                             </button>
                             <button
                               onClick={() => setConfirmDeleteId(note.id)}
                               className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
                               title="Delete"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+
                             </button>
                           </>
                         )}
@@ -351,7 +336,7 @@ export const NotesManagement = () => {
                 {editingNote ? 'Edit Note' : 'Add New Note'}
               </h2>
               <button onClick={closeModal} className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition-colors">
-                <X className="w-4 h-4" />
+
               </button>
             </div>
 
@@ -359,7 +344,7 @@ export const NotesManagement = () => {
             <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
               {actionError && (
                 <div className="flex items-center gap-2 bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-3 py-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+
                   {actionError}
                 </div>
               )}
@@ -386,7 +371,7 @@ export const NotesManagement = () => {
                       <option value="">Select degree</option>
                       {DEGREE_OPTIONS.map(d => <option key={d.id} value={d.id}>{d.id} — {d.name}</option>)}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+
                   </div>
                 </div>
                 <div>
@@ -396,7 +381,7 @@ export const NotesManagement = () => {
                       <option value="">Select semester</option>
                       {SEMESTERS.map(s => <option key={s} value={s}>Semester {s}</option>)}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+
                   </div>
                 </div>
               </div>
@@ -410,7 +395,7 @@ export const NotesManagement = () => {
                       <option value="">Select subject</option>
                       {formSubjects.map(s => <option key={s} value={s}>{s}</option>)}
                     </select>
-                    <ChevronDown className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+
                   </div>
                 ) : (
                   <input

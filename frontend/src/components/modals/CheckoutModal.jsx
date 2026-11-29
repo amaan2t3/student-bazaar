@@ -1,17 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  X, 
-  ShieldCheck, 
-  CheckCircle2, 
-  CreditCard, 
-  Smartphone, 
-  Building, 
-  Lock, 
-  AlertCircle,
-  Download,
-  ArrowRight
-} from 'lucide-react';
+
 import { useAuth } from '../../context/AuthContext';
 import orderService from '../../services/orderService';
 import Button from '../common/Button';
@@ -52,19 +41,19 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
       <div className="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 my-8">
-        
+
         {/* Close Button */}
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
         >
-          <X className="w-5 h-5" />
+
         </button>
 
         {!user ? (
           <div className="space-y-4 text-center">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ivory text-navy text-[11px] font-semibold border border-gold-soft">
-              <ShieldCheck className="w-3.5 h-3.5 text-gold" />
+
               <span>Sign in required to purchase</span>
             </div>
             <h3 className="text-xl font-bold text-slate-900">Browse freely, sign in to buy</h3>
@@ -91,7 +80,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
           <div className="space-y-5">
             <div>
               <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ivory text-navy text-[11px] font-semibold mb-1 border border-gold-soft">
-                <ShieldCheck className="w-3.5 h-3.5 text-gold" />
+
                 <span>Encrypted 256-Bit SSL Checkout</span>
               </div>
               <h3 className="text-xl font-bold text-slate-900">
@@ -124,7 +113,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
 
             {error && (
               <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 shrink-0" />
+
                 <span>{error}</span>
               </div>
             )}
@@ -150,7 +139,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <Smartphone className="w-5 h-5 text-gold shrink-0" />
+
                     <div className="text-xs">
                       <div className="font-bold">EasyPaisa</div>
                       <div className="text-[10px] text-slate-500">Mobile Wallet</div>
@@ -170,7 +159,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <Smartphone className="w-5 h-5 text-red-600 shrink-0" />
+
                     <div className="text-xs">
                       <div className="font-bold">JazzCash</div>
                       <div className="text-[10px] text-slate-500">Mobile Account</div>
@@ -190,7 +179,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <CreditCard className="w-5 h-5 text-indigo-600 shrink-0" />
+
                     <div className="text-xs">
                       <div className="font-bold">Debit / Card</div>
                       <div className="text-[10px] text-slate-500">Visa / Mastercard</div>
@@ -210,7 +199,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                         : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
                     }`}
                   >
-                    <Building className="w-5 h-5 text-teal-600 shrink-0" />
+
                     <div className="text-xs">
                       <div className="font-bold">1-Link Bank</div>
                       <div className="text-[10px] text-slate-500">IBFT Transfer</div>
@@ -259,7 +248,6 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                 size="lg"
                 isLoading={loading}
                 className="w-full shadow-md text-base"
-                leftIcon={<Lock className="w-4 h-4" />}
               >
                 Pay Rs. {Number(project.price_pkr || project.pricePKR).toLocaleString()} PKR & Download
               </Button>
@@ -269,7 +257,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
           /* STEP 2: Order Receipt & Instant Download Vault Access */
           <div className="text-center space-y-5 animate-in fade-in">
             <div className="w-14 h-14 rounded-full bg-gold-soft/30 text-navy-mid flex items-center justify-center mx-auto shadow-md">
-              <CheckCircle2 className="w-8 h-8" />
+
             </div>
 
             <div className="space-y-1">
@@ -313,7 +301,6 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                   navigate('/my-downloads');
                 }}
                 className="w-full shadow-md"
-                rightIcon={<ArrowRight className="w-4 h-4" />}
               >
                 Go to My Downloads Vault
               </Button>

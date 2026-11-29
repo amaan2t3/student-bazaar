@@ -1,5 +1,5 @@
 import React from 'react';
-import { Filter, RotateCcw } from 'lucide-react';
+
 import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE } from '../../data/academicData';
 
 export const AcademicFilterBar = ({
@@ -26,7 +26,7 @@ export const AcademicFilterBar = ({
     <div className="bg-white rounded-lg border border-slate-200/90 p-4 shadow-subtle space-y-4">
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <Filter className="w-3.5 h-3.5 text-slate-500" />
+
           <h3 className="font-semibold text-slate-900 text-xs tracking-tight uppercase font-mono">Curricular Filters</h3>
         </div>
         {hasActiveFilters && (
@@ -34,7 +34,7 @@ export const AcademicFilterBar = ({
             onClick={onReset}
             className="text-xs text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors font-medium"
           >
-            <RotateCcw className="w-3 h-3" />
+
             <span>Reset Filters</span>
           </button>
         )}
@@ -97,8 +97,8 @@ export const AcademicFilterBar = ({
             className="w-full text-xs bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-slate-400 focus:bg-white disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <option value="">
-              {!selectedDegree || !selectedSemester 
-                ? 'Select Degree & Sem first' 
+              {!selectedDegree || !selectedSemester
+                ? 'Select Degree & Sem first'
                 : 'All Subjects for Semester'}
             </option>
             {availableSubjects.map((sub, idx) => (

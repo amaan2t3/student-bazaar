@@ -1,25 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { 
-  FileCode2, 
-  ArrowRight, 
-  CheckCircle2, 
-  FileText, 
-  Database, 
-  ShieldCheck, 
-  Search, 
-  GraduationCap, 
-  Cpu, 
-  Layers, 
-  FolderCheck,
-  Award,
-  Sparkles,
-  Check,
-  ChevronRight,
-  ExternalLink,
-  Lock,
-  DownloadCloud
-} from 'lucide-react';
+
 import { DEGREES } from '../../data/academicData';
 import ProjectCard from '../../components/cards/ProjectCard';
 import Button from '../../components/common/Button';
@@ -63,15 +44,15 @@ export const Home = () => {
 
   return (
     <div className="space-y-20 pb-20">
-      
+
       {/* ── 1. ASYMMETRICAL EDITORIAL HERO SECTION ── */}
       <section className="border-b border-slate-200/90 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            
+
             {/* Left 7 Columns: Authoritative Headline, Purpose, and Search Ergonomics */}
             <div className="lg:col-span-7 space-y-6">
-              
+
               {/* Context Kicker */}
               <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded border border-slate-200 bg-slate-50 text-slate-700 text-xs font-mono">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#C89D42]" />
@@ -91,8 +72,8 @@ export const Home = () => {
               </p>
 
               {/* Unified Academic Curricula Search Form */}
-              <form 
-                onSubmit={handleQuickSearch} 
+              <form
+                onSubmit={handleQuickSearch}
                 className="p-1.5 bg-slate-50 rounded-lg border border-slate-200/90 shadow-subtle flex flex-col sm:flex-row items-center gap-1.5 max-w-xl"
               >
                 {/* Degree Select */}
@@ -160,7 +141,7 @@ export const Home = () => {
             {/* Right 5 Columns: Realistic "Package Dossier" Live Specimen */}
             <div className="lg:col-span-5">
               <div className="bg-slate-900 rounded-lg text-slate-200 border border-slate-800 shadow-elevated overflow-hidden font-sans">
-                
+
                 {/* Dossier Header Bar */}
                 <div className="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
@@ -192,11 +173,11 @@ export const Home = () => {
                     <div className="text-[11px] text-slate-400 font-sans uppercase tracking-wider font-semibold">
                       Deliverables Manifest
                     </div>
-                    
+
                     <div className="space-y-1.5 text-[11px]">
                       <div className="flex items-center justify-between text-slate-300">
                         <span className="flex items-center gap-2">
-                          <FileCode2 className="w-3.5 h-3.5 text-blue-400" />
+
                           <span>/src (React 18 + Node Express)</span>
                         </span>
                         <span className="text-emerald-400 text-[10px]">Zero Errors</span>
@@ -204,7 +185,7 @@ export const Home = () => {
 
                       <div className="flex items-center justify-between text-slate-300">
                         <span className="flex items-center gap-2">
-                          <Database className="w-3.5 h-3.5 text-amber-400" />
+
                           <span>/schema.sql (PostgreSQL 3NF DDL)</span>
                         </span>
                         <span className="text-slate-400 text-[10px]">Sample Seeds</span>
@@ -212,7 +193,7 @@ export const Home = () => {
 
                       <div className="flex items-center justify-between text-slate-300">
                         <span className="flex items-center gap-2">
-                          <FileText className="w-3.5 h-3.5 text-emerald-400" />
+
                           <span>IEEE-SRS-Documentation.docx</span>
                         </span>
                         <span className="text-slate-400 text-[10px]">42 Pages</span>
@@ -220,7 +201,7 @@ export const Home = () => {
 
                       <div className="flex items-center justify-between text-slate-300">
                         <span className="flex items-center gap-2">
-                          <Award className="w-3.5 h-3.5 text-purple-400" />
+
                           <span>Viva-Presentation-Deck.pptx</span>
                         </span>
                         <span className="text-slate-400 text-[10px]">18 Slides</span>
@@ -231,19 +212,19 @@ export const Home = () => {
                   {/* Audit Guarantees */}
                   <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-400 pt-1">
                     <div className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+
                       <span>Node 20 runtime tested</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+
                       <span>UML diagrams editable</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+
                       <span>Signed download link</span>
                     </div>
                     <div className="flex items-center gap-1.5">
-                      <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+
                       <span>Student ID verified author</span>
                     </div>
                   </div>
@@ -258,7 +239,7 @@ export const Home = () => {
                       className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-colors"
                     >
                       <span>Explore verified library</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
+
                     </Link>
                   </div>
 
@@ -274,7 +255,7 @@ export const Home = () => {
       {/* ── 2. EDITORIAL CURRICULUM DIRECTORY (NO GENERIC CARDS) ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-6">
-          
+
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
               <span className="text-xs font-mono uppercase tracking-wider text-[#C89D42] font-semibold">
@@ -284,12 +265,12 @@ export const Home = () => {
                 Browse by Academic Curriculum
               </h2>
             </div>
-            <Link 
-              to="/browse" 
+            <Link
+              to="/browse"
               className="text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1 transition-colors"
             >
               <span>View full catalog by semester (1–8)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+
             </Link>
           </div>
 
@@ -332,7 +313,7 @@ export const Home = () => {
                 Key Semester Milestones &amp; Typical Projects
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                
+
                 <div className="p-3 bg-slate-50 border border-slate-200 rounded">
                   <div className="font-semibold text-slate-900 mb-1 flex items-center justify-between">
                     <span>Semesters 1 &ndash; 2: Core Fundamentals</span>
@@ -383,7 +364,7 @@ export const Home = () => {
       {/* ── 3. CURATED FEATURED PROJECTS SECTION ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="space-y-6">
-          
+
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
               <span className="text-xs font-mono uppercase tracking-wider text-[#C89D42] font-semibold">
@@ -393,8 +374,8 @@ export const Home = () => {
                 Featured Semester Projects
               </h2>
             </div>
-            <Link 
-              to="/browse" 
+            <Link
+              to="/browse"
               className="text-xs font-semibold text-slate-700 hover:text-slate-900 flex items-center gap-1 transition-colors"
             >
               <span>Explore all catalog items &rarr;</span>
@@ -432,7 +413,7 @@ export const Home = () => {
       {/* ── 4. TWO-SERVICE OPERATING MODEL (ASYMMETRICAL SPLIT) ── */}
       <section className="bg-slate-900 text-slate-100 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-          
+
           <div className="max-w-2xl">
             <span className="text-xs font-mono uppercase tracking-wider text-amber-300 font-semibold">
               The Operating Model
@@ -446,7 +427,7 @@ export const Home = () => {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            
+
             {/* Pathway 1: Pre-Verified Repository */}
             <div className="bg-slate-950 p-6 sm:p-8 rounded-lg border border-slate-800 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
@@ -454,24 +435,24 @@ export const Home = () => {
                   <span className="text-xs font-mono text-amber-300 uppercase tracking-wider">Pathway 01</span>
                   <span className="text-[11px] text-slate-400 font-mono">Instant Download</span>
                 </div>
-                
+
                 <h3 className="text-xl font-bold text-white">Pre-Verified Ready-Made Vault</h3>
-                
+
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Browse completed semester assignments built by high-GPA senior students from FAST, NUST, and PUCIT. Filter by course code and semester.
                 </p>
 
                 <ul className="space-y-2.5 text-xs text-slate-300">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+
                     <span>Instant delivery via pre-signed, secure, time-expiring storage download links</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+
                     <span>Comprehensive documentation pack: IEEE SRS, ERD, Schema, and PowerPoint defense deck</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+
                     <span>Affordable, fixed student pricing in Pakistani Rupees (PKR)</span>
                   </li>
                 </ul>
@@ -493,24 +474,24 @@ export const Home = () => {
                   <span className="text-xs font-mono text-amber-300 uppercase tracking-wider">Pathway 02</span>
                   <span className="text-[11px] text-slate-400 font-mono">Custom Commission</span>
                 </div>
-                
+
                 <h3 className="text-xl font-bold text-white">Custom Assignment Requests</h3>
-                
+
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                   Have an assignment prompt with specific constraints or unconventional framework requirements? Submit your requirements for vetted developer proposals.
                 </p>
 
                 <ul className="space-y-2.5 text-xs text-slate-300">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+
                     <span>Upload your professor's rubric PDF, define deadline constraints, and specify target budget</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+
                     <span>Inspect peer developer portfolios, GitHub links, and past university delivery ratings</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+
                     <span>Escrow protection guarantee: Funds released to creator only upon successful rubric acceptance</span>
                   </li>
                 </ul>
@@ -533,7 +514,7 @@ export const Home = () => {
       {/* ── 5. TECHNICAL SPECIFICATION TABLE: DELIVERABLES ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="bg-white border border-slate-200 rounded-lg p-6 sm:p-8 shadow-subtle space-y-6">
-          
+
           <div className="max-w-xl">
             <span className="text-xs font-mono uppercase tracking-wider text-[#C89D42] font-semibold">
               Quality Assurance
@@ -559,7 +540,7 @@ export const Home = () => {
               <tbody className="divide-y divide-slate-100 text-slate-700">
                 <tr>
                   <td className="py-3 font-semibold text-slate-900 flex items-center gap-2">
-                    <FileCode2 className="w-4 h-4 text-slate-500" />
+
                     <span>Executable Source Code</span>
                   </td>
                   <td className="py-3 text-slate-500">Modular structure, inline commentary, and clean package.json / requirements.txt</td>
@@ -573,7 +554,7 @@ export const Home = () => {
 
                 <tr>
                   <td className="py-3 font-semibold text-slate-900 flex items-center gap-2">
-                    <Database className="w-4 h-4 text-slate-500" />
+
                     <span>Database Scripts &amp; Seeds</span>
                   </td>
                   <td className="py-3 text-slate-500">Normalized 3NF relational schema, foreign key constraints, and sample records</td>
@@ -587,7 +568,7 @@ export const Home = () => {
 
                 <tr>
                   <td className="py-3 font-semibold text-slate-900 flex items-center gap-2">
-                    <FileText className="w-4 h-4 text-slate-500" />
+
                     <span>IEEE SRS Document</span>
                   </td>
                   <td className="py-3 text-slate-500">Complete functional requirements, use cases, ERD diagrams, and sequence flows</td>
@@ -601,7 +582,7 @@ export const Home = () => {
 
                 <tr>
                   <td className="py-3 font-semibold text-slate-900 flex items-center gap-2">
-                    <Award className="w-4 h-4 text-slate-500" />
+
                     <span>Viva Defense Presentation</span>
                   </td>
                   <td className="py-3 text-slate-500">15–20 editable slide deck with system architecture, flowcharts, and anticipated Q&amp;A</td>

@@ -1,20 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  ShieldCheck, 
-  CheckCircle2, 
-  XCircle, 
-  Clock, 
-  ExternalLink, 
-  AlertCircle, 
-  Package, 
-  FileCode2, 
-  Database, 
-  FileText,
-  DollarSign,
-  Pencil,
-  Trash2
-} from 'lucide-react';
+
 import projectService from '../../services/projectService';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
@@ -47,10 +33,10 @@ export const ProjectModeration = () => {
     setActionSuccess('');
     setActionError('');
     try {
-      const feedback = status === 'approved' 
-        ? 'Verified: Source code archive and documentation comply with university standards.' 
+      const feedback = status === 'approved'
+        ? 'Verified: Source code archive and documentation comply with university standards.'
         : 'Incomplete package: Missing SQL seed script or setup guide.';
-      
+
       const result = await projectService.moderateProject(id, status, feedback);
       setActionSuccess(result.message || `Project #${id} has been ${status.toUpperCase()}.`);
       fetchModerationQueue();
@@ -79,12 +65,12 @@ export const ProjectModeration = () => {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
-      
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 text-gold-soft text-xs font-semibold mb-1">
-            <ShieldCheck className="w-3.5 h-3.5" />
+
             <span>Admin Quality Control</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
@@ -101,14 +87,14 @@ export const ProjectModeration = () => {
 
       {actionSuccess && (
         <div className="p-3.5 bg-ivory border border-gold-soft rounded-xl text-xs text-navy flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-gold shrink-0" />
+
           <span>{actionSuccess}</span>
         </div>
       )}
 
       {actionError && (
         <div role="alert" className="p-3.5 bg-red-50 border border-red-200 rounded-xl text-xs text-red-700 flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
+
           <span>{actionError}</span>
           <button
             type="button"
@@ -166,7 +152,7 @@ export const ProjectModeration = () => {
       ) : (
         <div className="space-y-4">
           {filteredProjects.map((proj) => (
-            <div 
+            <div
               key={proj.id}
               className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm hover:border-slate-300 transition-all flex flex-col lg:flex-row lg:items-start justify-between gap-6"
             >
@@ -175,10 +161,10 @@ export const ProjectModeration = () => {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-bold text-slate-900 text-base">{proj.title}</span>
                   <span className={`text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
-                    proj.status === 'approved' 
-                      ? 'bg-green-100 text-green-800' 
-                      : proj.status === 'rejected' 
-                      ? 'bg-red-100 text-red-800' 
+                    proj.status === 'approved'
+                      ? 'bg-green-100 text-green-800'
+                      : proj.status === 'rejected'
+                      ? 'bg-red-100 text-red-800'
                       : 'bg-amber-100 text-amber-800'
                   }`}>
                     {proj.status}
@@ -213,7 +199,7 @@ export const ProjectModeration = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                     {proj.package_includes?.map((item, idx) => (
                       <div key={idx} className="flex items-center gap-1.5 text-[11px] text-slate-600">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-gold shrink-0" />
+
                         <span>{item.name}</span>
                       </div>
                     ))}
@@ -229,12 +215,12 @@ export const ProjectModeration = () => {
               {/* Right Column: Actions */}
               <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2 shrink-0">
                 <Link to={`/admin/projects/${proj.id}`} className="w-full sm:w-auto">
-                  <Button size="sm" variant="outline" className="w-full text-xs" rightIcon={<ExternalLink className="w-3 h-3" />}>
+                  <Button size="sm" variant="outline" className="w-full text-xs">
                     View Project Details
                   </Button>
                 </Link>
                 <Link to={`/admin/projects/${proj.id}/edit`} className="w-full sm:w-auto">
-                  <Button size="sm" variant="outline" className="w-full text-xs" leftIcon={<Pencil className="w-3 h-3" />}>
+                  <Button size="sm" variant="outline" className="w-full text-xs">
                     Edit Project
                   </Button>
                 </Link>
@@ -243,7 +229,6 @@ export const ProjectModeration = () => {
                   variant="danger"
                   className="w-full sm:w-auto text-xs"
                   onClick={() => handleDeleteProject(proj)}
-                  leftIcon={<Trash2 className="w-3 h-3" />}
                 >
                   Delete Project
                 </Button>
@@ -255,7 +240,6 @@ export const ProjectModeration = () => {
                       variant="primary"
                       className="w-full sm:w-auto text-xs"
                       onClick={() => handleModerateAction(proj.id, 'approved')}
-                      leftIcon={<CheckCircle2 className="w-4 h-4" />}
                     >
                       Approve & Publish to Marketplace
                     </Button>
@@ -264,7 +248,6 @@ export const ProjectModeration = () => {
                       variant="danger"
                       className="w-full sm:w-auto text-xs"
                       onClick={() => handleModerateAction(proj.id, 'rejected')}
-                      leftIcon={<XCircle className="w-4 h-4" />}
                     >
                       Reject Listing
                     </Button>

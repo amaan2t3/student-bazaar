@@ -1,17 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { 
-  Code2, 
-  Lock, 
-  Mail, 
-  User, 
-  GraduationCap, 
-  Layers, 
-  ArrowRight, 
-  AlertCircle,
-  CheckCircle2,
-  Building
-} from 'lucide-react';
+
 import { useAuth } from '../../context/AuthContext';
 import { DEGREES } from '../../data/academicData';
 import Button from '../../components/common/Button';
@@ -69,7 +58,7 @@ export const Register = () => {
   return (
     <div className="min-h-[85vh] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-lg w-full space-y-6 bg-white p-8 rounded-2xl border border-slate-200 shadow-sm">
-        
+
         {/* Brand Header */}
         <div className="text-center space-y-2">
           <div className="w-16     h-14 rounded-xl  flex items-center justify-center mx-auto shadow-md shadow-emerald-600/20">
@@ -99,7 +88,7 @@ export const Register = () => {
 
         {/* Form */}
         <form onSubmit={handleRegisterSubmit} className="space-y-4">
-          
+
           {/* Full Name */}
           <div>
             <label className="block text-xs font-semibold text-slate-700 mb-1">
@@ -209,12 +198,11 @@ export const Register = () => {
               size="md"
               isLoading={loading}
               className="w-full shadow-md"
-              rightIcon={<ArrowRight className="w-4 h-4" />}
             >
               Create Account
             </Button>
           </div>
-        </form> 
+        </form>
 
         {/* Login Link */}
         <div className="pt-2 text-center text-xs text-slate-500 border-t border-slate-100">

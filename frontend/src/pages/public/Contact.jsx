@@ -1,17 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {
-  Mail,
-  Phone,
-  MapPin,
-  Clock,
-  Send,
-  CheckCircle2,
-  AlertCircle,
-  MessageSquare,
-  ShieldCheck,
-  HelpCircle,
-  ExternalLink
-} from 'lucide-react';
+
 import contactService from '../../services/contactService';
 import Button from '../../components/common/Button';
 
@@ -129,7 +117,7 @@ export const Contact = () => {
               <div className="space-y-6 text-sm">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-[#D6B779]">
-                    <Mail className="w-5 h-5" />
+
                   </div>
                   <div>
                     <span className="block text-xs font-medium text-slate-400 uppercase tracking-wider">Email Us</span>
@@ -141,7 +129,7 @@ export const Contact = () => {
 
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-[#D6B779]">
-                    <Phone className="w-5 h-5" />
+
                   </div>
                   <div>
                     <span className="block text-xs font-medium text-slate-400 uppercase tracking-wider">Phone / WhatsApp</span>
@@ -153,7 +141,7 @@ export const Contact = () => {
 
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-[#D6B779]">
-                    <MapPin className="w-5 h-5" />
+
                   </div>
                   <div>
                     <span className="block text-xs font-medium text-slate-400 uppercase tracking-wider">Campus Hub</span>
@@ -165,7 +153,7 @@ export const Contact = () => {
 
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-[#D6B779]">
-                    <Clock className="w-5 h-5" />
+
                   </div>
                   <div>
                     <span className="block text-xs font-medium text-slate-400 uppercase tracking-wider">Operating Hours</span>
@@ -186,7 +174,7 @@ export const Contact = () => {
             {/* Quick Campus FAQ Box */}
             {/* <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
               <h4 className="font-bold text-slate-900 text-sm flex items-center gap-2">
-                <HelpCircle className="w-4 h-4 text-[#D6B779]" />
+
                 Frequently Asked
               </h4>
               <div className="space-y-3 text-xs text-slate-600">
@@ -215,7 +203,7 @@ export const Contact = () => {
               {submitSuccess ? (
                 <div className="p-8 text-center bg-[#F8F5ED] border border-[#D6B779]/40 rounded-2xl space-y-4">
                   <div className="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto shadow-sm">
-                    <CheckCircle2 className="w-8 h-8" />
+
                   </div>
                   <h3 className="text-xl font-bold text-slate-900">Message Received!</h3>
                   <p className="text-slate-600 text-sm max-w-md mx-auto">
@@ -233,7 +221,7 @@ export const Contact = () => {
                 <form onSubmit={handleSubmit} className="space-y-5">
                   {errorMessage && (
                     <div className="p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700 flex items-center gap-2">
-                      <AlertCircle className="w-5 h-5 shrink-0" />
+
                       <span>{errorMessage}</span>
                     </div>
                   )}
