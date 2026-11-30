@@ -10,13 +10,13 @@ export const HowItWorks = () => {
       {/* Hero */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <span className="text-navy-mid text-xs font-bold uppercase tracking-wider bg-ivory px-3 py-1 rounded-full border border-gold-soft">
-          The Platform Guide
+          Student Bazaar Guide
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
           How studentBazaar Works
         </h1>
         <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-          A secure, academic-first ecosystem connecting university students across Pakistan for verified project purchases and custom assignment collaboration.
+          Get your semester project in a few simple step
         </p>
       </div>
 
@@ -28,45 +28,63 @@ export const HowItWorks = () => {
           <p className="text-xs sm:text-sm text-slate-500">How to discover, buy, and download complete verified project packages.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 ">
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-gold-soft/30 text-navy-mid font-bold flex items-center justify-center text-sm">
-              1
+            <div className="w-ful h-10 rounded-xl bg-black text-white font-bold flex items-center justify-center text-sm">
+             01 — Explore projects
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Filter by Curriculum</h3>
+            <h3 className="font-bold text-slate-900 text-base">Find your project or study resources</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Select your Degree (BSCS, BSIT, BSSE), current semester (1 to 8), and course subject to instantly view syllabus-aligned projects.
+              Browse semester projects, notes, FYPs and other academic resources. Choose the project that matches your subject, semester or requirements.
+             </p>
+          </div>
+
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div className="w-full h-10 rounded-xl bg-black text-white  font-bold flex items-center justify-center text-sm">
+              02 — Review project details
+            </div>
+            <h3 className="font-bold text-slate-900 text-base">Check what's included</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Review the project description, technologies, preview, included files and price before placing your orde
             </p>
           </div>
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-gold-soft/30 text-navy-mid font-bold flex items-center justify-center text-sm">
-              2
+            <div className="w-full h-10 rounded-xl bg-black text-white  font-bold flex items-center justify-center text-sm">
+              03 — Make your payment
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Inspect Deliverables</h3>
+            <h3 className="font-bold text-slate-900 text-base"> Pay through your preferred method</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Review full package checklists: source code completeness, database schemas, IEEE SRS documents, diagrams, and video walkthroughs.
+               ay using Easypaisa, JazzCash or 1Bill (where available). Follow the payment instructions provided for your order.
             </p>
           </div>
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-gold-soft/30 text-navy-mid font-bold flex items-center justify-center text-sm">
-              3
+            <div className="w-ful h-10 rounded-xl bg-black text-white  font-bold flex items-center justify-center text-sm">
+              04 — Submit payment proof
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Pay Safely in PKR</h3>
+            <h3 className="font-bold text-slate-900 text-base">Upload your transaction screenshot</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Complete checkout using verified Pakistani payment channels (EasyPaisa, JazzCash, or Cards) with transparent local pricing.
-            </p>
+             Enter your transaction details and upload a screenshot of your payment receipt so our admin team can verify your order.
+          </p>
           </div>
-
-          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-gold-soft/30 text-navy-mid font-bold flex items-center justify-center text-sm">
-              4
+           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div className="w-full h-10 rounded-xl bg-black text-white  font-bold flex items-center justify-center text-sm">
+              05 — Payment verification
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Instant Signed Download</h3>
+            <h3 className="font-bold text-slate-900 text-base"> Wait for admin approval</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Receive a secure, time-expiring download link directly from private cloud storage. Zero broken dependencies.
-            </p>
+              Our admin team reviews your submitted payment proof. Once your payment is verified, your order is approved.
+          </p>
+          </div>
+           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div className="w-full h-10 rounded-xl bg-black text-white     font-bold flex items-center justify-center text-sm">
+              06 — Download your files
+            </div>
+            <h3 className="font-bold text-slate-900 text-base">Access your project resources</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+             After approval, download your project ZIP file, PowerPoint presentation (PPT), and other included resources directly from your account.
+          </p>
           </div>
         </div>
       </div>
@@ -81,48 +99,65 @@ export const HowItWorks = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
-              A
+            <div className="w-full   h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
+              01 — Submit your request
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Apply & Get Vetted</h3>
+            <h3 className="font-bold text-slate-900 text-base">Tell us what you need</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Submit your student ID card and GitHub profile. Admin verifies your credentials to protect marketplace trust.
+              Submit your custom project requirements, description, technologies, deadline and other necessary details.
             </p>
           </div>
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
-              B
+            <div className="w-full h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
+              02 — Admin review
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Upload or Bid</h3>
+            <h3 className="font-bold text-slate-900 text-base">Your request is reviewed</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Publish ready-made packages with documentation or place milestone proposals on custom student assignment requests.
+             The admin reviews your project requirements and decides whether the request can be accepted or rejected.
             </p>
           </div>
 
           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
-              C
+            <div className="w-full h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
+             03 — Receive email notification
             </div>
-            <h3 className="font-bold text-slate-900 text-base">Fast Local Payouts</h3>
+            <h3 className="font-bold text-slate-900 text-base"> Get your decision by email</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Withdraw earnings directly to your Pakistani bank account, JazzCash, EasyPaisa, SadaPay, or NayaPay upon order completion.
+              You receive an email notification informing you whether your custom project request has been approved or rejected.
+            </p>
+          </div>
+           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div className="w-full h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
+             04 — Pay 50% advance
+            </div>
+            <h3 className="font-bold text-slate-900 text-base"> Start your project</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              If approved, the project price and payment instructions are shared. Pay 50% of the agreed price as an advance to begin development.
+            </p>
+          </div>
+           <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div className="w-full h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
+             05 — Project development
+            </div>
+            <h3 className="font-bold text-slate-900 text-base"> We build your requested project</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+              After confirmation of your advance payment, the development process begins according to the agreed requirements.
+            </p>
+          </div>
+          <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+            <div className="w-full h-10 rounded-xl bg-slate-900 text-gold-soft font-bold flex items-center justify-center text-sm">
+            06 — Final delivery & remaining payment
+            </div>
+            <h3 className="font-bold text-slate-900 text-base">  Pay the remaining 50% and receive your files</h3>
+            <p className="text-xs text-slate-600 leading-relaxed">
+             Once the project is completed and ready for delivery, pay the remaining 50%. After payment confirmation, receive your project files, ZIP package, PPT and agreed deliverables.
             </p>
           </div>
         </div>
       </div>
 
-      {/* Escrow Mechanism Explainer */}
-      <div className="bg-slate-900 text-white rounded-2xl p-8 sm:p-10 border border-slate-800 space-y-4">
-        <div className="flex items-center gap-2 text-gold-soft text-xs font-bold uppercase tracking-wider">
-
-          <span>Financial Protection</span>
-        </div>
-        <h3 className="text-xl sm:text-2xl font-bold">How the Custom Project Escrow System Works</h3>
-        <p className="text-slate-300 text-xs sm:text-sm leading-relaxed max-w-3xl">
-          When a buyer selects a custom project proposal, their funds are held in platform <strong>Escrow</strong>. The seller develops and delivers the work with agreed revisions. Only when the buyer verifies the code runs properly does the escrow release funds to the seller's available wallet balance. If a dispute occurs, admin arbitration steps in to safeguard both parties.
-        </p>
-      </div>
+       
 
     </div>
   );
