@@ -327,6 +327,9 @@ CREATE TABLE IF NOT EXISTS public.project_files (
     archive_file_name TEXT NOT NULL,
     archive_size_bytes BIGINT NOT NULL,
     archive_checksum_sha256 TEXT,
+    presentation_storage_key TEXT,
+    presentation_file_name TEXT,
+    presentation_size_bytes BIGINT,
     srs_document_key TEXT,
     readme_key TEXT,
     included_database_dump BOOLEAN NOT NULL DEFAULT true,
@@ -396,6 +399,34 @@ CREATE INDEX IF NOT EXISTS idx_projects_slug ON public.projects(slug);
 CREATE INDEX IF NOT EXISTS idx_projects_price ON public.projects(price_pkr);
 CREATE INDEX IF NOT EXISTS idx_projects_rating ON public.projects(average_rating DESC);
 
+-- Increment sales only after an administrator approves a payment proof.
+-- The admin check prevents a normal authenticated user from calling this RPC directly.
+CREATE OR REPLACE FUNCTION public.increment_project_sales(project_id_param UUID)
+RETURNS VOID
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+BEGIN
+  IF NOT public.is_current_user_admin() THEN
+    RAISE EXCEPTION 'Only administrators can record a project sale.'
+      USING ERRCODE = '42501';
+  END IF;
+
+  UPDATE public.projects
+  SET total_sales_count = COALESCE(total_sales_count, 0) + 1,
+      updated_at = timezone('utc'::text, now())
+  WHERE id = project_id_param;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Project not found.' USING ERRCODE = 'P0002';
+  END IF;
+END;
+$$;
+
+REVOKE ALL ON FUNCTION public.increment_project_sales(UUID) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.increment_project_sales(UUID) TO authenticated;
+
 CREATE OR REPLACE FUNCTION public.prevent_seller_project_moderation_changes()
 RETURNS TRIGGER
 LANGUAGE plpgsql
@@ -461,6 +492,9 @@ CREATE TABLE IF NOT EXISTS public.payments (
     amount_pkr NUMERIC(10, 2) NOT NULL,
     payment_method payment_method_enum NOT NULL,
     transaction_reference TEXT UNIQUE NOT NULL,
+    payer_account_number TEXT,
+    payment_proof_path TEXT,
+    payment_proof_name TEXT,
     status TEXT NOT NULL DEFAULT 'successful',
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
 );
@@ -478,11 +512,58 @@ ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.download_logs ENABLE ROW LEVEL SECURITY;
 
+ALTER TABLE public.project_files
+    ADD COLUMN IF NOT EXISTS presentation_storage_key TEXT,
+    ADD COLUMN IF NOT EXISTS presentation_file_name TEXT,
+    ADD COLUMN IF NOT EXISTS presentation_size_bytes BIGINT;
+
+ALTER TABLE public.payments
+    ADD COLUMN IF NOT EXISTS payer_account_number TEXT,
+    ADD COLUMN IF NOT EXISTS payment_proof_path TEXT,
+    ADD COLUMN IF NOT EXISTS payment_proof_name TEXT;
+
+DROP POLICY IF EXISTS "Buyers can record own downloads" ON public.download_logs;
+CREATE POLICY "Buyers can record own downloads"
+ON public.download_logs FOR INSERT TO authenticated
+WITH CHECK (auth.uid() = user_id);
+
+DROP POLICY IF EXISTS "Buyers can view own download logs" ON public.download_logs;
+CREATE POLICY "Buyers can view own download logs"
+ON public.download_logs FOR SELECT TO authenticated
+USING (auth.uid() = user_id);
+
 -- Buyers can view their own orders
 DROP POLICY IF EXISTS "Buyers can view own orders" ON public.orders;
 CREATE POLICY "Buyers can view own orders"
-ON public.orders FOR SELECT
+ON public.orders FOR SELECT TO authenticated
 USING (auth.uid() = buyer_id);
+
+-- Buyers can create an unpaid order while submitting payment proof.
+-- Approval is still restricted to administrators below; this policy only allows
+-- the authenticated buyer to create an order belonging to their own account.
+DROP POLICY IF EXISTS "Buyers can create own pending orders" ON public.orders;
+CREATE POLICY "Buyers can create own pending orders"
+ON public.orders FOR INSERT TO authenticated
+WITH CHECK (
+    auth.uid() = buyer_id
+    AND payment_status = 'unpaid'
+    AND fulfillment_status = 'in_progress'
+);
+
+-- A buyer may read only the metadata for files belonging to a paid order.
+-- The actual private storage objects are still delivered through backend-signed URLs.
+DROP POLICY IF EXISTS "Paid buyers can view purchased project files" ON public.project_files;
+CREATE POLICY "Paid buyers can view purchased project files"
+ON public.project_files FOR SELECT TO authenticated
+USING (
+    EXISTS (
+        SELECT 1
+        FROM public.orders
+        WHERE orders.project_id = project_files.project_id
+          AND orders.buyer_id = auth.uid()
+          AND orders.payment_status = 'paid'
+    )
+);
 
 -- Sellers can view orders placed for their projects
 DROP POLICY IF EXISTS "Sellers can view own project orders" ON public.orders;
@@ -504,13 +585,30 @@ USING (
 -- Payments RLS
 DROP POLICY IF EXISTS "Users can view own payments" ON public.payments;
 CREATE POLICY "Users can view own payments"
-ON public.payments FOR SELECT
+ON public.payments FOR SELECT TO authenticated
 USING (auth.uid() = payer_id);
+
+DROP POLICY IF EXISTS "Buyers can submit own payment proof" ON public.payments;
+CREATE POLICY "Buyers can submit own payment proof"
+ON public.payments FOR INSERT TO authenticated
+WITH CHECK (auth.uid() = payer_id);
+
+DROP POLICY IF EXISTS "Admins can view all payments" ON public.payments;
+CREATE POLICY "Admins can view all payments"
+ON public.payments FOR SELECT TO authenticated
+USING (public.is_current_user_admin());
+
+DROP POLICY IF EXISTS "Admins can review payments" ON public.payments;
+CREATE POLICY "Admins can review payments"
+ON public.payments FOR UPDATE TO authenticated
+USING (public.is_current_user_admin())
+WITH CHECK (public.is_current_user_admin());
 
 CREATE INDEX IF NOT EXISTS idx_orders_buyer ON public.orders(buyer_id);
 CREATE INDEX IF NOT EXISTS idx_orders_seller ON public.orders(seller_id);
 CREATE INDEX IF NOT EXISTS idx_orders_project ON public.orders(project_id);
 CREATE INDEX IF NOT EXISTS idx_payments_order ON public.payments(order_id);
+CREATE INDEX IF NOT EXISTS idx_project_files_project ON public.project_files(project_id);
 
 
 -- ==============================================================================
@@ -670,7 +768,9 @@ GRANT EXECUTE ON FUNCTION public.admin_dashboard_totals() TO authenticated;
 GRANT SELECT ON public.projects TO anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.projects TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.project_files TO authenticated;
-GRANT SELECT ON public.orders TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.orders TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.payments TO authenticated;
+GRANT SELECT, INSERT ON public.download_logs TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.custom_requests TO authenticated;
 GRANT SELECT ON public.custom_requests TO anon;
 GRANT SELECT, INSERT, UPDATE ON public.seller_applications TO authenticated;
@@ -732,6 +832,86 @@ CREATE INDEX IF NOT EXISTS idx_notes_created_at ON public.notes(created_at DESC)
 
 GRANT SELECT ON public.notes TO anon;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.notes TO authenticated;
+
+-- Private project packages and payment proofs. Buyers receive signed URLs only
+-- after the backend verifies a paid order.
+INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+VALUES ('project-files', 'project-files', false, 157286400, NULL),
+       ('payment-proofs', 'payment-proofs', false, 5242880, ARRAY['image/jpeg', 'image/png', 'image/webp']::text[]),
+       ('project-images', 'project-images', true, 10485760, ARRAY['image/jpeg', 'image/png', 'image/webp']::text[])
+ON CONFLICT (id) DO UPDATE SET
+    public = EXCLUDED.public,
+    file_size_limit = EXCLUDED.file_size_limit,
+    allowed_mime_types = EXCLUDED.allowed_mime_types;
+
+DROP POLICY IF EXISTS "Sellers can upload project files" ON storage.objects;
+CREATE POLICY "Sellers can upload project files"
+ON storage.objects FOR INSERT TO authenticated
+WITH CHECK (
+    bucket_id = 'project-files'
+    AND (storage.foldername(name))[1] = auth.uid()::text
+    AND EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE id = auth.uid() AND role IN ('seller', 'admin')
+    )
+);
+
+DROP POLICY IF EXISTS "Sellers can manage own project files" ON storage.objects;
+CREATE POLICY "Sellers can manage own project files"
+ON storage.objects FOR DELETE TO authenticated
+USING (
+    bucket_id = 'project-files'
+    AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_current_user_admin())
+);
+
+DROP POLICY IF EXISTS "Sellers can upload project images" ON storage.objects;
+CREATE POLICY "Sellers can upload project images"
+ON storage.objects FOR INSERT TO authenticated
+WITH CHECK (
+    bucket_id = 'project-images'
+    AND (storage.foldername(name))[1] = auth.uid()::text
+    AND EXISTS (
+        SELECT 1 FROM public.profiles
+        WHERE id = auth.uid() AND role IN ('seller', 'admin')
+    )
+);
+
+DROP POLICY IF EXISTS "Sellers can delete project images" ON storage.objects;
+CREATE POLICY "Sellers can delete project images"
+ON storage.objects FOR DELETE TO authenticated
+USING (
+    bucket_id = 'project-images'
+    AND ((storage.foldername(name))[1] = auth.uid()::text OR public.is_current_user_admin())
+);
+
+DROP POLICY IF EXISTS "Buyers can upload payment proofs" ON storage.objects;
+CREATE POLICY "Buyers can upload payment proofs"
+ON storage.objects FOR INSERT TO authenticated
+WITH CHECK (
+    bucket_id = 'payment-proofs'
+    AND (storage.foldername(name))[1] = auth.uid()::text
+);
+
+DROP POLICY IF EXISTS "Admins can view payment proofs" ON storage.objects;
+CREATE POLICY "Admins can view payment proofs"
+ON storage.objects FOR SELECT TO authenticated
+USING (bucket_id = 'payment-proofs' AND public.is_current_user_admin());
+
+DROP POLICY IF EXISTS "Paid buyers can download project files" ON storage.objects;
+CREATE POLICY "Paid buyers can download project files"
+ON storage.objects FOR SELECT TO authenticated
+USING (
+    bucket_id = 'project-files'
+    AND EXISTS (
+        SELECT 1
+        FROM public.project_files AS pf
+        INNER JOIN public.orders AS o ON o.project_id = pf.project_id
+        WHERE o.buyer_id = auth.uid()
+          AND o.payment_status = 'paid'
+          AND (pf.archive_storage_key = storage.objects.name
+               OR pf.presentation_storage_key = storage.objects.name)
+    )
+);
 
 -- Public bucket for note thumbnails and downloadable study files. Upload/delete is
 -- restricted to administrators through storage object policies.

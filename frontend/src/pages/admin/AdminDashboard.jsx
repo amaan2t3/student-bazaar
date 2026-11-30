@@ -45,6 +45,11 @@ const adminSections = [
     title: 'Subject Notes Library',
     description: 'Add, update, or remove computing notes organized by degree, semester, and subject.',
     to: '/admin/notes'
+  },
+  {
+    title: 'Payment Proof Reviews',
+    description: 'Review EasyPaisa, JazzCash, and 1Bill screenshots before releasing project downloads.',
+    to: '/admin/payment-reviews'
   }
 ];
 

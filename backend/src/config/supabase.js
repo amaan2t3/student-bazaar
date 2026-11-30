@@ -43,7 +43,13 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 });
 
 const configuredServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-export const supabaseAdmin = (isSupabaseConfigured && configuredServiceKey)
+export const isSupabaseAdminConfigured = Boolean(
+  isSupabaseConfigured &&
+  configuredServiceKey &&
+  configuredServiceKey !== 'your-service-role-key'
+);
+
+export const supabaseAdmin = isSupabaseAdminConfigured
   ? createClient(supabaseUrl, configuredServiceKey, {
       auth: {
         autoRefreshToken: false,

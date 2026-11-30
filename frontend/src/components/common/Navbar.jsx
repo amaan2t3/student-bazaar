@@ -56,7 +56,7 @@ export const Navbar = () => {
         <div className="animate-ticker flex items-center gap-8 font-medium whitespace-nowrap text-[11px] sm:text-xs">
           <span><strong>Semester Fall 2026:</strong> 150+ verified computing projects with runnable code &amp; IEEE SRS documentation</span>
           <span className="text-[#C89D42]">&bull;</span>
-          <span><strong>Promo:</strong> Use code <span className="text-[#C89D42] font-mono font-bold">SEMESTER20</span> for 20% off verified project packages</span>
+          <span><strong>Admin WhatsApp:</strong> 0333-1234567 <span className="text-[#C89D42] font-mono font-bold">SEMESTER20</span> for 20% off verified project packages</span>
           <span className="text-[#C89D42]">&bull;</span>
           <span><strong>Viva-Ready Guarantee:</strong> Complete DB schemas, ERD diagrams, and PowerPoint defense slides included</span>
           <span className="text-[#C89D42]">&bull;</span>
@@ -65,7 +65,7 @@ export const Navbar = () => {
           {/* Continuous Duplicate Set for Smooth Infinity Loop */}
           <span><strong>Semester Fall 2026:</strong> 150+ verified computing projects with runnable code &amp; IEEE SRS documentation</span>
           <span className="text-[#C89D42]">&bull;</span>
-          <span><strong>Promo:</strong> Use code <span className="text-[#C89D42] font-mono font-bold">SEMESTER20</span> for 20% off verified project packages</span>
+          <span><strong>Admin WhatsApp:</strong> 0333-1234567 <span className="text-[#C89D42] font-mono font-bold">SEMESTER20</span> for 20% off verified project packages</span>
           <span className="text-[#C89D42]">&bull;</span>
           <span><strong>Viva-Ready Guarantee:</strong> Complete DB schemas, ERD diagrams, and PowerPoint defense slides included</span>
           <span className="text-[#C89D42]">&bull;</span>

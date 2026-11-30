@@ -13,6 +13,28 @@ const slugify = (text) => {
     .concat('-', Math.random().toString(36).substring(2, 6));
 };
 
+const saveProjectFiles = async (client, userId, projectId, files, isAdmin = false) => {
+  if (!files?.archive_storage_key) {
+    return { error: new Error('A project ZIP archive is required.') };
+  }
+
+  const ownedPrefix = `${userId}/`;
+  if (!isAdmin && (!files.archive_storage_key.startsWith(ownedPrefix) ||
+      (files.presentation_storage_key && !files.presentation_storage_key.startsWith(ownedPrefix)))) {
+    return { error: new Error('Project files must belong to the authenticated uploader.') };
+  }
+
+  return client.from('project_files').upsert([{
+    project_id: projectId,
+    archive_storage_key: files.archive_storage_key,
+    archive_file_name: files.archive_file_name || 'project-source.zip',
+    archive_size_bytes: Number(files.archive_size_bytes) || 0,
+    presentation_storage_key: files.presentation_storage_key || null,
+    presentation_file_name: files.presentation_file_name || null,
+    presentation_size_bytes: files.presentation_size_bytes ? Number(files.presentation_size_bytes) : null,
+  }], { onConflict: 'project_id' });
+};
+
 /**
  * @desc   Get public approved projects with academic filters
  * @route  GET /api/v1/projects
@@ -129,7 +151,13 @@ export const createProject = async (req, res) => {
       features_list,
       system_prerequisites,
       installation_guide,
-      package_includes
+      package_includes,
+      archive_storage_key,
+      archive_file_name,
+      archive_size_bytes,
+      presentation_storage_key,
+      presentation_file_name,
+      presentation_size_bytes
     } = req.body;
 
     if (!title || !summary || !detailed_description || !degree || !semester || !subject || !price_pkr || !installation_guide) {
@@ -144,6 +172,10 @@ export const createProject = async (req, res) => {
         success: false,
         message: 'Minimum project price is PKR 500.'
       });
+    }
+
+    if (!archive_storage_key) {
+      return res.status(400).json({ success: false, message: 'A project ZIP archive is required before publishing.' });
     }
 
     const slug = slugify(title);
@@ -196,6 +228,19 @@ export const createProject = async (req, res) => {
           });
         }
         projectToReturn = publishedProject;
+      }
+
+      const { error: filesError } = await saveProjectFiles(req.supabase, req.user.id, newProject.id, {
+        archive_storage_key,
+        archive_file_name,
+        archive_size_bytes,
+        presentation_storage_key,
+        presentation_file_name,
+        presentation_size_bytes
+      });
+      if (filesError) {
+        console.error('[Create Project Files Error]:', filesError);
+        return res.status(400).json({ success: false, message: filesError.message });
       }
 
       return res.status(201).json({
@@ -254,6 +299,7 @@ export const getAdminModerationQueue = async (req, res) => {
         .from('projects')
         .select(`
           *,
+          project_files:project_files(*),
           seller:seller_id (
             full_name,
             university
@@ -281,6 +327,7 @@ export const getAdminProjectById = async (req, res) => {
       .from('projects')
       .select(`
         *,
+        project_files:project_files(*),
         seller:seller_id (
           full_name,
           university,
@@ -318,7 +365,13 @@ export const updateAdminProject = async (req, res) => {
       features_list,
       system_prerequisites,
       installation_guide,
-      package_includes
+      package_includes,
+      archive_storage_key,
+      archive_file_name,
+      archive_size_bytes,
+      presentation_storage_key,
+      presentation_file_name,
+      presentation_size_bytes
     } = req.body;
 
     if (!title?.trim() || !summary?.trim() || !detailed_description?.trim() ||
@@ -370,6 +423,19 @@ export const updateAdminProject = async (req, res) => {
       .single();
 
     if (error) return res.status(400).json({ success: false, message: error.message });
+
+    if (archive_storage_key || presentation_storage_key) {
+      const { error: filesError } = await saveProjectFiles(req.supabase, req.user.id, req.params.id, {
+        archive_storage_key,
+        archive_file_name,
+        archive_size_bytes,
+        presentation_storage_key,
+        presentation_file_name,
+        presentation_size_bytes
+      }, req.user.role === 'admin');
+      if (filesError) return res.status(400).json({ success: false, message: filesError.message });
+    }
+
     return res.status(200).json({ success: true, message: 'Project updated successfully.', data });
   } catch (error) {
     console.error('[Admin Project Update Error]:', error);

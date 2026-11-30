@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { useAuth } from '../../context/AuthContext';
 import orderService from '../../services/orderService';
+import { isSupabaseConfigured, supabase } from '../../services/supabase';
 import Button from '../common/Button';
 
 export const CheckoutModal = ({ project, isOpen, onClose }) => {
@@ -11,10 +12,22 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
 
   const [paymentMethod, setPaymentMethod] = useState('easypaisa_simulated');
   const [accountNumber, setAccountNumber] = useState('03001234567');
-  const [pinCode, setPinCode] = useState('1234');
+  const [paymentProofFile, setPaymentProofFile] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [orderReceipt, setOrderReceipt] = useState(null);
+  const [paymentMethods, setPaymentMethods] = useState({
+    easypaisa: '03001234567',
+    jazzcash: '03019876543',
+    bank: 'PK36MEZN009988776655'
+  });
+
+  useEffect(() => {
+    if (!isOpen) return;
+    orderService.getPaymentMethods()
+      .then((response) => setPaymentMethods((previous) => ({ ...previous, ...(response.data || {}) })))
+      .catch(() => undefined);
+  }, [isOpen]);
 
   if (!isOpen || !project) return null;
 
@@ -24,17 +37,38 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
     setLoading(true);
 
     try {
+      if (!paymentProofFile) {
+        throw new Error('Upload a screenshot of your payment receipt before continuing.');
+      }
+
+      let paymentProofPath = null;
+      if (paymentProofFile) {
+        if (!isSupabaseConfigured) throw new Error('Payment proof storage is not configured.');
+        const { data: { user: currentUser }, error: userError } = await supabase.auth.getUser();
+        if (userError) throw userError;
+        if (!currentUser) throw new Error('Sign in again before uploading payment proof.');
+        const safeName = paymentProofFile.name.replace(/[^a-zA-Z0-9._-]/g, '-');
+        const randomPart = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now();
+        paymentProofPath = `${currentUser.id}/${randomPart}-${safeName}`;
+        const { error: uploadError } = await supabase.storage
+          .from('payment-proofs')
+          .upload(paymentProofPath, paymentProofFile, { contentType: paymentProofFile.type, upsert: false });
+        if (uploadError) throw uploadError;
+      }
+
       const response = await orderService.checkout({
         projectId: project.id,
         paymentMethod,
-        accountMobileOrCard: accountNumber
+        accountMobileOrCard: null,
+        paymentProofPath,
+        paymentProofName: paymentProofFile?.name || null
       });
 
       setOrderReceipt(response.data.receipt);
       setLoading(false);
     } catch (err) {
       setLoading(false);
-      setError(typeof err === 'string' ? err : 'Payment processing failed.');
+      setError(typeof err === 'string' ? err : err.message || 'Payment processing failed.');
     }
   };
 
@@ -122,7 +156,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
             <form onSubmit={handleProcessPayment} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-900 mb-2">
-                  Select Pakistani Payment Method
+                  Select admin payment method
                 </label>
 
                 <div className="grid grid-cols-2 gap-2">
@@ -131,7 +165,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                     type="button"
                     onClick={() => {
                       setPaymentMethod('easypaisa_simulated');
-                      setAccountNumber('03001234567');
+                      setAccountNumber(paymentMethods.easypaisa);
                     }}
                     className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all ${
                       paymentMethod === 'easypaisa_simulated'
@@ -151,7 +185,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                     type="button"
                     onClick={() => {
                       setPaymentMethod('jazzcash_simulated');
-                      setAccountNumber('03019876543');
+                      setAccountNumber(paymentMethods.jazzcash);
                     }}
                     className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all ${
                       paymentMethod === 'jazzcash_simulated'
@@ -166,32 +200,12 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                     </div>
                   </button>
 
-                  {/* Sandbox Card */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPaymentMethod('sandbox_card');
-                      setAccountNumber('4242 •••• •••• 4242');
-                    }}
-                    className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all ${
-                      paymentMethod === 'sandbox_card'
-                        ? 'border-gold bg-ivory/70 text-navy font-semibold ring-2 ring-gold-soft/30'
-                        : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
-                    }`}
-                  >
-
-                    <div className="text-xs">
-                      <div className="font-bold">Debit / Card</div>
-                      <div className="text-[10px] text-slate-500">Visa / Mastercard</div>
-                    </div>
-                  </button>
-
-                  {/* Bank Transfer */}
+                  {/* 1Bill */}
                   <button
                     type="button"
                     onClick={() => {
                       setPaymentMethod('bank_transfer');
-                      setAccountNumber('PK36MEZN009988776655');
+                      setAccountNumber(paymentMethods.bank);
                     }}
                     className={`p-3 rounded-xl border text-left flex items-center gap-2.5 transition-all ${
                       paymentMethod === 'bank_transfer'
@@ -201,45 +215,47 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                   >
 
                     <div className="text-xs">
-                      <div className="font-bold">1-Link Bank</div>
-                      <div className="text-[10px] text-slate-500">IBFT Transfer</div>
+                      <div className="font-bold">1Bill</div>
+                      <div className="text-[10px] text-slate-500">Admin 1Bill ID</div>
                     </div>
                   </button>
                 </div>
               </div>
 
-              {/* Dynamic Account / Mobile / Card Input */}
-              <div className="grid grid-cols-2 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {paymentMethod.includes('card') ? 'Card Number' : 'Account / Mobile Number'}
-                  </label>
-                  <input
-                    type="text"
-                    value={accountNumber}
-                    onChange={(e) => setAccountNumber(e.target.value)}
-                    className="w-full text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-mono focus:outline-none focus:border-gold"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
-                    {paymentMethod.includes('card') ? 'CVV' : 'Simulated MPIN'}
-                  </label>
-                  <input
-                    type="password"
-                    maxLength={4}
-                    value={pinCode}
-                    onChange={(e) => setPinCode(e.target.value)}
-                    className="w-full text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-slate-800 font-mono focus:outline-none focus:border-gold text-center tracking-widest"
-                    required
-                  />
-                </div>
+              <div className="rounded-xl border border-[#E8DBC5] bg-[#F5EFE6] px-3 py-3 text-xs text-[#6B531E]">
+                <span className="font-semibold">Send payment to admin {paymentMethod === 'easypaisa_simulated' ? 'EasyPaisa' : paymentMethod === 'jazzcash_simulated' ? 'JazzCash' : '1Bill'}:</span>
+                <span className="block mt-1 font-mono font-bold text-sm">{accountNumber}</span>
+                <span className="block mt-1 text-[11px]">This destination is provided by the administrator and cannot be changed here.</span>
               </div>
 
+              <div className="rounded-xl border border-amber-200 bg-amber-50/60 p-3">
+                  <label className="block text-xs font-semibold text-slate-800 mb-1">
+                    Payment screenshot <span className="text-red-600">*</span>
+                  </label>
+                  <p className="text-[11px] text-slate-500 mb-2">
+                    Send the amount to the admin destination above, then upload your payment receipt screenshot. Downloads unlock after admin verification.
+                  </p>
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0] || null;
+                      if (file && (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024)) {
+                        setError('Choose a PNG, JPG, or WebP screenshot smaller than 5 MB.');
+                        e.target.value = '';
+                        setPaymentProofFile(null);
+                        return;
+                      }
+                      setError('');
+                      setPaymentProofFile(file);
+                    }}
+                    className="w-full text-xs text-slate-700"
+                  />
+                  {paymentProofFile && <p className="mt-1 truncate text-xs font-medium text-emerald-700">Attached: {paymentProofFile.name}</p>}
+                </div>
+
               <div className="text-[11px] text-slate-400 text-center">
-                Sandbox Environment: Card / Mobile PIN simulation executes instant server authorization.
+                Manual payment review: your screenshot is checked by an administrator before the project files are released.
               </div>
 
               <Button
@@ -249,12 +265,12 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                 isLoading={loading}
                 className="w-full shadow-md text-base"
               >
-                Pay Rs. {Number(project.price_pkr || project.pricePKR).toLocaleString()} PKR & Download
+                Submit payment proof
               </Button>
             </form>
           </div>
         ) : (
-          /* STEP 2: Order Receipt & Instant Download Vault Access */
+          /* STEP 2: Payment Proof Receipt */
           <div className="text-center space-y-5 animate-in fade-in">
             <div className="w-14 h-14 rounded-full bg-gold-soft/30 text-navy-mid flex items-center justify-center mx-auto shadow-md">
 
@@ -262,13 +278,13 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
 
             <div className="space-y-1">
               <span className="text-xs font-bold uppercase tracking-wider text-navy-mid bg-ivory px-2.5 py-0.5 rounded-full border border-gold-soft">
-                Payment Verified &bull; 100% Successful
+                Payment proof submitted &bull; Pending review
               </span>
               <h3 className="text-2xl font-extrabold text-slate-900 pt-1">
-                Thank You for Your Order!
+                Proof received — thank you!
               </h3>
               <p className="text-xs text-slate-500">
-                Your payment has been ledgered in Pakistani Rupees (PKR).
+                An administrator will verify your screenshot. Your ZIP and PPT downloads will appear in My Downloads after approval.
               </p>
             </div>
 
@@ -283,7 +299,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                 <span className="font-mono text-navy-mid font-semibold">{orderReceipt.transactionReference}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-500">Amount Paid:</span>
+                <span className="text-slate-500">Amount submitted:</span>
                 <span className="font-bold text-slate-900">Rs. {orderReceipt.totalAmountPKR.toLocaleString()} PKR</span>
               </div>
               <div className="flex justify-between">
@@ -302,7 +318,7 @@ export const CheckoutModal = ({ project, isOpen, onClose }) => {
                 }}
                 className="w-full shadow-md"
               >
-                Go to My Downloads Vault
+                View My Downloads after approval
               </Button>
 
               <Button

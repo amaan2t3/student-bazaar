@@ -20,8 +20,32 @@ export const MyDownloads = () => {
     setLoading(true);
     orderService.getMyPurchases()
       .then(res => {
-        setPurchases(res.data || []);
+        const paidOrders = res.data || [];
+        setPurchases(paidOrders);
         setLoading(false);
+
+        // Prepare the secure ZIP/PPT links automatically for approved orders.
+        // The links still expire and can be regenerated with the button below.
+        Promise.allSettled(paidOrders.map(async (order) => {
+          const project = order.project || {};
+          const projectId = project.id || order.project_id;
+          const response = await orderService.getSecureDownloadUrl(projectId);
+          const { signedUrl, expiresInSeconds, fileName, files = [] } = response.data;
+          return [projectId, {
+            signedUrl,
+            secondsRemaining: expiresInSeconds,
+            fileName,
+            files,
+            title: project.title
+          }];
+        })).then((results) => {
+          const readyTokens = results
+            .filter((result) => result.status === 'fulfilled')
+            .map((result) => result.value);
+          if (readyTokens.length) {
+            setActiveTokens((previous) => ({ ...previous, ...Object.fromEntries(readyTokens) }));
+          }
+        });
       })
       .catch(err => {
         setError(typeof err === 'string' ? err : 'Failed to load purchased packages.');
@@ -39,7 +63,7 @@ export const MyDownloads = () => {
     setError('');
     try {
       const res = await orderService.getSecureDownloadUrl(projectId);
-      const { signedUrl, expiresInSeconds, fileName } = res.data;
+      const { signedUrl, expiresInSeconds, fileName, files = [] } = res.data;
 
       setActiveTokens(prev => ({
         ...prev,
@@ -47,6 +71,7 @@ export const MyDownloads = () => {
           signedUrl,
           secondsRemaining: expiresInSeconds,
           fileName,
+          files,
           title: projectTitle
         }
       }));
@@ -193,22 +218,17 @@ export const MyDownloads = () => {
                         </span>
                         <span className="text-[10px] text-navy-mid font-medium">Auto-expires for security</span>
                       </div>
-                      <div className="font-mono text-[11px] text-emerald-900 bg-white p-2 rounded border border-gold-soft truncate">
-                        {activeToken.signedUrl}
-                      </div>
-                      <div className="pt-1 flex items-center gap-2">
-                        <a
-                          href={activeToken.signedUrl}
-                          download={activeToken.fileName}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            alert(`Downloading ${activeToken.fileName} directly from secure signed cloud storage...`);
-                          }}
-                          className="px-3 py-1.5 bg-gold hover:bg-navy-mid text-white rounded-lg font-semibold text-xs inline-flex items-center gap-1.5 shadow-sm"
-                        >
-
-                          <span>Save Archive to Disk (.zip)</span>
-                        </a>
+                      <div className="pt-1 flex flex-wrap items-center gap-2">
+                        {(activeToken.files.length ? activeToken.files : [{ signedUrl: activeToken.signedUrl, fileName: activeToken.fileName, type: 'source_archive' }]).map((file) => (
+                          <a
+                            key={`${file.type}-${file.fileName}`}
+                            href={file.signedUrl}
+                            download={file.fileName}
+                            className="px-3 py-1.5 bg-gold hover:bg-navy-mid text-white rounded-lg font-semibold text-xs inline-flex items-center gap-1.5 shadow-sm"
+                          >
+                            <span>{file.type === 'presentation' ? 'Download PPT' : 'Download Project ZIP'}</span>
+                          </a>
+                        ))}
                       </div>
                     </div>
                   )}

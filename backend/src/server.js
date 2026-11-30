@@ -13,7 +13,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import teamRoutes from './routes/teamRoutes.js';
 import noteRoutes from './routes/noteRoutes.js';
-import { isSupabaseConfigured } from './config/supabase.js';
+import { isSupabaseConfigured, isSupabaseAdminConfigured, supabaseAdmin } from './config/supabase.js';
 
 dotenv.config();
 
@@ -198,6 +198,42 @@ app.use((err, req, res, next) => {
         ? 'Internal Server Error'
         : err.message || 'Internal Server Error',
   });
+});
+
+const ensureStorageBuckets = async () => {
+  if (!isSupabaseAdminConfigured) {
+    console.warn('[Supabase Storage] Skipping bucket provisioning because SUPABASE_SERVICE_ROLE_KEY is not configured.');
+    return;
+  }
+
+  const buckets = [
+    { id: 'project-files', public: false, fileSizeLimit: 157286400 },
+    { id: 'payment-proofs', public: false, fileSizeLimit: 5242880 },
+    { id: 'project-images', public: true, fileSizeLimit: 10485760 }
+  ];
+
+  const { data: existing, error: listError } = await supabaseAdmin.storage.listBuckets();
+  if (listError) {
+    console.error('[Supabase Storage] Could not list buckets:', listError.message);
+    return;
+  }
+
+  for (const bucket of buckets) {
+    if (existing?.some((current) => current.id === bucket.id)) continue;
+    const { error } = await supabaseAdmin.storage.createBucket(bucket.id, {
+      public: bucket.public,
+      fileSizeLimit: bucket.fileSizeLimit
+    });
+    if (error && !/already exists/i.test(error.message || '')) {
+      console.error(`[Supabase Storage] Could not create ${bucket.id}:`, error.message);
+    } else {
+      console.log(`[Supabase Storage] Created missing bucket: ${bucket.id}`);
+    }
+  }
+};
+
+ensureStorageBuckets().catch((error) => {
+  console.error('[Supabase Storage] Bucket provisioning failed:', error.message);
 });
 
 // Start server

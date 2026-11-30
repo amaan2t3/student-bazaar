@@ -47,6 +47,14 @@ export const AddProject = () => {
   const [pricePKR, setPricePKR] = useState('');
   const [screenshotUrl, setScreenshotUrl] = useState('');
   const [screenshotFile, setScreenshotFile] = useState(null);
+  const [archiveFile, setArchiveFile] = useState(null);
+  const [presentationFile, setPresentationFile] = useState(null);
+  const [archiveStorageKey, setArchiveStorageKey] = useState('');
+  const [archiveFileName, setArchiveFileName] = useState('');
+  const [archiveSizeBytes, setArchiveSizeBytes] = useState(0);
+  const [presentationStorageKey, setPresentationStorageKey] = useState('');
+  const [presentationFileName, setPresentationFileName] = useState('');
+  const [presentationSizeBytes, setPresentationSizeBytes] = useState(0);
   const [imageInputType, setImageInputType] = useState('url');
   const [demoVideoUrl, setDemoVideoUrl] = useState('');
 
@@ -92,6 +100,13 @@ export const AddProject = () => {
         setPrerequisites((project.system_prerequisites || []).join(', '));
         setPricePKR(String(project.price_pkr ?? ''));
         setScreenshotUrl(project.screenshots?.[0] || '');
+        const projectFiles = Array.isArray(project.project_files) ? project.project_files[0] : project.project_files;
+        setArchiveStorageKey(projectFiles?.archive_storage_key || '');
+        setArchiveFileName(projectFiles?.archive_file_name || '');
+        setArchiveSizeBytes(projectFiles?.archive_size_bytes || 0);
+        setPresentationStorageKey(projectFiles?.presentation_storage_key || '');
+        setPresentationFileName(projectFiles?.presentation_file_name || '');
+        setPresentationSizeBytes(projectFiles?.presentation_size_bytes || 0);
         setDemoVideoUrl(project.demo_video_url || '');
       })
       .catch((loadError) => {
@@ -143,12 +158,56 @@ export const AddProject = () => {
     setStep(prev => prev - 1);
   };
 
+  const handleProjectFileChange = (event, type) => {
+    const file = event.target.files?.[0] || null;
+    if (!file) return;
+
+    const isArchive = type === 'archive';
+    const validExtension = isArchive
+      ? /\.zip$/i.test(file.name)
+      : /\.(ppt|pptx)$/i.test(file.name);
+    const maxSize = isArchive ? 150 * 1024 * 1024 : 50 * 1024 * 1024;
+
+    if (!validExtension || file.size > maxSize) {
+      setError(`Choose a ${isArchive ? 'ZIP' : 'PPT/PPTX'} file smaller than ${isArchive ? '150' : '50'} MB.`);
+      event.target.value = '';
+      return;
+    }
+
+    setError('');
+    if (isArchive) setArchiveFile(file);
+    else setPresentationFile(file);
+  };
+
+  const uploadProjectFile = async (file, type) => {
+    if (!file) return null;
+    if (!isSupabaseConfigured) throw new Error('Configure Supabase before uploading project files.');
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError) throw userError;
+    if (!user) throw new Error('Sign in again before uploading project files.');
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '-');
+    const randomPart = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now();
+    const storagePath = `${user.id}/${randomPart}-${type}-${safeName}`;
+    const { error: uploadError } = await supabase.storage
+      .from('project-files')
+      .upload(storagePath, file, { contentType: file.type || 'application/octet-stream', upsert: false });
+    if (uploadError) throw uploadError;
+    return { storageKey: storagePath, fileName: file.name, sizeBytes: file.size };
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
     if (Number(pricePKR) < 500) {
       setError('Minimum project price is PKR 500.');
+      return;
+    }
+
+    if (!archiveFile && !archiveStorageKey) {
+      setError('Upload the project ZIP folder before saving this listing.');
+      setStep(5);
       return;
     }
 
@@ -180,6 +239,9 @@ export const AddProject = () => {
         projectImageUrl = data.publicUrl;
       }
 
+      let uploadedArchive = archiveFile ? await uploadProjectFile(archiveFile, 'archive') : null;
+      let uploadedPresentation = presentationFile ? await uploadProjectFile(presentationFile, 'presentation') : null;
+
       const projectData = {
         title: title.trim(),
         summary: summary.trim(),
@@ -196,7 +258,13 @@ export const AddProject = () => {
         features_list: featuresList,
         installation_guide: installationGuide.trim(),
         system_prerequisites: prerequisites.split(',').map(p => p.trim()),
-        package_includes: packageIncludes
+        package_includes: packageIncludes,
+        archive_storage_key: uploadedArchive?.storageKey || archiveStorageKey,
+        archive_file_name: uploadedArchive?.fileName || archiveFileName,
+        archive_size_bytes: uploadedArchive?.sizeBytes || archiveSizeBytes,
+        presentation_storage_key: uploadedPresentation?.storageKey || presentationStorageKey || null,
+        presentation_file_name: uploadedPresentation?.fileName || presentationFileName || null,
+        presentation_size_bytes: uploadedPresentation?.sizeBytes || presentationSizeBytes || null
       };
       if (isEditing) {
         await projectService.updateAdminProject(id, projectData);
@@ -630,6 +698,35 @@ export const AddProject = () => {
                 />
               )}
               {screenshotFile && <p className="mt-1 text-xs text-slate-500">{screenshotFile.name}</p>}
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/50 p-4">
+                <label className="block text-xs font-bold text-emerald-900 mb-1">
+                  Project ZIP folder <RequiredIcon />
+                </label>
+                <p className="text-[11px] text-slate-500 mb-2">The source code buyers receive after payment. Maximum 150 MB.</p>
+                <input
+                  type="file"
+                  accept=".zip,application/zip"
+                  onChange={(e) => handleProjectFileChange(e, 'archive')}
+                  className="w-full text-xs text-slate-700"
+                  required={!archiveStorageKey}
+                />
+                {(archiveFile || archiveFileName) && <p className="mt-2 truncate text-xs font-medium text-emerald-700">{archiveFile?.name || archiveFileName}</p>}
+              </div>
+
+              <div className="rounded-xl border border-[#E8DBC5] bg-[#F5EFE6]/50 p-4">
+                <label className="block text-xs font-bold text-[#8C6B23] mb-1">Presentation file</label>
+                <p className="text-[11px] text-slate-500 mb-2">Optional PPT or PPTX slides included with the purchase. Maximum 50 MB.</p>
+                <input
+                  type="file"
+                  accept=".ppt,.pptx,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation"
+                  onChange={(e) => handleProjectFileChange(e, 'presentation')}
+                  className="w-full text-xs text-slate-700"
+                />
+                {(presentationFile || presentationFileName) && <p className="mt-2 truncate text-xs font-medium text-[#8C6B23]">{presentationFile?.name || presentationFileName}</p>}
+              </div>
             </div>
 
             <div>

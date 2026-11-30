@@ -1,6 +1,16 @@
 import api from './api';
 
 export const orderService = {
+  // Public receiving accounts shown during checkout
+  async getPaymentMethods() {
+    try {
+      const response = await api.get('/orders/payment-methods');
+      return response.data;
+    } catch (err) {
+      throw err.response?.data?.message || 'Failed to load payment methods.';
+    }
+  },
+
   // Process checkout in PKR
   async checkout(orderData) {
     try {
