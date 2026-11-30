@@ -15,6 +15,7 @@ export const Navbar = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [logoutError, setLogoutError] = useState('');
   const navigate = useNavigate();
+  const whatsappNumber = '+923281923524';
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -51,26 +52,41 @@ export const Navbar = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-slate-200/90 shadow-subtle">
-      {/* ── 1. Top Continuously Scrolling Horizontal Announcement Ticker ── */}
-      <div className="w-full bg-slate-950 text-slate-200 text-xs py-1.5 border-b border-slate-800 overflow-hidden relative select-none">
-        <div className="animate-ticker flex items-center gap-8 font-medium whitespace-nowrap text-[11px] sm:text-xs">
-          <span><strong>Semester Fall 2026:</strong> 150+ verified computing projects with runnable code &amp; IEEE SRS documentation</span>
-          <span className="text-[#C89D42]">&bull;</span>
-          <span><strong>Admin WhatsApp:</strong> 0333-1234567 <span className="text-[#C89D42] font-mono font-bold">SEMESTER20</span> for 20% off verified project packages</span>
-          <span className="text-[#C89D42]">&bull;</span>
-          <span><strong>Viva-Ready Guarantee:</strong> Complete DB schemas, ERD diagrams, and PowerPoint defense slides included</span>
-          <span className="text-[#C89D42]">&bull;</span>
-          <span><strong>Student Sellers:</strong> Monetize your university coursework and earn up to Rs. 25,000/mo</span>
-          <span className="text-[#C89D42]">&bull;</span>
-          {/* Continuous Duplicate Set for Smooth Infinity Loop */}
-          <span><strong>Semester Fall 2026:</strong> 150+ verified computing projects with runnable code &amp; IEEE SRS documentation</span>
-          <span className="text-[#C89D42]">&bull;</span>
-          <span><strong>Admin WhatsApp:</strong> 0333-1234567 <span className="text-[#C89D42] font-mono font-bold">SEMESTER20</span> for 20% off verified project packages</span>
-          <span className="text-[#C89D42]">&bull;</span>
-          <span><strong>Viva-Ready Guarantee:</strong> Complete DB schemas, ERD diagrams, and PowerPoint defense slides included</span>
-          <span className="text-[#C89D42]">&bull;</span>
-          <span><strong>Student Sellers:</strong> Monetize your university coursework and earn up to Rs. 25,000/mo</span>
-          <span className="text-[#C89D42]">&bull;</span>
+      {/* ── 1. Contact and Social Bar ── */}
+      <div className="w-full border-b border-gold/40 bg-navy text-white">
+        <div className="mx-auto flex min-h-[34px] max-w-7xl items-center justify-between gap-3 px-4 text-xs sm:px-6 lg:px-8">
+          <a href="mailto:studentbazaar.pk@gmail.com" title="Email StudentBazaar" className="inline-flex items-center gap-2 whitespace-nowrap hover:text-gold-soft">
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+            <span>studentbazaar.pk@gmail.com</span>
+          </a>
+
+          <a href={`https://wa.me/${whatsappNumber.replace('+', '')}`} target="_blank" rel="noreferrer" title="Open WhatsApp chat" className="hidden truncate text-center font-bold sm:block hover:text-gold-soft">
+            Student Bazaar Official WhatsApp Number : {whatsappNumber}
+          </a>
+
+          <div className="flex shrink-0 items-center gap-3" aria-label="Social media links">
+            <a href="https://www.facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="text-[#1877F2] hover:brightness-125">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path fill="white" d="M13.3 20v-7h2.4l.4-2.7h-2.8V8.6c0-.8.2-1.4 1.4-1.4h1.5V4.8c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v1.8H8v2.7h2.3v7h3Z" /></svg>
+            </a>
+            <a href="https://www.instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="text-[#E4405F] hover:brightness-125">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="https://www.youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="text-[#FF0000] hover:brightness-125">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2 12a29 29 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29 29 0 0 0 22 12a29 29 0 0 0-.4-4.8ZM10 15.4V8.6l6 3.4-6 3.4Z" /></svg>
+            </a>
+            <a href="https://www.tiktok.com" target="_blank" rel="noreferrer" aria-label="TikTok" className="hover:brightness-125">
+              <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#25F4EE" d="M14.5 3h3.1c.2 1.8 1.2 3 3 3.5v3.1c-1.1-.1-2.1-.4-3-1v6.1a5.6 5.6 0 1 1-5.6-5.6c.4 0 .8 0 1.2.1v3.2a2.5 2.5 0 1 0 1.3 2.3V3Z" />
+                <path fill="#FE2C55" d="M13 4.2h2.5c.2 1.8 1.2 3 3 3.5v2.1c-1.1-.1-2.1-.4-3-1v6.1a5.6 5.6 0 1 1-5.6-5.6c.4 0 .8 0 1.2.1v2.2a2.5 2.5 0 1 0 1.9 2.4V4.2Z" />
+                <path fill="white" d="M13.7 3.5h2.4c.2 1.8 1.2 3 3 3.5v2.1c-1.1-.1-2.1-.4-3-1v6.1a5.6 5.6 0 1 1-5.6-5.6c.4 0 .8 0 1.2.1v2.3a2.5 2.5 0 1 0 2 2.4V3.5Z" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
 
