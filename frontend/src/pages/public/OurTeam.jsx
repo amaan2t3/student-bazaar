@@ -111,16 +111,20 @@ export const OurTeam = () => {
                 </div>
 
                 {/* Social links */}
-                <div className="pt-6 mt-4 border-t border-slate-100 flex items-center justify-center gap-3 text-slate-400">
+                <div className="pt-6 mt-4 border-t border-slate-100 flex items-center justify-center gap-3 text-black">
                   {member.linkedin_url && (
                     <a
                       href={member.linkedin_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-lg hover:bg-slate-100 hover:text-[#0A66C2] transition-colors"
+                      aria-label={`Open ${member.name}'s LinkedIn profile`}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#0A66C2] hover:bg-blue-50 transition-colors"
                       title="LinkedIn"
                     >
-
+                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M5.2 3.5A2.2 2.2 0 1 1 5.2 8a2.2 2.2 0 0 1 0-4.5ZM3.4 9.7h3.6v10.8H3.4V9.7Zm5.8 0h3.5v1.5h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6v5.6h-3.6v-5c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8v5.1H9.2V9.7Z" />
+                      </svg>
+                      <span className="sr-only">LinkedIn</span>
                     </a>
                   )}
                   {member.github_url && (
@@ -128,10 +132,14 @@ export const OurTeam = () => {
                       href={member.github_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                      aria-label={`Open ${member.name}'s GitHub profile`}
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-800 hover:bg-slate-100 transition-colors"
                       title="GitHub"
                     >
-
+                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path fillRule="evenodd" d="M12 2.8a9.2 9.2 0 0 0-2.9 17.9c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 0 1.5 1 1.5 1 .9 1.5 2.4 1.1 3 .8.1-.6.3-1.1.6-1.4-2.2-.3-4.5-1.1-4.5-4.8 0-1.1.4-2 .9-2.7-.1-.2-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.3 9.3 0 0 1 4.9 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.4.1 2.6.6.7.9 1.6.9 2.7 0 3.7-2.3 4.5-4.5 4.8.3.3.6 1 .6 1.9v2.8c0 .3.2.6.7.5A9.2 9.2 0 0 0 12 2.8Z" clipRule="evenodd" />
+                      </svg>
+                      <span className="sr-only">GitHub</span>
                     </a>
                   )}
                   {member.twitter_url && (
@@ -151,35 +159,7 @@ export const OurTeam = () => {
           </div>
         )}
 
-        {/* ── Values Banner ── */}
-        <div className="bg-[#101827] text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-slate-800 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
-          <div className="space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#D6B779]/10 text-[#D6B779] flex items-center justify-center mx-auto md:mx-0">
-             </div>
-            <h4 className="text-lg font-bold text-white">Strict Academic Rigor</h4>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Every project is screened against university guidelines, plagiarism ethics, and architectural standards.
-            </p>
-          </div>
 
-          <div className="space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#D6B779]/10 text-[#D6B779] flex items-center justify-center mx-auto md:mx-0">
-             </div>
-            <h4 className="text-lg font-bold text-white">Empowering Student Sellers</h4>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Top students can monetize verified lab work, final year projects, and semester coursework through local PKR payouts.
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <div className="w-12 h-12 rounded-2xl bg-[#D6B779]/10 text-[#D6B779] flex items-center justify-center mx-auto md:mx-0">
-             </div>
-            <h4 className="text-lg font-bold text-white">Campus Ambassador Program</h4>
-            <p className="text-xs sm:text-sm text-slate-400">
-              Represent studentBazaar at FAST, NUST, PUCIT, COMSATS, UET, and GIKI to earn stipends and developer perks.
-            </p>
-          </div>
-        </div>
 
         {/* ── Contact CTA ── */}
         <div className="text-center bg-[#F8F5ED] rounded-3xl p-10 border border-[#D6B779]/30 space-y-4">
