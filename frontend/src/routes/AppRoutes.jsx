@@ -25,6 +25,8 @@ import TeamManagement from '../pages/admin/TeamManagement';
 import ContactSettings from '../pages/admin/ContactSettings';
 import MyDownloads from '../pages/buyer/MyDownloads';
 import NotFound from '../pages/public/NotFound';
+import SubjectNotes from '../pages/public/SubjectNotes';
+import NotesManagement from '../pages/admin/NotesManagement';
 
 const HideMarketplaceForAdmin = ({ children }) => {
   const { role, loading } = useAuth();
@@ -56,6 +58,7 @@ export const AppRoutes = () => {
         <Route path="/how-it-works" element={<HideMarketplaceForAdmin><HowItWorks /></HideMarketplaceForAdmin>} />
         <Route path="/academic-integrity" element={<HideMarketplaceForAdmin><AcademicIntegrity /></HideMarketplaceForAdmin>} />
         <Route path="/contact" element={<HideMarketplaceForAdmin><Contact /></HideMarketplaceForAdmin>} />
+        <Route path="/notes" element={<HideMarketplaceForAdmin><SubjectNotes /></HideMarketplaceForAdmin>} />
         <Route path="/team" element={<HideMarketplaceForAdmin><OurTeam /></HideMarketplaceForAdmin>} />
         <Route path="/our-team" element={<HideMarketplaceForAdmin><OurTeam /></HideMarketplaceForAdmin>} />
         <Route path="/login" element={<Login />} />
@@ -80,6 +83,7 @@ export const AppRoutes = () => {
         <Route path="/admin/contact-messages" element={<RequireRole roles={['admin']}><ContactMessages /></RequireRole>} />
         <Route path="/admin/team" element={<RequireRole roles={['admin']}><TeamManagement /></RequireRole>} />
         <Route path="/admin/contact-settings" element={<RequireRole roles={['admin']}><ContactSettings /></RequireRole>} />
+        <Route path="/admin/notes" element={<RequireRole roles={['admin']}><NotesManagement /></RequireRole>} />
 
         {/* Phase 8 Buyer Private Download Vault */}
         <Route path="/my-downloads" element={<RequireRole roles={['buyer']}><MyDownloads /></RequireRole>} />

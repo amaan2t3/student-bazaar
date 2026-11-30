@@ -6,6 +6,7 @@ import { useAuth } from '../../context/AuthContext';
 import projectService from '../../services/projectService';
 import Button from '../../components/common/Button';
 import { isSupabaseConfigured, supabase } from '../../services/supabase';
+import { RequiredIcon } from '../../components/common/Icons';
 
 export const AddProject = () => {
   const { role } = useAuth();
@@ -277,7 +278,7 @@ export const AddProject = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Target Degree Program <span className="text-red-500">*</span>
+                  Target Degree Program <RequiredIcon />
                 </label>
                 <select
                   value={degree}
@@ -295,7 +296,7 @@ export const AddProject = () => {
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Target Semester <span className="text-red-500">*</span>
+                  Target Semester <RequiredIcon />
                 </label>
                 <select
                   value={semester}
@@ -315,7 +316,7 @@ export const AddProject = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Course / Subject <span className="text-red-500">*</span>
+                  Course / Subject <RequiredIcon />
                 </label>
                 <select
                   value={subject}
@@ -357,7 +358,7 @@ export const AddProject = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Project Title <span className="text-red-500">*</span>
+                Project Title <RequiredIcon />
               </label>
               <input
                 type="text"
@@ -371,7 +372,7 @@ export const AddProject = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Short Summary (Max 2 sentences) <span className="text-red-500">*</span>
+                Short Summary (Max 2 sentences) <RequiredIcon />
               </label>
               <input
                 type="text"
@@ -385,7 +386,7 @@ export const AddProject = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Detailed Scope & Architectural Features <span className="text-red-500">*</span>
+                Detailed Scope & Architectural Features <RequiredIcon />
               </label>
               <textarea
                 rows={4}
@@ -535,7 +536,7 @@ export const AddProject = () => {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Step-by-Step Installation Walkthrough <span className="text-red-500">*</span>
+                Step-by-Step Installation Walkthrough <RequiredIcon />
               </label>
               <textarea
                 rows={5}
@@ -558,7 +559,7 @@ export const AddProject = () => {
 
             <div className="bg-ivory border border-gold-soft p-4 rounded-xl space-y-2">
               <label className="block text-xs font-bold text-emerald-900 uppercase">
-                Fixed Project Price (PKR) <span className="text-red-500">*</span>
+                Fixed Project Price (PKR) <RequiredIcon />
               </label>
               <div className="relative max-w-xs">
                 <input

@@ -1,6 +1,6 @@
 import express from 'express';
 import { getNotes, getNoteById, createNote, updateNote, deleteNote } from '../controllers/noteController.js';
-import { supabase, isSupabaseConfigured } from '../config/supabase.js';
+import { supabase, isSupabaseConfigured, createSupabaseUserClient } from '../config/supabase.js';
 
 const router = express.Router();
 
@@ -36,6 +36,9 @@ const requireAdmin = async (req, res, next) => {
     }
 
     req.user = user;
+    // Use the verified admin JWT for the database operation so RLS can
+    // recognize the administrator even when the server service key is absent.
+    req.supabase = createSupabaseUserClient(token);
     next();
   } catch (err) {
     console.error('[requireAdmin]', err);

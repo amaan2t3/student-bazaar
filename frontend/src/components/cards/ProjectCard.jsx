@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 
 import { useCart } from '../../context/CartContext';
+import { CartIcon, HeartIcon } from '../common/Icons';
 
 export const ProjectCard = ({ project }) => {
   const { toggleWishlist, isInWishlist, addToCart, isInCart } = useCart();
@@ -49,7 +50,7 @@ export const ProjectCard = ({ project }) => {
           title={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
           aria-label={wishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
         >
-
+          <HeartIcon filled={wishlisted} />
         </button>
       </div>
 
@@ -128,7 +129,7 @@ export const ProjectCard = ({ project }) => {
               title={inCart ? 'In cart' : 'Add to cart'}
               aria-label={inCart ? 'Item in cart' : 'Add to cart'}
             >
-
+              {inCart ? <span className="relative"><CartIcon className="h-4 w-4" /><span className="absolute -right-1 -top-1 h-1.5 w-1.5 rounded-full bg-emerald-500" /></span> : <CartIcon className="h-4 w-4" />}
             </button>
 
             <Link

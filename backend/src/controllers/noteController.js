@@ -13,13 +13,14 @@ const requireSupabase = (res) => {
 export const getNotes = async (req, res) => {
   if (requireSupabase(res)) return;
   try {
-    const { degree, semester, subject, search } = req.query;
-    let query = supabase.from('notes').select('*').order('degree').order('semester').order('subject').order('created_at', { ascending: false });
+    const { degree, semester, subject, category, search } = req.query;
+    let query = (req.supabase || supabase).from('notes').select('*').order('degree').order('semester').order('subject').order('created_at', { ascending: false });
 
     if (degree) query = query.eq('degree', degree);
     if (semester) query = query.eq('semester', Number(semester));
     if (subject) query = query.eq('subject', subject);
-    if (search) query = query.or(`title.ilike.%${search}%,content.ilike.%${search}%`);
+    if (category) query = query.eq('category', category);
+    if (search) query = query.or(`title.ilike.%${search}%,content.ilike.%${search}%,subject.ilike.%${search}%,category.ilike.%${search}%`);
 
     const { data, error } = await query;
     if (error) throw error;
@@ -35,7 +36,7 @@ export const getNotes = async (req, res) => {
 export const getNoteById = async (req, res) => {
   if (requireSupabase(res)) return;
   try {
-    const { data, error } = await supabase.from('notes').select('*').eq('id', req.params.id).single();
+    const { data, error } = await (req.supabase || supabase).from('notes').select('*').eq('id', req.params.id).single();
     if (error || !data) return res.status(404).json({ success: false, message: 'Note not found.' });
     res.json({ success: true, data });
   } catch (err) {
@@ -48,21 +49,27 @@ export const getNoteById = async (req, res) => {
 export const createNote = async (req, res) => {
   if (requireSupabase(res)) return;
   try {
-    const { title, subject, degree, semester, content, file_url } = req.body;
+    const { title, subject, degree, semester, category, content, file_url, image_url, pdf_url, attachment_url, attachment_name, attachment_type } = req.body;
     if (!title || !subject) return res.status(400).json({ success: false, message: 'Title and subject are required.' });
 
     const payload = {
       title: title.trim(),
       subject: subject.trim(),
+      category: category?.trim() || 'Computing Fundamentals',
       degree: degree?.trim() || null,
       semester: semester ? Number(semester) : null,
       content: content?.trim() || null,
       file_url: file_url?.trim() || null,
+      image_url: image_url?.trim() || null,
+      pdf_url: pdf_url?.trim() || null,
+      attachment_url: attachment_url?.trim() || null,
+      attachment_name: attachment_name?.trim() || null,
+      attachment_type: attachment_type?.trim() || null,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString(),
     };
 
-    const { data, error } = await supabase.from('notes').insert([payload]).select().single();
+    const { data, error } = await (req.supabase || supabase).from('notes').insert([payload]).select().single();
     if (error) throw error;
     res.status(201).json({ success: true, data, message: 'Note created successfully.' });
   } catch (err) {
@@ -75,17 +82,23 @@ export const createNote = async (req, res) => {
 export const updateNote = async (req, res) => {
   if (requireSupabase(res)) return;
   try {
-    const { title, subject, degree, semester, content, file_url } = req.body;
+    const { title, subject, degree, semester, category, content, file_url, image_url, pdf_url, attachment_url, attachment_name, attachment_type } = req.body;
     const payload = { updated_at: new Date().toISOString() };
 
     if (title !== undefined) payload.title = title.trim();
     if (subject !== undefined) payload.subject = subject.trim();
+    if (category !== undefined) payload.category = category?.trim() || 'Computing Fundamentals';
     if (degree !== undefined) payload.degree = degree?.trim() || null;
     if (semester !== undefined) payload.semester = semester ? Number(semester) : null;
     if (content !== undefined) payload.content = content?.trim() || null;
     if (file_url !== undefined) payload.file_url = file_url?.trim() || null;
+    if (image_url !== undefined) payload.image_url = image_url?.trim() || null;
+    if (pdf_url !== undefined) payload.pdf_url = pdf_url?.trim() || null;
+    if (attachment_url !== undefined) payload.attachment_url = attachment_url?.trim() || null;
+    if (attachment_name !== undefined) payload.attachment_name = attachment_name?.trim() || null;
+    if (attachment_type !== undefined) payload.attachment_type = attachment_type?.trim() || null;
 
-    const { data, error } = await supabase.from('notes').update(payload).eq('id', req.params.id).select().single();
+    const { data, error } = await (req.supabase || supabase).from('notes').update(payload).eq('id', req.params.id).select().single();
     if (error) throw error;
     if (!data) return res.status(404).json({ success: false, message: 'Note not found.' });
     res.json({ success: true, data, message: 'Note updated successfully.' });
@@ -99,7 +112,7 @@ export const updateNote = async (req, res) => {
 export const deleteNote = async (req, res) => {
   if (requireSupabase(res)) return;
   try {
-    const { error } = await supabase.from('notes').delete().eq('id', req.params.id);
+    const { error } = await (req.supabase || supabase).from('notes').delete().eq('id', req.params.id);
     if (error) throw error;
     res.json({ success: true, message: 'Note deleted successfully.' });
   } catch (err) {

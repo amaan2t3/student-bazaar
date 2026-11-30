@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
 import noteService from '../../services/noteService';
-import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE } from '../../data/academicData';
+import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE, NOTE_CATEGORIES } from '../../data/academicData';
 import Badge from '../../components/common/Badge';
+import { BookOpenIcon, SearchIcon, FileTextIcon, XIcon } from '../../components/common/Icons';
 
 const DEGREE_OPTIONS = [{ id: '', name: 'All Degrees' }, ...DEGREES];
 
@@ -14,7 +15,8 @@ export const SubjectNotes = () => {
   const [selectedDegree, setSelectedDegree] = useState('');
   const [selectedSemester, setSelectedSemester] = useState('');
   const [selectedSubject, setSelectedSubject] = useState('');
-  const [expandedNote, setExpandedNote] = useState(null);
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [previewNote, setPreviewNote] = useState(null);
 
   // Subjects available based on selected degree + semester
   const availableSubjects = selectedDegree && selectedSemester
@@ -29,6 +31,7 @@ export const SubjectNotes = () => {
       if (selectedDegree) params.degree = selectedDegree;
       if (selectedSemester) params.semester = selectedSemester;
       if (selectedSubject) params.subject = selectedSubject;
+      if (selectedCategory) params.category = selectedCategory;
       if (search.trim()) params.search = search.trim();
       const res = await noteService.getNotes(params);
       setNotes(res.data || []);
@@ -37,7 +40,7 @@ export const SubjectNotes = () => {
     } finally {
       setLoading(false);
     }
-  }, [selectedDegree, selectedSemester, selectedSubject, search]);
+  }, [selectedDegree, selectedSemester, selectedSubject, selectedCategory, search]);
 
   useEffect(() => {
     const timer = setTimeout(fetchNotes, 350);
@@ -48,6 +51,7 @@ export const SubjectNotes = () => {
     setSelectedDegree(e.target.value);
     setSelectedSemester('');
     setSelectedSubject('');
+    setSelectedCategory('');
   };
 
   const handleSemesterChange = (e) => {
@@ -62,7 +66,7 @@ export const SubjectNotes = () => {
     setSearch('');
   };
 
-  const hasFilters = selectedDegree || selectedSemester || selectedSubject || search;
+  const hasFilters = selectedDegree || selectedSemester || selectedSubject || selectedCategory || search;
 
   // Group notes by degree → semester → subject
   const grouped = notes.reduce((acc, note) => {
@@ -87,6 +91,7 @@ export const SubjectNotes = () => {
             <div>
               <div className="flex items-center gap-2 mb-2">
 
+                <BookOpenIcon className="h-4 w-4 text-[#C89D42]" />
                 <span className="text-xs font-semibold uppercase tracking-widest text-slate-500">Academic Resource Library</span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Subject Notes</h1>
@@ -108,7 +113,7 @@ export const SubjectNotes = () => {
           <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
             {/* Search */}
             <div className="relative flex-1 min-w-0 max-w-xs">
-
+              <SearchIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-slate-400" />
               <input
                 type="text"
                 value={search}
@@ -145,6 +150,14 @@ export const SubjectNotes = () => {
                   {availableSubjects.map(s => <option key={s} value={s}>{s}</option>)}
                 </select>
 
+              </div>
+
+              {/* Category */}
+              <div className="relative">
+                <select value={selectedCategory} onChange={e => setSelectedCategory(e.target.value)} className={selectClass}>
+                  <option value="">All Topics</option>
+                  {NOTE_CATEGORIES.filter(category => category !== 'Other').map(category => <option key={category} value={category}>{category}</option>)}
+                </select>
               </div>
 
               {hasFilters && (
@@ -221,53 +234,49 @@ export const SubjectNotes = () => {
                               <Badge variant="default" size="sm">{subjectNotes.length} {subjectNotes.length === 1 ? 'note' : 'notes'}</Badge>
                             </div>
 
-                            {/* Notes list */}
-                            <div className="divide-y divide-slate-100">
+                            {/* Notes cards */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
                               {subjectNotes.map(note => (
-                                <div key={note.id} className="px-4 py-3">
-                                  <div className="flex items-start justify-between gap-3">
-                                    <div className="flex items-start gap-3 min-w-0 flex-1">
-
-                                      <div className="min-w-0">
-                                        <button
-                                          className="text-sm font-medium text-slate-800 hover:text-slate-900 text-left leading-snug"
-                                          onClick={() => setExpandedNote(expandedNote === note.id ? null : note.id)}
-                                        >
-                                          {note.title}
-                                        </button>
-                                        {note.content && expandedNote === note.id && (
-                                          <div className="mt-2 text-sm text-slate-600 leading-relaxed whitespace-pre-line border-t border-slate-100 pt-2">
-                                            {note.content}
-                                          </div>
-                                        )}
-                                        <div className="flex items-center gap-2 mt-1">
-                                          <span className="text-xs text-slate-400">
-                                            {new Date(note.created_at).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' })}
-                                          </span>
-                                          {note.content && (
-                                            <button
-                                              onClick={() => setExpandedNote(expandedNote === note.id ? null : note.id)}
-                                              className="text-xs text-[#C89D42] hover:underline font-medium"
-                                            >
-                                              {expandedNote === note.id ? 'Show less' : 'Read more'}
-                                            </button>
-                                          )}
-                                        </div>
+                                <article key={note.id} className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white transition-shadow hover:shadow-md">
+                                  <div className="relative h-36 bg-gradient-to-br from-slate-900 via-slate-800 to-[#8C6B23]">
+                                    {note.image_url ? (
+                                      <img src={note.image_url} alt="" className="h-full w-full object-cover" loading="lazy" />
+                                    ) : (
+                                      <div className="h-full flex items-center justify-center">
+                                        <BookOpenIcon className="h-10 w-10 text-white/70" />
                                       </div>
+                                    )}
+                                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-8">
+                                      <Badge variant="accent" size="sm">{note.category || 'Computing Fundamentals'}</Badge>
                                     </div>
-                                    {note.file_url && (
-                                      <a
-                                        href={note.file_url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="shrink-0 inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-md transition-colors"
+                                  </div>
+                                  <div className="flex flex-1 flex-col p-4">
+                                    <h4 className="font-semibold leading-snug text-slate-900 line-clamp-2">{note.title}</h4>
+                                    <p className="mt-1 text-xs text-slate-500">
+                                      {note.degree || 'General'}{note.semester ? ` · Semester ${note.semester}` : ''}
+                                    </p>
+                                    <p className="mt-3 text-sm leading-relaxed text-slate-600 line-clamp-3">
+                                      {note.content || 'Open this note to preview its study material.'}
+                                    </p>
+                                    <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+                                      <span className="text-xs text-slate-400">
+                                        {new Date(note.created_at).toLocaleDateString('en-PK', { day: 'numeric', month: 'short', year: 'numeric' })}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() => setPreviewNote(note)}
+                                        className="inline-flex items-center rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/30"
                                       >
-
-                                        Download
+                                        Preview note
+                                      </button>
+                                    </div>
+                                    {(note.attachment_url || note.pdf_url || note.file_url) && (
+                                      <a href={note.attachment_url || note.pdf_url || note.file_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-[#8C6B23] hover:underline">
+                                        <FileTextIcon className="h-3.5 w-3.5" /> {note.attachment_name || 'Open study file'}
                                       </a>
                                     )}
                                   </div>
-                                </div>
+                                </article>
                               ))}
                             </div>
                           </div>
@@ -281,6 +290,38 @@ export const SubjectNotes = () => {
           </div>
         )}
       </div>
+
+      {previewNote && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="note-preview-title">
+          <div className="max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6">
+              <div className="min-w-0 pr-4">
+                <p className="text-xs font-semibold text-[#8C6B23]">Note preview</p>
+                <h2 id="note-preview-title" className="mt-1 truncate text-lg font-bold text-slate-900">{previewNote.title}</h2>
+              </div>
+              <button type="button" onClick={() => setPreviewNote(null)} aria-label="Close note preview" className="rounded-lg p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/20">
+                <XIcon />
+              </button>
+            </div>
+            {previewNote.image_url && <img src={previewNote.image_url} alt="" className="max-h-72 w-full object-cover" />}
+            <div className="space-y-4 px-5 py-5 sm:px-6">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="accent" size="sm">{previewNote.category || 'Computing Fundamentals'}</Badge>
+                <span className="text-xs text-slate-500">{previewNote.subject}</span>
+                {previewNote.degree && <span className="text-xs text-slate-500">{previewNote.degree}{previewNote.semester ? ` · Semester ${previewNote.semester}` : ''}</span>}
+              </div>
+              <div className="whitespace-pre-line text-sm leading-7 text-slate-700">
+                {previewNote.content || 'No description was added for this note.'}
+              </div>
+              {(previewNote.attachment_url || previewNote.pdf_url || previewNote.file_url) && (
+                <a href={previewNote.attachment_url || previewNote.pdf_url || previewNote.file_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-[#F5EFE6] px-3 py-2 text-sm font-semibold text-[#8C6B23] hover:bg-[#E8DBC5]">
+                  <FileTextIcon className="h-4 w-4" /> {previewNote.attachment_name || 'Open full study file'}
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

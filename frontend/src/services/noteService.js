@@ -31,6 +31,10 @@ export const noteService = {
     }
   },
 
+  // Supported attachment fields: image_url, pdf_url, and attachment_url.
+  // attachment_url supports presentations, spreadsheets, documents, archives,
+  // and other study files. file_url remains supported for older notes.
+
   // Admin: update an existing note
   async updateNote(id, data) {
     try {

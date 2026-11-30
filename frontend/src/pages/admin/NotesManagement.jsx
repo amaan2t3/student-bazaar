@@ -1,19 +1,28 @@
 import React, { useState, useEffect, useCallback } from 'react';
 
 import noteService from '../../services/noteService';
-import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE } from '../../data/academicData';
+import { DEGREES, SEMESTERS, SUBJECTS_BY_DEGREE, NOTE_CATEGORIES } from '../../data/academicData';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
+import { BookOpenIcon, PencilIcon, TrashIcon, XIcon, SearchIcon, ImageIcon, FileTextIcon } from '../../components/common/Icons';
+import { isSupabaseConfigured, supabase } from '../../services/supabase';
 
 const DEGREE_OPTIONS = DEGREES;
 
 const EMPTY_FORM = {
   title: '',
   subject: '',
+  category: 'Computing Fundamentals',
+  custom_category: '',
   degree: '',
   semester: '',
   content: '',
   file_url: '',
+  image_url: '',
+  pdf_url: '',
+  attachment_url: '',
+  attachment_name: '',
+  attachment_type: '',
 };
 
 export const NotesManagement = () => {
@@ -22,6 +31,9 @@ export const NotesManagement = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingNote, setEditingNote] = useState(null);
   const [formData, setFormData] = useState(EMPTY_FORM);
+  const [imageFile, setImageFile] = useState(null);
+  const [attachmentFile, setAttachmentFile] = useState(null);
+  const [previewImageUrl, setPreviewImageUrl] = useState('');
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
@@ -63,20 +75,34 @@ export const NotesManagement = () => {
   const openAdd = () => {
     setEditingNote(null);
     setFormData(EMPTY_FORM);
+    setImageFile(null);
+    setAttachmentFile(null);
+    setPreviewImageUrl('');
     setActionError('');
     setModalOpen(true);
   };
 
   const openEdit = (note) => {
     setEditingNote(note);
+    const knownCategory = NOTE_CATEGORIES.includes(note.category) ? note.category : 'Other';
     setFormData({
       title: note.title || '',
       subject: note.subject || '',
+      category: knownCategory,
+      custom_category: knownCategory === 'Other' ? (note.category || '') : '',
       degree: note.degree || '',
       semester: note.semester?.toString() || '',
       content: note.content || '',
       file_url: note.file_url || '',
+      image_url: note.image_url || '',
+      pdf_url: note.pdf_url || note.file_url || '',
+      attachment_url: note.attachment_url || '',
+      attachment_name: note.attachment_name || '',
+      attachment_type: note.attachment_type || '',
     });
+    setImageFile(null);
+    setAttachmentFile(null);
+    setPreviewImageUrl(note.image_url || '');
     setActionError('');
     setModalOpen(true);
   };
@@ -85,13 +111,62 @@ export const NotesManagement = () => {
     setModalOpen(false);
     setEditingNote(null);
     setFormData(EMPTY_FORM);
+    setImageFile(null);
+    setAttachmentFile(null);
+    setPreviewImageUrl('');
     setActionError('');
+  };
+
+  const handleFileChange = (e, type) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const isImage = type === 'image';
+    const validType = isImage ? file.type.startsWith('image/') : true;
+    const maxSize = isImage ? 5 * 1024 * 1024 : 50 * 1024 * 1024;
+    if (!validType) {
+      setActionError('Please select a valid image file.');
+      e.target.value = '';
+      return;
+    }
+    if (file.size > maxSize) {
+      setActionError(`${isImage ? 'Image' : 'File'} must be smaller than ${isImage ? '5 MB' : '50 MB'}.`);
+      e.target.value = '';
+      return;
+    }
+    setActionError('');
+    if (isImage) {
+      setImageFile(file);
+      setPreviewImageUrl(URL.createObjectURL(file));
+    }
+    else {
+      setAttachmentFile(file);
+      setFormData(prev => ({ ...prev, attachment_name: file.name, attachment_type: file.type || 'application/octet-stream' }));
+    }
+  };
+
+  const uploadNoteFile = async (file, type) => {
+    if (!file) return null;
+    if (!isSupabaseConfigured) throw new Error('Supabase storage is not configured. Use a file URL instead.');
+    const extension = file.name.split('.').pop()?.toLowerCase() || (type === 'image' ? 'jpg' : 'bin');
+    const randomPart = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now();
+    const path = `notes/${randomPart}-${type}.${extension}`;
+    const { error } = await supabase.storage.from('note-files').upload(path, file, {
+      contentType: file.type,
+      upsert: false,
+    });
+    if (error) {
+      throw new Error(`Note ${type} upload failed: ${error.message || 'Storage rejected the file.'}`);
+    }
+    const { data } = supabase.storage.from('note-files').getPublicUrl(path);
+    return data.publicUrl;
   };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => {
       const updated = { ...prev, [name]: value };
+      if (name === 'category' && value !== 'Other') updated.custom_category = '';
       // Reset subject when degree or semester changes
       if (name === 'degree') { updated.semester = ''; updated.subject = ''; }
       if (name === 'semester') { updated.subject = ''; }
@@ -111,11 +186,20 @@ export const NotesManagement = () => {
       const payload = {
         title: formData.title.trim(),
         subject: formData.subject.trim(),
+        category: (formData.category === 'Other' ? formData.custom_category : formData.category).trim() || 'Other',
         degree: formData.degree || null,
         semester: formData.semester ? Number(formData.semester) : null,
         content: formData.content.trim() || null,
         file_url: formData.file_url.trim() || null,
+        image_url: formData.image_url.trim() || null,
+        pdf_url: formData.pdf_url.trim() || null,
+        attachment_url: formData.attachment_url.trim() || null,
+        attachment_name: formData.attachment_name.trim() || null,
+        attachment_type: formData.attachment_type.trim() || null,
       };
+
+      if (imageFile) payload.image_url = await uploadNoteFile(imageFile, 'image');
+      if (attachmentFile) payload.attachment_url = await uploadNoteFile(attachmentFile, 'file');
 
       if (editingNote) {
         await noteService.updateNote(editingNote.id, payload);
@@ -127,7 +211,7 @@ export const NotesManagement = () => {
       closeModal();
       fetchNotes();
     } catch (err) {
-      setActionError(typeof err === 'string' ? err : 'Failed to save note.');
+      setActionError(typeof err === 'string' ? err : err.message || 'Failed to save note.');
     } finally {
       setSaving(false);
     }
@@ -142,7 +226,7 @@ export const NotesManagement = () => {
       setConfirmDeleteId(null);
       fetchNotes();
     } catch (err) {
-      setActionError(typeof err === 'string' ? err : 'Failed to delete note.');
+      setActionError(typeof err === 'string' ? err : err.message || 'Failed to delete note.');
     } finally {
       setDeletingId(null);
     }
@@ -161,6 +245,7 @@ export const NotesManagement = () => {
             <div>
               <div className="flex items-center gap-2 mb-1">
 
+                <BookOpenIcon className="h-4 w-4 text-[#C89D42]" />
                 <span className="text-xs font-semibold uppercase tracking-widest text-slate-400">Admin</span>
               </div>
               <h1 className="text-2xl font-bold text-slate-900">Notes Management</h1>
@@ -170,6 +255,7 @@ export const NotesManagement = () => {
               variant="primary"
               size="md"
               onClick={openAdd}
+              leftIcon={<BookOpenIcon className="h-4 w-4" />}
             >
               Add Note
             </Button>
@@ -181,7 +267,7 @@ export const NotesManagement = () => {
       <div className="bg-white border-b border-slate-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap gap-3 items-center">
           <div className="relative">
-
+            <SearchIcon className="absolute left-2.5 top-2 h-4 w-4 text-slate-400" />
             <input
               type="text"
               value={filterSearch}
@@ -242,7 +328,7 @@ export const NotesManagement = () => {
                   <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Title</th>
                   <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide hidden sm:table-cell">Subject</th>
                   <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide hidden md:table-cell">Degree / Sem</th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide hidden lg:table-cell">File</th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide hidden lg:table-cell">Assets</th>
                   <th className="text-right px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wide">Actions</th>
                 </tr>
               </thead>
@@ -270,14 +356,19 @@ export const NotesManagement = () => {
                       </div>
                     </td>
                     <td className="px-4 py-3 hidden lg:table-cell">
-                      {note.file_url ? (
-                        <a href={note.file_url} target="_blank" rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs text-[#C89D42] hover:underline font-medium">
-                           Link
-                        </a>
-                      ) : (
-                        <span className="text-xs text-slate-300">—</span>
-                      )}
+                      <div className="flex items-center gap-2">
+                        {(note.image_url) && (
+                          <a href={note.image_url} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-slate-900" title="Open note image">
+                            <ImageIcon />
+                          </a>
+                        )}
+                        {(note.attachment_url || note.pdf_url || note.file_url) && (
+                          <a href={note.attachment_url || note.pdf_url || note.file_url} target="_blank" rel="noopener noreferrer" className="text-[#C89D42] hover:text-[#8C6B23]" title="Open note file">
+                            <FileTextIcon />
+                          </a>
+                        )}
+                        {!note.image_url && !note.attachment_url && !note.pdf_url && !note.file_url && <span className="text-xs text-slate-300">—</span>}
+                      </div>
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-2">
@@ -305,14 +396,14 @@ export const NotesManagement = () => {
                               className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition-colors"
                               title="Edit"
                             >
-
+                              <PencilIcon />
                             </button>
                             <button
                               onClick={() => setConfirmDeleteId(note.id)}
                               className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-md transition-colors"
                               title="Delete"
                             >
-
+                              <TrashIcon />
                             </button>
                           </>
                         )}
@@ -335,8 +426,8 @@ export const NotesManagement = () => {
               <h2 className="text-base font-bold text-slate-900">
                 {editingNote ? 'Edit Note' : 'Add New Note'}
               </h2>
-              <button onClick={closeModal} className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition-colors">
-
+              <button onClick={closeModal} aria-label="Close note editor" className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-md transition-colors">
+                <XIcon />
               </button>
             </div>
 
@@ -360,6 +451,23 @@ export const NotesManagement = () => {
                   required
                   className={inputClass}
                 />
+              </div>
+
+              {/* Note category */}
+              <div>
+                <label className={labelClass}>Note category</label>
+                <select name="category" value={formData.category} onChange={handleChange} className={selectClass}>
+                  {NOTE_CATEGORIES.map(category => <option key={category} value={category}>{category}</option>)}
+                </select>
+                {formData.category === 'Other' && (
+                  <input
+                    name="custom_category"
+                    value={formData.custom_category}
+                    onChange={handleChange}
+                    placeholder="e.g. Blockchain, UI/UX, Robotics"
+                    className={`${inputClass} mt-2`}
+                  />
+                )}
               </div>
 
               {/* Degree + Semester */}
@@ -427,7 +535,7 @@ export const NotesManagement = () => {
 
               {/* File URL */}
               <div>
-                <label className={labelClass}>File / Download URL</label>
+                <label className={labelClass}>Legacy file / download URL</label>
                 <input
                   name="file_url"
                   value={formData.file_url}
@@ -436,7 +544,73 @@ export const NotesManagement = () => {
                   placeholder="https://drive.google.com/… or PDF link"
                   className={inputClass}
                 />
-                <p className="text-xs text-slate-400 mt-1">Link to Google Drive, Dropbox, or any direct download.</p>
+                <p className="text-xs text-slate-400 mt-1">Kept for older notes. Use the separate image and PDF fields below for new notes.</p>
+              </div>
+
+              {/* Note attachments */}
+              <div className="border-t border-slate-100 pt-4 space-y-4">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <ImageIcon className="h-4 w-4 text-slate-500" />
+                    <label className={labelClass.replace('mb-1.5', '')}>Note image</label>
+                  </div>
+                  <input
+                    name="image_url"
+                    value={formData.image_url}
+                    onChange={handleChange}
+                    type="url"
+                    placeholder="https://… image URL"
+                    className={inputClass}
+                  />
+                  <label className="mt-2 flex items-center justify-center h-9 px-3 text-xs font-medium text-slate-600 bg-slate-50 border border-dashed border-slate-300 rounded-lg cursor-pointer hover:bg-slate-100 transition-colors">
+                    Choose image from device (max 5 MB)
+                    <input type="file" accept="image/*" className="sr-only" onChange={e => handleFileChange(e, 'image')} />
+                  </label>
+                  {imageFile && <p className="text-xs text-emerald-700 mt-1 truncate">Selected: {imageFile.name}</p>}
+                </div>
+
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <FileTextIcon className="h-4 w-4 text-[#C89D42]" />
+                    <label className={labelClass.replace('mb-1.5', '')}>Study file</label>
+                  </div>
+                  <input
+                    name="attachment_url"
+                    value={formData.attachment_url}
+                    onChange={handleChange}
+                    type="url"
+                    placeholder="https://… file or Google Drive URL"
+                    className={inputClass}
+                  />
+                  <label className="mt-2 flex items-center justify-center h-9 px-3 text-xs font-medium text-slate-600 bg-slate-50 border border-dashed border-slate-300 rounded-lg cursor-pointer hover:bg-slate-100 transition-colors">
+                    Choose any file (PPT, Excel, Word, ZIP… max 50 MB)
+                    <input type="file" accept="*/*" className="sr-only" onChange={e => handleFileChange(e, 'file')} />
+                  </label>
+                  {attachmentFile && <p className="text-xs text-emerald-700 mt-1 truncate">Selected: {attachmentFile.name}</p>}
+                </div>
+                <p className="text-xs text-slate-400">Supports PDF, PowerPoint, Excel, Word, ZIP, CSV, text, and other study files. URL fields also work without storage upload.</p>
+              </div>
+
+              {/* Live preview */}
+              <div className="border border-slate-200 rounded-xl bg-slate-50 p-4">
+                <div className="flex items-center justify-between mb-3">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Live preview</p>
+                    <p className="text-xs text-slate-400 mt-0.5">This is how the note will appear in the library.</p>
+                  </div>
+                  <Badge variant="default" size="sm">{(formData.category === 'Other' ? formData.custom_category : formData.category) || 'Category'}</Badge>
+                </div>
+                <article className="bg-white border border-slate-200 rounded-lg overflow-hidden">
+                  {previewImageUrl || formData.image_url ? (
+                    <img src={previewImageUrl || formData.image_url} alt="Note preview" className="w-full h-32 object-cover" />
+                  ) : null}
+                  <div className="p-3">
+                    <h3 className="font-semibold text-slate-900">{formData.title.trim() || 'Untitled note'}</h3>
+                    <p className="text-xs text-slate-500 mt-1">{formData.subject || 'Subject'}{formData.degree ? ` · ${formData.degree}` : ''}</p>
+                    <p className="text-sm text-slate-600 mt-3 whitespace-pre-line line-clamp-4">{formData.content.trim() || 'Your note description will appear here.'}</p>
+                    {(attachmentFile || formData.attachment_url || formData.pdf_url || formData.file_url) && <p className="text-xs text-[#8C6B23] mt-3 font-medium">Study file attached</p>}
+                  </div>
+                </article>
               </div>
 
               {/* Actions */}

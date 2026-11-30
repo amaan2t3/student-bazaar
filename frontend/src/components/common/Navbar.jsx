@@ -5,6 +5,7 @@ import logo from '../../assets/Logo-Icon.png';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import Button from './Button';
+import { CartIcon, SearchIcon } from './Icons';
 
 export const Navbar = () => {
   const { user, role, logout } = useAuth();
@@ -107,12 +108,14 @@ export const Navbar = () => {
                   <NavLink to="/admin/custom-requests" className={adminNavLinkClass}>Requests</NavLink>
                   <NavLink to="/admin/seller-applications" className={adminNavLinkClass}>Applications</NavLink>
                   <NavLink to="/admin/contact-messages" className={adminNavLinkClass}>Messages</NavLink>
+                  <NavLink to="/admin/notes" className={adminNavLinkClass}>Notes</NavLink>
                   <NavLink to="/admin/team" className={adminNavLinkClass}>Team</NavLink>
                   <NavLink to="/admin/contact-settings" className={adminNavLinkClass}>Settings</NavLink>
                 </>
               ) : (
                 <>
                   <NavLink to="/browse" className={navLinkClass}>Browse Projects</NavLink>
+                  <NavLink to="/notes" className={navLinkClass}>Subject Notes</NavLink>
                   <NavLink to="/custom-request" className={navLinkClass}>Custom Request</NavLink>
 
                   {role === 'seller' ? (
@@ -158,6 +161,10 @@ export const Navbar = () => {
                   className="w-full pl-8 pr-6 py-1.5 text-xs xl:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-slate-400 rounded-lg placeholder:text-slate-400 focus:outline-none transition-all"
                 />
 
+                <div className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
+                  <SearchIcon className="h-4 w-4" />
+                </div>
+
                 <div className="absolute right-2 top-1.5 xl:top-2 flex items-center pointer-events-none text-[10px] text-slate-400 bg-white border border-slate-200 rounded px-1.5 py-0.5">
                   /
                 </div>
@@ -171,7 +178,7 @@ export const Navbar = () => {
                 title="Cart &amp; Orders"
                 aria-label="View shopping cart"
               >
-
+                <CartIcon className="h-5 w-5" />
                 {cartCount > 0 && (
                   <span className="absolute -top-1.5 -right-1.5 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center bg-slate-900 text-white shadow-xs">
                     {cartCount}
@@ -300,11 +307,13 @@ export const Navbar = () => {
                     { to: '/admin/custom-requests', label: 'Buyer Requests' },
                     { to: '/admin/seller-applications', label: 'Seller Applications' },
                     { to: '/admin/contact-messages', label: 'Contact Messages' },
+                    { to: '/admin/notes', label: 'Subject Notes' },
                     { to: '/admin/team', label: 'Our Team' },
                     { to: '/admin/contact-settings', label: 'Contact Settings' }
                   ]
                 : [
                     { to: '/browse', label: 'Browse Projects' },
+                    { to: '/notes', label: 'Subject Notes' },
                     { to: '/custom-request', label: 'Custom Project Request' },
                     { to: '/how-it-works', label: 'How It Works' },
                     { to: '/academic-integrity', label: 'Academic Integrity' },

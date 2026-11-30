@@ -96,31 +96,32 @@ $$;
 REVOKE ALL ON FUNCTION public.is_current_user_admin() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.is_current_user_admin() TO authenticated;
 
-UPDATE public.profiles
-SET role = 'buyer', is_verified = false
-WHERE role <> 'buyer';
-
+DROP POLICY IF EXISTS "Public can view seller profiles" ON public.profiles;
 CREATE POLICY "Public can view seller profiles"
 ON public.profiles FOR SELECT
 TO anon
 USING (role IN ('seller', 'admin'));
 
+DROP POLICY IF EXISTS "Users can view their own profile" ON public.profiles;
 CREATE POLICY "Users can view their own profile"
 ON public.profiles FOR SELECT
 TO authenticated
 USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Users can update their own profile" ON public.profiles;
 CREATE POLICY "Users can update their own profile"
 ON public.profiles FOR UPDATE
 TO authenticated
 USING (auth.uid() = id)
 WITH CHECK (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Authenticated users can view seller profiles" ON public.profiles;
 CREATE POLICY "Authenticated users can view seller profiles"
 ON public.profiles FOR SELECT
 TO authenticated
 USING (role = 'seller');
 
+DROP POLICY IF EXISTS "Admins can view all profiles" ON public.profiles;
 CREATE POLICY "Admins can view all profiles"
 ON public.profiles FOR SELECT
 TO authenticated
@@ -170,16 +171,19 @@ CREATE TABLE IF NOT EXISTS public.seller_applications (
 ALTER TABLE public.seller_applications ENABLE ROW LEVEL SECURITY;
 
 -- Buyers can view their own applications
+DROP POLICY IF EXISTS "Users can view their own seller application" ON public.seller_applications;
 CREATE POLICY "Users can view their own seller application"
 ON public.seller_applications FOR SELECT
 USING (auth.uid() = user_id);
 
 -- Buyers can submit a seller application
+DROP POLICY IF EXISTS "Users can insert their own seller application" ON public.seller_applications;
 CREATE POLICY "Users can insert their own seller application"
 ON public.seller_applications FOR INSERT
 WITH CHECK (auth.uid() = user_id);
 
 -- Admins can view and update all seller applications
+DROP POLICY IF EXISTS "Admins can view and moderate all seller applications" ON public.seller_applications;
 CREATE POLICY "Admins can view and moderate all seller applications"
 ON public.seller_applications FOR ALL
 USING (
@@ -333,16 +337,19 @@ ALTER TABLE public.projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.project_files ENABLE ROW LEVEL SECURITY;
 
 -- Public can view approved projects
+DROP POLICY IF EXISTS "Public can view approved projects" ON public.projects;
 CREATE POLICY "Public can view approved projects"
 ON public.projects FOR SELECT
 USING (status = 'approved');
 
 -- Sellers can view all their own projects regardless of status
+DROP POLICY IF EXISTS "Sellers can view own projects" ON public.projects;
 CREATE POLICY "Sellers can view own projects"
 ON public.projects FOR SELECT
 USING (auth.uid() = seller_id);
 
 -- Approved sellers can create project listings
+DROP POLICY IF EXISTS "Approved sellers can create projects" ON public.projects;
 CREATE POLICY "Approved sellers can create projects"
 ON public.projects FOR INSERT
 WITH CHECK (
@@ -354,11 +361,13 @@ WITH CHECK (
 );
 
 -- Sellers can update their own projects
+DROP POLICY IF EXISTS "Sellers can update own projects" ON public.projects;
 CREATE POLICY "Sellers can update own projects"
 ON public.projects FOR UPDATE
 USING (auth.uid() = seller_id);
 
 -- Admins can view and moderate all projects
+DROP POLICY IF EXISTS "Admins can view and moderate all projects" ON public.projects;
 CREATE POLICY "Admins can view and moderate all projects"
 ON public.projects FOR ALL
 USING (
@@ -369,6 +378,7 @@ USING (
 );
 
 -- Project files can only be accessed by seller or admin (or buyers with paid orders via secure RPC/backend)
+DROP POLICY IF EXISTS "Seller and Admin can access project files" ON public.project_files;
 CREATE POLICY "Seller and Admin can access project files"
 ON public.project_files FOR ALL
 USING (
@@ -469,16 +479,19 @@ ALTER TABLE public.payments ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.download_logs ENABLE ROW LEVEL SECURITY;
 
 -- Buyers can view their own orders
+DROP POLICY IF EXISTS "Buyers can view own orders" ON public.orders;
 CREATE POLICY "Buyers can view own orders"
 ON public.orders FOR SELECT
 USING (auth.uid() = buyer_id);
 
 -- Sellers can view orders placed for their projects
+DROP POLICY IF EXISTS "Sellers can view own project orders" ON public.orders;
 CREATE POLICY "Sellers can view own project orders"
 ON public.orders FOR SELECT
 USING (auth.uid() = seller_id);
 
 -- Admins can view all orders
+DROP POLICY IF EXISTS "Admins can view all orders" ON public.orders;
 CREATE POLICY "Admins can view all orders"
 ON public.orders FOR ALL
 USING (
@@ -489,6 +502,7 @@ USING (
 );
 
 -- Payments RLS
+DROP POLICY IF EXISTS "Users can view own payments" ON public.payments;
 CREATE POLICY "Users can view own payments"
 ON public.payments FOR SELECT
 USING (auth.uid() = payer_id);
@@ -541,10 +555,12 @@ ALTER TABLE public.custom_requests ENABLE ROW LEVEL SECURITY;
 
 -- Buyers can create and view their own requests; only admins may moderate them.
 DROP POLICY IF EXISTS "Buyers can manage own custom requests" ON public.custom_requests;
+DROP POLICY IF EXISTS "Buyers can view own custom requests" ON public.custom_requests;
 CREATE POLICY "Buyers can view own custom requests"
 ON public.custom_requests FOR SELECT
 USING (auth.uid() = buyer_id);
 
+DROP POLICY IF EXISTS "Buyers can create own custom requests" ON public.custom_requests;
 CREATE POLICY "Buyers can create own custom requests"
 ON public.custom_requests FOR INSERT
 WITH CHECK (auth.uid() = buyer_id);
@@ -578,6 +594,7 @@ CREATE TRIGGER prevent_custom_request_moderation_changes
   FOR EACH ROW EXECUTE FUNCTION public.prevent_custom_request_moderation_changes();
 
 -- Sellers can view requests that are open for bidding
+DROP POLICY IF EXISTS "Sellers can view open requests" ON public.custom_requests;
 CREATE POLICY "Sellers can view open requests"
 ON public.custom_requests FOR SELECT
 USING (
@@ -590,6 +607,7 @@ USING (
 );
 
 -- Admins can view and moderate all custom requests
+DROP POLICY IF EXISTS "Admins can moderate all custom requests" ON public.custom_requests;
 CREATE POLICY "Admins can moderate all custom requests"
 ON public.custom_requests FOR ALL
 USING (
@@ -656,3 +674,92 @@ GRANT SELECT ON public.orders TO authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.custom_requests TO authenticated;
 GRANT SELECT ON public.custom_requests TO anon;
 GRANT SELECT, INSERT, UPDATE ON public.seller_applications TO authenticated;
+
+-- ===============================================================================
+-- Phase 10: Computing Subject Notes Library
+-- ===============================================================================
+
+CREATE TABLE IF NOT EXISTS public.notes (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    title TEXT NOT NULL,
+    subject TEXT NOT NULL,
+    category TEXT NOT NULL DEFAULT 'Computing Fundamentals',
+    degree TEXT,
+    semester INTEGER CHECK (semester IS NULL OR (semester >= 1 AND semester <= 8)),
+    content TEXT,
+    file_url TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+-- PostgREST requires schema and table privileges in addition to RLS policies.
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT SELECT ON TABLE public.notes TO anon, authenticated;
+GRANT INSERT, UPDATE, DELETE ON TABLE public.notes TO authenticated;
+
+ALTER TABLE public.notes ENABLE ROW LEVEL SECURITY;
+
+ALTER TABLE public.notes
+    ADD COLUMN IF NOT EXISTS image_url TEXT,
+    ADD COLUMN IF NOT EXISTS pdf_url TEXT,
+    ADD COLUMN IF NOT EXISTS attachment_url TEXT,
+    ADD COLUMN IF NOT EXISTS attachment_name TEXT,
+    ADD COLUMN IF NOT EXISTS attachment_type TEXT,
+    ADD COLUMN IF NOT EXISTS category TEXT NOT NULL DEFAULT 'Computing Fundamentals';
+
+UPDATE public.notes
+SET category = 'Computing Fundamentals'
+WHERE category IS NULL OR btrim(category) = '';
+
+ALTER TABLE public.notes
+    ALTER COLUMN category SET DEFAULT 'Computing Fundamentals',
+    ALTER COLUMN category SET NOT NULL;
+
+DROP POLICY IF EXISTS "Public can view notes" ON public.notes;
+CREATE POLICY "Public can view notes"
+ON public.notes FOR SELECT
+USING (true);
+
+DROP POLICY IF EXISTS "Admins can manage notes" ON public.notes;
+CREATE POLICY "Admins can manage notes"
+ON public.notes FOR ALL
+USING (public.is_current_user_admin())
+WITH CHECK (public.is_current_user_admin());
+
+CREATE INDEX IF NOT EXISTS idx_notes_curriculum ON public.notes(degree, semester, subject);
+CREATE INDEX IF NOT EXISTS idx_notes_category ON public.notes(category);
+CREATE INDEX IF NOT EXISTS idx_notes_created_at ON public.notes(created_at DESC);
+
+GRANT SELECT ON public.notes TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.notes TO authenticated;
+
+-- Public bucket for note thumbnails and downloadable study files. Upload/delete is
+-- restricted to administrators through storage object policies.
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('note-files', 'note-files', true)
+ON CONFLICT (id) DO UPDATE SET
+    public = true,
+    file_size_limit = 52428800,
+    allowed_mime_types = NULL;
+
+UPDATE storage.buckets
+SET public = true,
+    file_size_limit = 52428800,
+    allowed_mime_types = NULL
+WHERE id = 'note-files';
+
+DROP POLICY IF EXISTS "Admins can upload note files" ON storage.objects;
+CREATE POLICY "Admins can upload note files"
+ON storage.objects FOR INSERT TO authenticated
+WITH CHECK (bucket_id = 'note-files' AND public.is_current_user_admin());
+
+DROP POLICY IF EXISTS "Admins can update note files" ON storage.objects;
+CREATE POLICY "Admins can update note files"
+ON storage.objects FOR UPDATE TO authenticated
+USING (bucket_id = 'note-files' AND public.is_current_user_admin())
+WITH CHECK (bucket_id = 'note-files' AND public.is_current_user_admin());
+
+DROP POLICY IF EXISTS "Admins can delete note files" ON storage.objects;
+CREATE POLICY "Admins can delete note files"
+ON storage.objects FOR DELETE TO authenticated
+USING (bucket_id = 'note-files' AND public.is_current_user_admin());

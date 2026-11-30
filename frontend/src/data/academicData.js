@@ -8,6 +8,18 @@ export const DEGREES = [
 
 export const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
+export const NOTE_CATEGORIES = [
+  'Computing Fundamentals',
+  'MERN Stack / Full Stack',
+  'AI & Machine Learning',
+  'Data Science & Analytics',
+  'Cybersecurity & Networks',
+  'Cloud & DevOps',
+  'Mobile Development',
+  'Software Engineering',
+  'Other'
+];
+
 export const SUBJECTS_BY_DEGREE = {
   BSCS: {
     1: ['Programming Fundamentals', 'Introduction to ICT', 'Calculus and Analytical Geometry', 'English Composition'],

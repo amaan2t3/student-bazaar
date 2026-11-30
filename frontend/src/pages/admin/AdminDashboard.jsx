@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import adminService from '../../services/adminService';
+import { BookOpenIcon } from '../../components/common/Icons';
 
 const adminSections = [
   {
@@ -39,6 +40,11 @@ const adminSections = [
     title: 'Contact Page Settings',
     description: 'Update support email, phone numbers, university hub address, and operating hours.',
     to: '/admin/contact-settings'
+  },
+  {
+    title: 'Subject Notes Library',
+    description: 'Add, update, or remove computing notes organized by degree, semester, and subject.',
+    to: '/admin/notes'
   }
 ];
 
@@ -135,7 +141,7 @@ export const AdminDashboard = () => {
               <div>
                 <div className="flex items-center justify-between mb-4">
                   <div className="w-11 h-11 rounded-xl bg-ivory text-navy flex items-center justify-center">
-
+                    {title === 'Subject Notes Library' && <BookOpenIcon className="h-5 w-5" />}
                   </div>
                   {badgeVal > 0 && (
                     <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-white">
