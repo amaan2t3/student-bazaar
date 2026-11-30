@@ -4,6 +4,7 @@ import PublicLayout from '../components/layout/PublicLayout';
 import { useAuth } from '../context/AuthContext';
 import Home from '../pages/public/Home';
 import BrowseProjects from '../pages/public/BrowseProjects';
+import Cart from '../pages/public/Cart';
 import ProjectDetails from '../pages/public/ProjectDetails';
 import CustomProjectRequest from '../pages/public/CustomProjectRequest';
 import HowItWorks from '../pages/public/HowItWorks';
@@ -54,6 +55,7 @@ export const AppRoutes = () => {
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HideMarketplaceForAdmin><Home /></HideMarketplaceForAdmin>} />
         <Route path="/browse" element={<HideMarketplaceForAdmin><BrowseProjects /></HideMarketplaceForAdmin>} />
+        <Route path="/cart" element={<HideMarketplaceForAdmin><Cart /></HideMarketplaceForAdmin>} />
         <Route path="/project/:slug" element={<HideMarketplaceForAdmin><ProjectDetails /></HideMarketplaceForAdmin>} />
         <Route path="/custom-request" element={<HideMarketplaceForAdmin><CustomProjectRequest /></HideMarketplaceForAdmin>} />
         <Route path="/how-it-works" element={<HideMarketplaceForAdmin><HowItWorks /></HideMarketplaceForAdmin>} />

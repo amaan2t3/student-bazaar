@@ -190,7 +190,7 @@ export const Navbar = () => {
 
             {role !== 'admin' && (
               <Link
-                to="/browse"
+                to="/cart"
                 className="relative p-2.5 rounded-lg border border-slate-200/90 hover:bg-slate-50 text-slate-700 hover:text-slate-900 transition-colors shrink-0"
                 title="Cart &amp; Orders"
                 aria-label="View shopping cart"
