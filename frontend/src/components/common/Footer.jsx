@@ -25,42 +25,46 @@ export const Footer = () => {
             </div>
           </div>
 
-          {/* Computing Degrees (2 cols) */}
+          {/* Student Bazaar */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-slate-200 text-xs font-semibold uppercase tracking-wider font-mono">Degree Programs</h4>
+            <h4 className="text-slate-200 text-xs font-semibold uppercase tracking-wider font-mono">Student Bazaar</h4>
             <ul className="space-y-2 text-slate-400">
-              <li><Link to="/browse?degree=BSCS" className="hover:text-slate-200 transition-colors">BS Computer Science</Link></li>
-              <li><Link to="/browse?degree=BSSE" className="hover:text-slate-200 transition-colors">BS Software Engineering</Link></li>
-              <li><Link to="/browse?degree=BSIT" className="hover:text-slate-200 transition-colors">BS Information Technology</Link></li>
-              <li><Link to="/browse?degree=BSAI" className="hover:text-slate-200 transition-colors">BS Artificial Intelligence</Link></li>
-              <li><Link to="/browse?degree=BSDS" className="hover:text-slate-200 transition-colors">BS Data Science</Link></li>
-            </ul>
-          </div>
-
-          {/* Quick Subjects (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-slate-200 text-xs font-semibold uppercase tracking-wider font-mono">Curricular Subjects</h4>
-            <ul className="space-y-2 text-slate-400">
-              <li><Link to="/browse?subject=Database+Systems" className="hover:text-slate-200 transition-colors">Database Systems (DBMS &amp; SQL)</Link></li>
-              <li><Link to="/browse?subject=Web+Engineering" className="hover:text-slate-200 transition-colors">Web Engineering &amp; REST APIs</Link></li>
-              <li><Link to="/browse?subject=Data+Structures+and+Algorithms" className="hover:text-slate-200 transition-colors">Data Structures &amp; Algorithms</Link></li>
-              <li><Link to="/browse?subject=Object+Oriented+Programming" className="hover:text-slate-200 transition-colors">Object-Oriented Programming (C++/Java)</Link></li>
-              <li><Link to="/browse?subject=Artificial+Intelligence" className="hover:text-slate-200 transition-colors">Machine Learning &amp; AI</Link></li>
-            </ul>
-          </div>
-
-          {/* Platform & Governance (3 cols) */}
-          <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-slate-200 text-xs font-semibold uppercase tracking-wider font-mono">Platform Standards</h4>
-            <ul className="space-y-2 text-slate-400">
-              <li><Link to="/custom-request" className="hover:text-slate-200 transition-colors">Custom Project Requests</Link></li>
-              <li><Link to="/how-it-works" className="hover:text-slate-200 transition-colors">How It Works</Link></li>
-              <li><Link to="/academic-integrity" className="hover:text-slate-200 transition-colors">Academic Integrity Policy</Link></li>
+              <li><Link to="/about-us" className="hover:text-slate-200 transition-colors">About Us</Link></li>
               <li><Link to="/team" className="hover:text-slate-200 transition-colors">Our Team</Link></li>
-              <li><Link to="/contact" className="hover:text-slate-200 transition-colors">Contact &amp; Support</Link></li>
-              <li className="pt-1 text-[11px] text-slate-400 font-mono">
-                Payout Channels: JazzCash &bull; EasyPaisa &bull; Bank
-              </li>
+              <li><Link to="/how-it-works" className="hover:text-slate-200 transition-colors">How It Works</Link></li>
+              <li><Link to="/browse" className="hover:text-slate-200 transition-colors">Explore Projects</Link></li>
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-slate-200 text-xs font-semibold uppercase tracking-wider font-mono">Support</h4>
+            <ul className="space-y-2 text-slate-400">
+              <li><Link to="/faq" className="hover:text-slate-200 transition-colors">FAQ</Link></li>
+              <li><Link to="/contact" className="hover:text-slate-200 transition-colors">Contact Us</Link></li>
+              <li><Link to="/report-content" className="hover:text-slate-200 transition-colors">Report Content</Link></li>
+              <li><Link to="/payment-policy" className="hover:text-slate-200 transition-colors">Payment Help</Link></li>
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-slate-200 text-xs font-semibold uppercase tracking-wider font-mono">Legal</h4>
+            <ul className="space-y-2 text-slate-400">
+              <li><Link to="/privacy-policy" className="hover:text-slate-200 transition-colors">Privacy Policy</Link></li>
+              <li><Link to="/terms-and-conditions" className="hover:text-slate-200 transition-colors">Terms &amp; Conditions</Link></li>
+              <li><Link to="/refund-policy" className="hover:text-slate-200 transition-colors">Refund Policy</Link></li>
+              <li><Link to="/academic-integrity" className="hover:text-slate-200 transition-colors">Academic Integrity</Link></li>
+            </ul>
+          </div>
+
+          {/* Policies */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-slate-200 text-xs font-semibold uppercase tracking-wider font-mono">Policies</h4>
+            <ul className="space-y-2 text-slate-400">
+              <li><Link to="/payment-policy" className="hover:text-slate-200 transition-colors">Payment Policy</Link></li>
+              <li><Link to="/digital-delivery" className="hover:text-slate-200 transition-colors">Digital Delivery</Link></li>
+              <li><Link to="/custom-project-policy" className="hover:text-slate-200 transition-colors">Custom Project Policy</Link></li>
             </ul>
           </div>
 

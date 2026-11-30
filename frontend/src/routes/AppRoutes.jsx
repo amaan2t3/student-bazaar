@@ -29,6 +29,13 @@ import NotFound from '../pages/public/NotFound';
 import SubjectNotes from '../pages/public/SubjectNotes';
 import NotesManagement from '../pages/admin/NotesManagement';
 import PaymentReview from '../pages/admin/PaymentReview';
+import SiteInformation from '../pages/public/SiteInformation';
+import PrivacyPolicy from '../pages/public/PrivacyPolicy';
+import TermsConditions from '../pages/public/TermsConditions';
+import RefundPolicy from '../pages/public/RefundPolicy';
+import PaymentPolicy from '../pages/public/PaymentPolicy';
+import CustomProjectPolicy from '../pages/public/CustomProjectPolicy';
+import AcademicIntegrityPolicy from '../pages/public/AcademicIntegrityPolicy';
 
 const HideMarketplaceForAdmin = ({ children }) => {
   const { role, loading } = useAuth();
@@ -59,11 +66,21 @@ export const AppRoutes = () => {
         <Route path="/project/:slug" element={<HideMarketplaceForAdmin><ProjectDetails /></HideMarketplaceForAdmin>} />
         <Route path="/custom-request" element={<HideMarketplaceForAdmin><CustomProjectRequest /></HideMarketplaceForAdmin>} />
         <Route path="/how-it-works" element={<HideMarketplaceForAdmin><HowItWorks /></HideMarketplaceForAdmin>} />
-        <Route path="/academic-integrity" element={<HideMarketplaceForAdmin><AcademicIntegrity /></HideMarketplaceForAdmin>} />
+        <Route path="/academic-integrity" element={<HideMarketplaceForAdmin><AcademicIntegrityPolicy /></HideMarketplaceForAdmin>} />
         <Route path="/contact" element={<HideMarketplaceForAdmin><Contact /></HideMarketplaceForAdmin>} />
         <Route path="/notes" element={<HideMarketplaceForAdmin><SubjectNotes /></HideMarketplaceForAdmin>} />
         <Route path="/team" element={<HideMarketplaceForAdmin><OurTeam /></HideMarketplaceForAdmin>} />
         <Route path="/our-team" element={<HideMarketplaceForAdmin><OurTeam /></HideMarketplaceForAdmin>} />
+        <Route path="/about-us" element={<HideMarketplaceForAdmin><SiteInformation path="/about-us" /></HideMarketplaceForAdmin>} />
+        <Route path="/faq" element={<HideMarketplaceForAdmin><SiteInformation path="/faq" /></HideMarketplaceForAdmin>} />
+        <Route path="/report-content" element={<HideMarketplaceForAdmin><SiteInformation path="/report-content" /></HideMarketplaceForAdmin>} />
+        <Route path="/privacy-policy" element={<HideMarketplaceForAdmin><PrivacyPolicy /></HideMarketplaceForAdmin>} />
+        <Route path="/terms-and-conditions" element={<HideMarketplaceForAdmin><TermsConditions /></HideMarketplaceForAdmin>} />
+        <Route path="/refund-policy" element={<HideMarketplaceForAdmin><RefundPolicy /></HideMarketplaceForAdmin>} />
+        <Route path="/cookie-policy" element={<HideMarketplaceForAdmin><SiteInformation path="/cookie-policy" /></HideMarketplaceForAdmin>} />
+        <Route path="/payment-policy" element={<HideMarketplaceForAdmin><PaymentPolicy /></HideMarketplaceForAdmin>} />
+        <Route path="/digital-delivery" element={<HideMarketplaceForAdmin><SiteInformation path="/digital-delivery" /></HideMarketplaceForAdmin>} />
+        <Route path="/custom-project-policy" element={<HideMarketplaceForAdmin><CustomProjectPolicy /></HideMarketplaceForAdmin>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         
