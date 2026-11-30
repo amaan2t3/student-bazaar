@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 
 import { useCart } from '../../context/CartContext';
 import Button from '../../components/common/Button';
 import Badge from '../../components/common/Badge';
 import CheckoutModal from '../../components/modals/CheckoutModal';
 import projectService from '../../services/projectService';
+import { useAuth } from '../../context/AuthContext';
 
 export const ProjectDetails = () => {
   const { slug } = useParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
   const { addToCart, isInCart, toggleWishlist, isInWishlist } = useCart();
   const [project, setProject] = useState(null);
   const [projectLoading, setProjectLoading] = useState(true);
@@ -16,6 +19,13 @@ export const ProjectDetails = () => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'package' | 'installation' | 'reviews'
   const [checkoutModalOpen, setCheckoutModalOpen] = useState(false);
+  const [reviews, setReviews] = useState([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [reviewError, setReviewError] = useState('');
+  const [reviewMessage, setReviewMessage] = useState('');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewText, setReviewText] = useState('');
+  const [reviewSubmitting, setReviewSubmitting] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -42,6 +52,51 @@ export const ProjectDetails = () => {
       active = false;
     };
   }, [slug]);
+
+  useEffect(() => {
+    if (!project?.id || activeTab !== 'reviews') return undefined;
+    let active = true;
+    setReviewsLoading(true);
+    setReviewError('');
+    projectService.getProjectReviews(project.id)
+      .then((response) => {
+        if (active) setReviews(response.data || []);
+      })
+      .catch((error) => {
+        if (active) setReviewError(typeof error === 'string' ? error : 'Failed to load reviews.');
+      })
+      .finally(() => {
+        if (active) setReviewsLoading(false);
+      });
+    return () => { active = false; };
+  }, [activeTab, project?.id]);
+
+  const handleReviewSubmit = async (event) => {
+    event.preventDefault();
+    if (!user) {
+      navigate('/login');
+      return;
+    }
+    setReviewSubmitting(true);
+    setReviewError('');
+    setReviewMessage('');
+    try {
+      const response = await projectService.createProjectReview(project.id, {
+        rating: reviewRating,
+        reviewText
+      });
+      const nextReviews = [response.data, ...reviews];
+      const average = nextReviews.reduce((sum, item) => sum + Number(item.rating), 0) / nextReviews.length;
+      setReviews(nextReviews);
+      setProject((current) => ({ ...current, rating: average, reviewsCount: nextReviews.length }));
+      setReviewText('');
+      setReviewMessage('Thanks — your review is now visible to other students.');
+    } catch (error) {
+      setReviewError(typeof error === 'string' ? error : 'Failed to submit review.');
+    } finally {
+      setReviewSubmitting(false);
+    }
+  };
 
   if (projectLoading) {
     return <p className="py-16 text-center text-sm text-slate-500">Loading project details...</p>;
@@ -287,15 +342,53 @@ export const ProjectDetails = () => {
 
               {/* Tab 4: Student Reviews */}
               {activeTab === 'reviews' && (
-                <div className="space-y-4">
+                <div className="space-y-5">
                   <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                     <div>
                       <span className="text-xl font-bold text-slate-900">{project.rating.toFixed(1)}</span>
                       <span className="text-xs text-slate-500 ml-1">out of 5 stars</span>
                     </div>
+                    <span className="text-xs text-slate-500">{project.reviewsCount} student review{project.reviewsCount === 1 ? '' : 's'}</span>
                   </div>
-                  {project.reviewsCount === 0 && (
-                    <p className="text-sm text-slate-500">No reviews yet.</p>
+
+                  {reviewMessage && <p className="rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-xs text-emerald-700">{reviewMessage}</p>}
+                  {reviewError && <p role="alert" className="rounded-lg bg-red-50 border border-red-200 p-3 text-xs text-red-700">{reviewError}</p>}
+
+                  {user ? (
+                    <form onSubmit={handleReviewSubmit} className="rounded-xl border border-gold-soft bg-ivory/40 p-4 space-y-3">
+                      <div className="flex items-center justify-between gap-3">
+                        <label htmlFor="review-rating" className="text-xs font-bold text-slate-800">Rate this project</label>
+                        <select id="review-rating" value={reviewRating} onChange={(event) => setReviewRating(Number(event.target.value))} className="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs">
+                          {[5, 4, 3, 2, 1].map((rating) => <option key={rating} value={rating}>{'★'.repeat(rating)} ({rating}/5)</option>)}
+                        </select>
+                      </div>
+                      <textarea value={reviewText} onChange={(event) => setReviewText(event.target.value)} minLength={3} maxLength={2000} required rows={3} placeholder="Share your experience with this project..." className="w-full rounded-lg border border-slate-200 bg-white p-3 text-xs outline-none focus:border-gold" />
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="text-[11px] text-slate-500">Only students with an approved purchase can submit a review.</span>
+                        <Button type="submit" size="sm" variant="primary" disabled={reviewSubmitting}>{reviewSubmitting ? 'Submitting…' : 'Submit review'}</Button>
+                      </div>
+                    </form>
+                  ) : (
+                    <p className="rounded-lg bg-slate-50 border border-slate-200 p-3 text-xs text-slate-600">Purchased this project? <Link to="/login" className="font-semibold text-navy-mid hover:underline">Sign in</Link> to leave a review.</p>
+                  )}
+
+                  {reviewsLoading ? <p className="text-sm text-slate-500">Loading student reviews…</p> : reviews.length === 0 ? (
+                    <p className="text-sm text-slate-500">No reviews yet. Be the first student to share your experience.</p>
+                  ) : (
+                    <div className="space-y-3">
+                      {reviews.map((review) => (
+                        <article key={review.id} className="rounded-xl border border-slate-200 p-4">
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <p className="text-amber-500 tracking-wide" aria-label={`${review.rating} out of 5 stars`}>{'★'.repeat(Number(review.rating))}{'☆'.repeat(5 - Number(review.rating))}</p>
+                              <p className="mt-1 text-xs font-semibold text-slate-800">{review.reviewer?.full_name || 'Student buyer'}</p>
+                            </div>
+                            <time className="text-[11px] text-slate-400" dateTime={review.created_at}>{new Date(review.created_at).toLocaleDateString()}</time>
+                          </div>
+                          <p className="mt-3 whitespace-pre-line text-xs leading-relaxed text-slate-600">{review.review_text}</p>
+                        </article>
+                      ))}
+                    </div>
                   )}
                 </div>
               )}
@@ -350,6 +443,17 @@ export const ProjectDetails = () => {
                 </Button>
               </div>
             </div>
+
+            {project.demo_video_url && (
+              <a
+                href={project.demo_video_url}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-navy-mid hover:border-gold hover:bg-ivory"
+              >
+                View project demo / preview ↗
+              </a>
+            )}
 
             {/* Guarantees List */}
             <div className="pt-3 border-t border-slate-100 space-y-2 text-xs text-slate-600">

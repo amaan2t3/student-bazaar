@@ -11,12 +11,22 @@ import {
   deleteAdminProject
 } from '../controllers/projectController.js';
 import { protect, restrictTo } from '../middleware/authMiddleware.js';
+import {
+  getProjectReviews,
+  createProjectReview,
+  updateProjectReview,
+  deleteProjectReview
+} from '../controllers/projectReviewController.js';
 
 const router = express.Router();
 
 // Public Catalog Endpoints
 router.get('/', getProjects);
 router.get('/detail/:slug', getProjectBySlug);
+router.get('/:projectId/reviews', getProjectReviews);
+router.post('/:projectId/reviews', protect, createProjectReview);
+router.put('/:projectId/reviews/:reviewId', protect, updateProjectReview);
+router.delete('/:projectId/reviews/:reviewId', protect, deleteProjectReview);
 
 // Seller Project Management
 router.post('/', protect, restrictTo('seller', 'admin'), createProject);

@@ -76,6 +76,62 @@ export const FileTextIcon = ({ className = 'h-4 w-4' }) => (
   </svg>
 );
 
+export const DashboardIcon = ({ className = 'h-5 w-5' }) => (
+  <svg {...iconProps} className={className} viewBox="0 0 24 24">
+    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+  </svg>
+);
+
+export const FolderIcon = ({ className = 'h-5 w-5' }) => (
+  <svg {...iconProps} className={className} viewBox="0 0 24 24">
+    <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z" />
+    <path d="M3.5 10h17" />
+  </svg>
+);
+
+export const PlusIcon = ({ className = 'h-4 w-4' }) => (
+  <svg {...iconProps} className={className} viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+export const UsersIcon = ({ className = 'h-5 w-5' }) => (
+  <svg {...iconProps} className={className} viewBox="0 0 24 24">
+    <circle cx="9" cy="8" r="3" />
+    <path d="M3.5 19a5.5 5.5 0 0 1 11 0M16 5.5a3 3 0 0 1 0 5.8M17 14a4.5 4.5 0 0 1 3.5 4.5" />
+  </svg>
+);
+
+export const CreditCardIcon = ({ className = 'h-5 w-5' }) => (
+  <svg {...iconProps} className={className} viewBox="0 0 24 24">
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="M3 10h18M7 15h3" />
+  </svg>
+);
+
+export const MessageIcon = ({ className = 'h-5 w-5' }) => (
+  <svg {...iconProps} className={className} viewBox="0 0 24 24">
+    <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-4 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+    <path d="M7 10h10M7 13h6" />
+  </svg>
+);
+
+export const SettingsIcon = ({ className = 'h-5 w-5' }) => (
+  <svg {...iconProps} className={className} viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3" />
+    <path d="m19 15 1.2 1.2-2 2L17 17M9 19l-1.2 1.2-2-2L7 17M5 9 3.8 7.8l2-2L7 7M15 5l1.2-1.2 2 2L17 7M5 12H3m18 0h-2M12 5V3m0 18v-2" />
+  </svg>
+);
+
+export const ArrowRightIcon = ({ className = 'h-4 w-4' }) => (
+  <svg {...iconProps} className={className} viewBox="0 0 24 24">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
 export const RequiredIcon = () => (
   <svg
     className="inline-block h-2.5 w-2.5 text-red-500"
@@ -87,4 +143,8 @@ export const RequiredIcon = () => (
   </svg>
 );
 
-export default { CartIcon, HeartIcon, SearchIcon, BookOpenIcon, PencilIcon, TrashIcon, XIcon, ImageIcon, FileTextIcon, RequiredIcon };
+export default {
+  CartIcon, HeartIcon, SearchIcon, BookOpenIcon, PencilIcon, TrashIcon, XIcon,
+  ImageIcon, FileTextIcon, DashboardIcon, FolderIcon, PlusIcon, UsersIcon,
+  CreditCardIcon, MessageIcon, SettingsIcon, ArrowRightIcon, RequiredIcon
+};

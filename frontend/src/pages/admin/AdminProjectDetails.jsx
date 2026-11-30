@@ -89,11 +89,18 @@ export const AdminProjectDetails = () => {
             <p className="text-xl font-extrabold text-slate-900">{formatPKR(project.price_pkr)}</p>
           </div>
 
+          {project.status === 'approved' && project.slug && (
+            <Link to={`/project/${project.slug}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-gold-soft bg-ivory px-3 py-2 text-xs font-semibold text-navy-mid hover:bg-gold-soft/30">
+              Open the public project page ↗
+            </Link>
+          )}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
             <p><span className="text-slate-500">Category:</span> <strong>{project.category}</strong></p>
             <p><span className="text-slate-500">Difficulty:</span> <strong className="capitalize">{project.difficulty}</strong></p>
             <p><span className="text-slate-500">Seller:</span> <strong>{project.seller?.full_name || 'Platform admin'}</strong></p>
             <p><span className="text-slate-500">University:</span> <strong>{project.seller?.university || '—'}</strong></p>
+            <p><span className="text-slate-500">Student rating:</span> <strong>{Number(project.average_rating || 0).toFixed(1)} / 5 ({project.ratings_count || 0} reviews)</strong></p>
           </div>
 
           <section className="space-y-2">

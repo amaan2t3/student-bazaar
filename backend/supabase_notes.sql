@@ -943,3 +943,92 @@ DROP POLICY IF EXISTS "Admins can delete note files" ON storage.objects;
 CREATE POLICY "Admins can delete note files"
 ON storage.objects FOR DELETE TO authenticated
 USING (bucket_id = 'note-files' AND public.is_current_user_admin());
+
+-- Student reviews for approved project purchases.
+CREATE TABLE IF NOT EXISTS public.project_reviews (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    project_id UUID NOT NULL REFERENCES public.projects(id) ON DELETE CASCADE,
+    reviewer_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+    review_text TEXT NOT NULL CHECK (char_length(btrim(review_text)) BETWEEN 3 AND 2000),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
+    UNIQUE (project_id, reviewer_id)
+);
+
+ALTER TABLE public.project_reviews ENABLE ROW LEVEL SECURITY;
+GRANT SELECT ON public.project_reviews TO anon;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.project_reviews TO authenticated;
+
+DROP POLICY IF EXISTS "Public can view project reviews" ON public.project_reviews;
+CREATE POLICY "Public can view project reviews"
+ON public.project_reviews FOR SELECT
+USING (true);
+
+DROP POLICY IF EXISTS "Paid buyers can create project reviews" ON public.project_reviews;
+CREATE POLICY "Paid buyers can create project reviews"
+ON public.project_reviews FOR INSERT TO authenticated
+WITH CHECK (
+    auth.uid() = reviewer_id
+    AND EXISTS (
+        SELECT 1 FROM public.orders
+        WHERE orders.project_id = project_reviews.project_id
+          AND orders.buyer_id = auth.uid()
+          AND orders.payment_status = 'paid'
+    )
+);
+
+DROP POLICY IF EXISTS "Reviewers can update own project reviews" ON public.project_reviews;
+CREATE POLICY "Reviewers can update own project reviews"
+ON public.project_reviews FOR UPDATE TO authenticated
+USING (auth.uid() = reviewer_id)
+WITH CHECK (auth.uid() = reviewer_id);
+
+DROP POLICY IF EXISTS "Reviewers can delete own project reviews" ON public.project_reviews;
+CREATE POLICY "Reviewers can delete own project reviews"
+ON public.project_reviews FOR DELETE TO authenticated
+USING (auth.uid() = reviewer_id);
+
+DROP POLICY IF EXISTS "Admins can manage project reviews" ON public.project_reviews;
+CREATE POLICY "Admins can manage project reviews"
+ON public.project_reviews FOR ALL TO authenticated
+USING (public.is_current_user_admin())
+WITH CHECK (public.is_current_user_admin());
+
+CREATE INDEX IF NOT EXISTS idx_project_reviews_project_id ON public.project_reviews(project_id);
+CREATE INDEX IF NOT EXISTS idx_project_reviews_reviewer_id ON public.project_reviews(reviewer_id);
+
+CREATE OR REPLACE FUNCTION public.refresh_project_rating()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $$
+DECLARE
+    target_project_id UUID;
+BEGIN
+    target_project_id := COALESCE(NEW.project_id, OLD.project_id);
+    UPDATE public.projects
+    SET average_rating = COALESCE((
+            SELECT ROUND(AVG(rating)::numeric, 2)
+            FROM public.project_reviews
+            WHERE project_id = target_project_id
+        ), 0),
+        ratings_count = (
+            SELECT COUNT(*)
+            FROM public.project_reviews
+            WHERE project_id = target_project_id
+        ),
+        updated_at = timezone('utc', now())
+    WHERE id = target_project_id;
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS project_reviews_refresh_rating ON public.project_reviews;
+CREATE TRIGGER project_reviews_refresh_rating
+AFTER INSERT OR UPDATE OR DELETE ON public.project_reviews
+FOR EACH ROW EXECUTE FUNCTION public.refresh_project_rating();

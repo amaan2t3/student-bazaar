@@ -5,7 +5,7 @@ import logo from '../../assets/Logo-Icon.png';
 import { useAuth } from '../../context/AuthContext';
 import { useCart } from '../../context/CartContext';
 import Button from './Button';
-import { CartIcon, SearchIcon } from './Icons';
+import { BookOpenIcon, CartIcon, CreditCardIcon, DashboardIcon, FolderIcon, MessageIcon, PlusIcon, SearchIcon } from './Icons';
 
 export const Navbar = () => {
   const { user, role, logout } = useAuth();
@@ -103,12 +103,13 @@ export const Navbar = () => {
             <nav className="hidden lg:flex items-center gap-1 xl:gap-1.5 shrink-0">
               {role === 'admin' ? (
                 <>
-                  <NavLink to="/admin/dashboard" className={adminNavLinkClass}>Control Panel</NavLink>
-                  <NavLink to="/admin/projects" className={adminNavLinkClass}>Projects</NavLink>
-                  <NavLink to="/admin/custom-requests" className={adminNavLinkClass}>Requests</NavLink>
+                  <NavLink to="/admin/dashboard" className={adminNavLinkClass}><DashboardIcon className="mr-1.5 h-4 w-4" />Control Panel</NavLink>
+                  <NavLink to="/admin/projects" className={adminNavLinkClass}><FolderIcon className="mr-1.5 h-4 w-4" />Projects</NavLink>
+                  <NavLink to="/admin/custom-requests" className={adminNavLinkClass}><MessageIcon className="mr-1.5 h-4 w-4" />Requests</NavLink>
                   <NavLink to="/admin/seller-applications" className={adminNavLinkClass}>Applications</NavLink>
-                  <NavLink to="/admin/contact-messages" className={adminNavLinkClass}>Messages</NavLink>
-                  <NavLink to="/admin/notes" className={adminNavLinkClass}>Notes</NavLink>
+                  <NavLink to="/admin/contact-messages" className={adminNavLinkClass}><MessageIcon className="mr-1.5 h-4 w-4" />Messages</NavLink>
+                  <NavLink to="/admin/notes" className={adminNavLinkClass}><BookOpenIcon className="mr-1.5 h-4 w-4" />Notes</NavLink>
+                  <NavLink to="/admin/payment-reviews" className={adminNavLinkClass}><CreditCardIcon className="mr-1.5 h-4 w-4" />Payments</NavLink>
                   <NavLink to="/admin/team" className={adminNavLinkClass}>Team</NavLink>
                   <NavLink to="/admin/contact-settings" className={adminNavLinkClass}>Settings</NavLink>
                 </>
@@ -125,7 +126,7 @@ export const Navbar = () => {
                         to="/seller/add-project"
                         className="px-3 py-2 text-sm font-semibold rounded-lg bg-[#F5EFE6] text-[#8C6B23] border border-[#E8DBC5] hover:bg-[#E8DBC5] transition-colors whitespace-nowrap inline-flex items-center ml-1"
                       >
-                        + Upload Project
+                        <PlusIcon className="mr-1 h-4 w-4" /> Upload Project
                       </NavLink>
                     </>
                   ) : (

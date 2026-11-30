@@ -64,7 +64,7 @@ export const ProjectCard = ({ project }) => {
             </span>
             <div className="flex items-center gap-1 text-amber-700 font-medium text-xs">
 
-              <span>{project.rating?.toFixed(1) || '5.0'}</span>
+              <span>{Number(project.rating ?? 0).toFixed(1)}</span>
               <span className="text-slate-400 font-normal">({project.reviewsCount || 0})</span>
             </div>
           </div>

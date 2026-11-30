@@ -55,6 +55,24 @@ export const projectService = {
     }
   },
 
+  async getProjectReviews(projectId) {
+    try {
+      const response = await api.get(`/projects/${projectId}/reviews`);
+      return response.data;
+    } catch (err) {
+      throw err.response?.data?.message || 'Failed to load project reviews.';
+    }
+  },
+
+  async createProjectReview(projectId, review) {
+    try {
+      const response = await api.post(`/projects/${projectId}/reviews`, review);
+      return response.data;
+    } catch (err) {
+      throw err.response?.data?.message || 'Failed to submit review.';
+    }
+  },
+
   // Seller creates new listing
   async createProject(projectData) {
     try {

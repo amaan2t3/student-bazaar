@@ -224,6 +224,11 @@ export const ProjectModeration = () => {
                     Edit Project
                   </Button>
                 </Link>
+                {proj.status === 'approved' && proj.slug && (
+                  <Link to={`/project/${proj.slug}`} target="_blank" rel="noreferrer" className="w-full sm:w-auto">
+                    <Button size="sm" variant="ghost" className="w-full text-xs">View Live Project ↗</Button>
+                  </Link>
+                )}
                 <Button
                   size="sm"
                   variant="danger"
