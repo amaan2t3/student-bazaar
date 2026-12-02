@@ -38,6 +38,7 @@ import CustomProjectPolicy from '../pages/public/CustomProjectPolicy';
 import AcademicIntegrityPolicy from '../pages/public/AcademicIntegrityPolicy';
 import ResumeTemplates from '../pages/public/ResumeTemplates';
 import UploadHub from '../pages/seller/UploadHub';
+import ResumeTemplatesManagement from '../pages/admin/ResumeTemplatesManagement';
 
 const HideMarketplaceForAdmin = ({ children }) => {
   const { role, loading } = useAuth();
@@ -108,6 +109,7 @@ export const AppRoutes = () => {
         <Route path="/admin/team" element={<RequireRole roles={['admin']}><TeamManagement /></RequireRole>} />
         <Route path="/admin/contact-settings" element={<RequireRole roles={['admin']}><ContactSettings /></RequireRole>} />
         <Route path="/admin/notes" element={<RequireRole roles={['admin']}><NotesManagement /></RequireRole>} />
+        <Route path="/admin/resume-templates" element={<RequireRole roles={['admin']}><ResumeTemplatesManagement /></RequireRole>} />
         <Route path="/admin/payment-reviews" element={<RequireRole roles={['admin']}><PaymentReview /></RequireRole>} />
         <Route path="/admin/payments" element={<RequireRole roles={['admin']}><PaymentReview /></RequireRole>} />
 

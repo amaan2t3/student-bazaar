@@ -13,6 +13,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import teamRoutes from './routes/teamRoutes.js';
 import noteRoutes from './routes/noteRoutes.js';
+import resumeTemplateRoutes from './routes/resumeTemplateRoutes.js';
 import { isSupabaseConfigured, isSupabaseAdminConfigured, supabaseAdmin } from './config/supabase.js';
 
 dotenv.config();
@@ -143,6 +144,7 @@ app.get(['/', '/api/v1'], (req, res) => {
       contact: '/api/v1/contact',
       team: '/api/v1/team',
       notes: '/api/v1/notes',
+      resumeTemplates: '/api/v1/resume-templates',
       admin: '/api/v1/admin',
     },
   });
@@ -174,6 +176,7 @@ app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/contact', contactRoutes);
 app.use('/api/v1/team', teamRoutes);
 app.use('/api/v1/notes', noteRoutes);
+app.use('/api/v1/resume-templates', resumeTemplateRoutes);
 
 // 404 handler (Express 5 compatible)
 app.use((req, res) => {

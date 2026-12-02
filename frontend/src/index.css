@@ -74,3 +74,22 @@
     @apply mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  .resume-print-sheet,
+  .resume-print-sheet * {
+    visibility: visible !important;
+  }
+
+  .resume-print-sheet {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    min-height: 100vh !important;
+    box-shadow: none !important;
+  }
+}

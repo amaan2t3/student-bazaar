@@ -74,6 +74,13 @@ const adminSections = [
     tone: 'text-indigo-700 bg-indigo-50'
   },
   {
+    title: 'CV & Document Templates',
+    description: 'Upload and publish ready-made CV designs that students can edit and download.',
+    to: '/admin/resume-templates',
+    icon: FileTextIcon,
+    tone: 'text-fuchsia-700 bg-fuchsia-50'
+  },
+  {
     title: 'Payment Proof Reviews',
     description: 'Review EasyPaisa, JazzCash, and 1Bill screenshots before releasing project downloads.',
     to: '/admin/payment-reviews',
