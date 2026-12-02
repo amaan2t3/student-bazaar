@@ -23,16 +23,16 @@ export const AcademicFilterBar = ({
   const hasActiveFilters = Boolean(selectedDegree || selectedSemester || selectedSubject || selectedDifficulty || (maxPrice && maxPrice !== '8000'));
 
   return (
-    <div className="bg-white rounded-lg border border-slate-200/90 p-4 shadow-subtle space-y-4">
+    <div className="marketplace-panel rounded-xl p-5 shadow-subtle space-y-5">
       <div className="flex items-center justify-between pb-3 border-b border-slate-100">
         <div className="flex items-center gap-2">
 
-          <h3 className="font-semibold text-slate-900 text-xs tracking-tight uppercase font-mono">Curricular Filters</h3>
+          <h3 className="text-lg font-semibold tracking-tight text-navy">Find a project</h3>
         </div>
         {hasActiveFilters && (
           <button
             onClick={onReset}
-            className="text-xs text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors font-medium"
+            className="text-xs font-semibold text-gold-dark hover:text-navy flex items-center gap-1 transition-colors"
           >
 
             <span>Reset Filters</span>
@@ -52,7 +52,7 @@ export const AcademicFilterBar = ({
               setSelectedDegree(e.target.value);
               setSelectedSubject(''); // reset subject when degree changes
             }}
-            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-slate-400 focus:bg-white"
+            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-gold focus:bg-white"
           >
             <option value="">All Degrees (BSCS, BSIT...)</option>
             {DEGREES.map((deg) => (
@@ -74,7 +74,7 @@ export const AcademicFilterBar = ({
               setSelectedSemester(e.target.value);
               setSelectedSubject('');
             }}
-            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-slate-400 focus:bg-white"
+            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-gold focus:bg-white"
           >
             <option value="">All Semesters (1 to 8)</option>
             {SEMESTERS.map((sem) => (
@@ -94,7 +94,7 @@ export const AcademicFilterBar = ({
             value={selectedSubject}
             onChange={(e) => setSelectedSubject(e.target.value)}
             disabled={!selectedDegree || !selectedSemester}
-            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-slate-400 focus:bg-white disabled:opacity-40 disabled:cursor-not-allowed"
+            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-gold focus:bg-white disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <option value="">
               {!selectedDegree || !selectedSemester
@@ -117,7 +117,7 @@ export const AcademicFilterBar = ({
           <select
             value={selectedDifficulty}
             onChange={(e) => setSelectedDifficulty(e.target.value)}
-            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-slate-400 focus:bg-white"
+            className="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-gold focus:bg-white"
           >
             <option value="">All Scopes</option>
             <option value="Beginner">Beginner (Sem 1-2)</option>
@@ -128,7 +128,7 @@ export const AcademicFilterBar = ({
       </div>
 
       {/* Max Price Slider in PKR */}
-      <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 bg-slate-50 p-2.5 rounded-md border border-slate-200/60">
+      <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200/60">
         <div className="flex items-center gap-2">
           <span className="text-[11px] text-slate-500">Max Budget Ceiling:</span>
           <span className="font-bold text-slate-900 font-mono text-xs">

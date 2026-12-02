@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -5,8 +7,13 @@
 @layer base {
   body {
     @apply text-slate-700 font-sans antialiased bg-[#F8FAFC];
+    font-family: 'Poppins', Inter, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', 'Poppins', Inter, system-ui, sans-serif;
   }
 
   ::selection {
@@ -48,4 +55,22 @@
 
 .animate-ticker:hover {
   animation-play-state: paused;
+}
+
+@layer components {
+  .marketplace-panel {
+    @apply rounded-xl border border-slate-200 bg-white shadow-subtle;
+  }
+
+  .marketplace-page {
+    @apply mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8;
+  }
+
+  .marketplace-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.12em] text-gold-dark;
+  }
+
+  .marketplace-page-title {
+    @apply mt-2 text-3xl font-bold tracking-tight text-navy sm:text-4xl;
+  }
 }

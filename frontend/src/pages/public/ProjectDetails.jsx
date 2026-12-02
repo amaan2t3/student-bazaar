@@ -125,7 +125,7 @@ export const ProjectDetails = () => {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="marketplace-page space-y-8">
 
       {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-2 text-xs text-slate-500">
@@ -213,7 +213,7 @@ export const ProjectDetails = () => {
           </div>
 
           {/* Tabbed Content Navigation */}
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+          <div className="marketplace-panel rounded-xl overflow-hidden shadow-sm">
             <div className="flex border-b border-slate-200 overflow-x-auto text-xs sm:text-sm font-medium">
               <button
                 onClick={() => setActiveTab('overview')}
@@ -401,7 +401,7 @@ export const ProjectDetails = () => {
         <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-20">
 
           {/* Purchase Card */}
-          <div className="bg-white rounded-lg border border-slate-200/90 p-5 shadow-subtle space-y-4">
+          <div className="marketplace-panel rounded-xl p-5 shadow-subtle space-y-4">
             <div>
               <span className="text-[10px] text-slate-400 block font-mono uppercase tracking-wider">Fixed Price (PKR)</span>
               <div className="flex items-baseline gap-2 mt-0.5">
@@ -473,7 +473,7 @@ export const ProjectDetails = () => {
           </div>
 
           {/* Seller Profile Card */}
-          <div className="bg-white rounded-lg border border-slate-200/90 p-4 shadow-subtle space-y-3">
+          <div className="marketplace-panel rounded-xl p-4 shadow-subtle space-y-3">
             <h4 className="text-[10px] font-mono uppercase tracking-wider text-slate-400 font-semibold">
               Verified Student Creator
             </h4>

@@ -14,13 +14,13 @@ export const Button = ({
   type = 'button',
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.99]';
+  const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none active:scale-[0.99]';
 
   const variants = {
-    primary: 'bg-slate-900 hover:bg-slate-800 text-white font-medium border border-slate-900 shadow-sm focus:ring-slate-900 active:bg-slate-950',
-    accent: 'bg-[#C89D42] hover:bg-[#B58B35] text-slate-950 font-semibold border border-[#B58B35]/40 shadow-sm focus:ring-[#C89D42]',
+    primary: 'bg-gold hover:bg-gold-dark text-white border border-gold shadow-sm focus:ring-gold active:bg-gold-dark',
+    accent: 'bg-gold hover:bg-gold-dark text-white border border-gold shadow-sm focus:ring-gold',
     secondary: 'bg-slate-100 hover:bg-slate-200 text-slate-800 font-medium border border-slate-200 focus:ring-slate-400',
-    outline: 'border border-slate-300 text-slate-700 bg-white hover:bg-slate-50 hover:border-slate-400 font-medium shadow-xs focus:ring-slate-400',
+    outline: 'border border-slate-300 text-slate-700 bg-white hover:bg-gold-soft hover:border-gold font-medium shadow-xs focus:ring-gold',
     ghost: 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 font-medium focus:ring-slate-300',
     danger: 'bg-red-600 hover:bg-red-700 text-white font-medium shadow-xs focus:ring-red-500'
   };

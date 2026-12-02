@@ -36,6 +36,8 @@ import RefundPolicy from '../pages/public/RefundPolicy';
 import PaymentPolicy from '../pages/public/PaymentPolicy';
 import CustomProjectPolicy from '../pages/public/CustomProjectPolicy';
 import AcademicIntegrityPolicy from '../pages/public/AcademicIntegrityPolicy';
+import ResumeTemplates from '../pages/public/ResumeTemplates';
+import UploadHub from '../pages/seller/UploadHub';
 
 const HideMarketplaceForAdmin = ({ children }) => {
   const { role, loading } = useAuth();
@@ -69,6 +71,7 @@ export const AppRoutes = () => {
         <Route path="/academic-integrity" element={<HideMarketplaceForAdmin><AcademicIntegrityPolicy /></HideMarketplaceForAdmin>} />
         <Route path="/contact" element={<HideMarketplaceForAdmin><Contact /></HideMarketplaceForAdmin>} />
         <Route path="/notes" element={<HideMarketplaceForAdmin><SubjectNotes /></HideMarketplaceForAdmin>} />
+        <Route path="/resume-templates" element={<HideMarketplaceForAdmin><ResumeTemplates /></HideMarketplaceForAdmin>} />
         <Route path="/team" element={<HideMarketplaceForAdmin><OurTeam /></HideMarketplaceForAdmin>} />
         <Route path="/our-team" element={<HideMarketplaceForAdmin><OurTeam /></HideMarketplaceForAdmin>} />
         <Route path="/about-us" element={<HideMarketplaceForAdmin><SiteInformation path="/about-us" /></HideMarketplaceForAdmin>} />
@@ -86,6 +89,7 @@ export const AppRoutes = () => {
         
         {/* Phase 6 Seller Application & Admin Review */}
         <Route path="/become-seller" element={<RequireRole roles={['buyer', 'seller']}><BecomeSeller /></RequireRole>} />
+        <Route path="/upload" element={<RequireRole roles={['buyer', 'seller']}><UploadHub /></RequireRole>} />
         <Route path="/admin/dashboard" element={<RequireRole roles={['admin']}><AdminDashboard /></RequireRole>} />
         <Route path="/admin/custom-requests" element={<RequireRole roles={['admin']}><CustomRequestModeration /></RequireRole>} />
         <Route path="/admin/seller-applications" element={<RequireRole roles={['admin']}><SellerApplicationsReview /></RequireRole>} />

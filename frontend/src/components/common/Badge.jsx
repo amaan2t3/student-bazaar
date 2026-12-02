@@ -6,12 +6,12 @@ export const Badge = ({
   size = 'md',
   className = ''
 }) => {
-  const base = 'inline-flex items-center font-medium rounded-md tracking-tight';
+  const base = 'inline-flex items-center font-medium rounded-full tracking-tight';
 
   const variants = {
     default: 'bg-slate-100 text-slate-700 border border-slate-200/80',
-    primary: 'bg-slate-900 text-white',
-    accent: 'bg-[#F5EFE6] text-[#8C6B23] border border-[#E8DBC5]',
+    primary: 'bg-navy text-white',
+    accent: 'bg-gold-soft text-gold-dark border border-gold-border',
     success: 'bg-emerald-50 text-emerald-800 border border-emerald-200',
     warning: 'bg-amber-50 text-amber-800 border border-amber-200',
     danger: 'bg-rose-50 text-rose-700 border border-rose-200',

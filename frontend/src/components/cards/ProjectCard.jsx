@@ -10,14 +10,14 @@ export const ProjectCard = ({ project }) => {
   const inCart = isInCart(project.id);
 
   return (
-    <article className="group bg-white rounded-lg border border-slate-200/90 overflow-hidden shadow-subtle hover:shadow-card-hover hover:border-slate-300 transition-all duration-200 flex flex-col h-full">
+    <article className="group bg-white rounded-xl border border-slate-200/90 overflow-hidden shadow-subtle hover:shadow-card-hover hover:border-gold/50 transition-all duration-200 flex flex-col h-full">
       {/* Thumbnail area with restrained metadata */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 border-b border-slate-100">
         {project.screenshots?.[0] ? (
           <img
             src={project.screenshots[0]}
             alt={project.title}
-            className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ease-out"
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
             loading="lazy"
           />
         ) : (
@@ -28,10 +28,10 @@ export const ProjectCard = ({ project }) => {
 
         {/* Floating Academic Badge */}
         <div className="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-          <span className="bg-slate-900/90 text-white text-[11px] font-semibold px-2 py-0.5 rounded shadow-xs tracking-tight">
+            <span className="bg-navy/95 text-white text-[11px] font-semibold px-2.5 py-1 rounded-full shadow-xs tracking-tight">
             {project.degree} &bull; Sem {project.semester}
           </span>
-          <span className="bg-white/95 text-slate-700 border border-slate-200/80 text-[10px] font-medium px-1.5 py-0.5 rounded shadow-xs">
+            <span className="bg-white/95 text-slate-700 border border-slate-200/80 text-[10px] font-medium px-2 py-1 rounded-full shadow-xs">
             {project.difficulty}
           </span>
         </div>
@@ -59,7 +59,7 @@ export const ProjectCard = ({ project }) => {
         <div className="space-y-2">
           {/* Subject & Review Rating */}
           <div className="flex items-center justify-between text-xs">
-            <span className="font-medium text-slate-600 bg-slate-100/90 px-2 py-0.5 rounded text-[11px] truncate max-w-[180px]">
+              <span className="font-medium text-gold-dark bg-gold-soft px-2.5 py-1 rounded-full text-[11px] truncate max-w-[180px]">
               {project.subject}
             </span>
             <div className="flex items-center gap-1 text-amber-700 font-medium text-xs">
@@ -71,7 +71,7 @@ export const ProjectCard = ({ project }) => {
 
           {/* Project Title */}
           <Link to={`/project/${project.slug}`} className="block group/title">
-            <h3 className="font-semibold text-slate-900 text-sm leading-snug line-clamp-2 group-hover/title:text-slate-700 transition-colors">
+            <h3 className="font-semibold text-navy text-base leading-snug line-clamp-2 group-hover/title:text-gold-dark transition-colors">
               {project.title}
             </h3>
           </Link>
@@ -112,8 +112,8 @@ export const ProjectCard = ({ project }) => {
         {/* Card Footer: Price & Actions */}
         <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
           <div>
-            <span className="text-[10px] text-slate-400 block font-medium uppercase tracking-wider">Fixed Price</span>
-            <span className="text-sm font-bold text-slate-900 tracking-tight">
+            <span className="text-[10px] text-slate-400 block font-medium uppercase tracking-wider">Project price</span>
+            <span className="text-base font-bold text-navy tracking-tight">
               Rs. {project.pricePKR?.toLocaleString()}
             </span>
           </div>
@@ -134,7 +134,7 @@ export const ProjectCard = ({ project }) => {
 
             <Link
               to={`/project/${project.slug}`}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-medium transition-colors shadow-xs"
+              className="inline-flex items-center gap-1 px-3 py-2 bg-gold hover:bg-gold-dark text-white rounded-lg text-xs font-semibold transition-colors shadow-xs"
             >
               <span>Details</span>
 

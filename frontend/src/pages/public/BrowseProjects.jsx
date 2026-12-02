@@ -94,15 +94,15 @@ export const BrowseProjects = () => {
   }, [projects, degree, semester, subject, difficulty, searchQuery, maxPrice, sortBy]);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="marketplace-page space-y-8">
 
       {/* Top Header & Context */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
         <div>
-          <span className="text-xs font-mono uppercase tracking-wider text-[#C89D42] font-semibold">
+          <span className="marketplace-eyebrow">
             Catalog Explorer
           </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
+          <h1 className="marketplace-page-title">
             Browse Ready-Made Computing Projects
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 mt-1">
@@ -163,7 +163,7 @@ export const BrowseProjects = () => {
           </Button>
         </div>
       ) : filteredProjects.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
             <ProjectCard key={project.id} project={project} />
           ))}

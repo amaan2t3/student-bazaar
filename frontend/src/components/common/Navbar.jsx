@@ -37,17 +37,17 @@ export const Navbar = () => {
   };
 
   const navLinkClass = ({ isActive }) =>
-    `px-2.5 xl:px-3 py-2 text-sm font-medium transition-colors rounded-lg whitespace-nowrap inline-flex items-center ${
+      `px-2.5 xl:px-3 py-2 text-sm font-medium transition-colors rounded-full whitespace-nowrap inline-flex items-center ${
       isActive
-        ? 'text-slate-900 bg-slate-100 font-semibold'
-        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+        ? 'text-navy bg-gold-soft font-semibold'
+        : 'text-slate-600 hover:text-navy hover:bg-slate-50'
     }`;
 
   const adminNavLinkClass = ({ isActive }) =>
-    `px-2.5 xl:px-3 py-2 text-sm font-medium transition-colors rounded-lg whitespace-nowrap inline-flex items-center ${
+      `px-2.5 xl:px-3 py-2 text-sm font-medium transition-colors rounded-full whitespace-nowrap inline-flex items-center ${
       isActive
-        ? 'text-slate-900 bg-slate-100 font-semibold'
-        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+        ? 'text-navy bg-gold-soft font-semibold'
+        : 'text-slate-600 hover:text-navy hover:bg-slate-50'
     }`;
 
   return (
@@ -92,7 +92,7 @@ export const Navbar = () => {
 
       {/* ── 2. Main Standard-Height Navigation Bar ── */}
       <div className="w-full mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+        <div className="flex items-center justify-between h-[76px] gap-4">
 
           {/* Left: Brand Logo & Desktop Nav Links */}
           <div className="flex items-center gap-6 xl:gap-8 min-w-0">
@@ -103,7 +103,7 @@ export const Navbar = () => {
               <img
                 src={logo}
                 alt="StudentBazaar Logo"
-                className="h-11 w-11 object-contain rounded-lg border border-slate-200 shadow-xs group-hover:scale-105 transition-transform"
+                className="h-11 w-11 object-contain rounded-xl border border-slate-200 shadow-xs group-hover:scale-105 transition-transform"
               />
               <div className="flex flex-col">
                 <span className="text-xl font-extrabold text-slate-900 tracking-tight leading-tight">
@@ -131,18 +131,19 @@ export const Navbar = () => {
                 </>
               ) : (
                 <>
-                  <NavLink to="/browse" className={navLinkClass}>Browse Projects</NavLink>
+                  <NavLink to="/browse" className={navLinkClass}>Project</NavLink>
                   <NavLink to="/notes" className={navLinkClass}>Subject Notes</NavLink>
-                  <NavLink to="/custom-request" className={navLinkClass}>Custom Request</NavLink>
+                  <NavLink to="/resume-templates" className={navLinkClass}>CV Templates</NavLink>
+                  <NavLink to="/custom-request" className={navLinkClass}>Project Request</NavLink>
 
                   {role === 'seller' ? (
                     <>
                       <NavLink to="/seller/my-projects" className={navLinkClass}>My Projects</NavLink>
                       <NavLink
-                        to="/seller/add-project"
+                        to="/upload"
                         className="px-3 py-2 text-sm font-semibold rounded-lg bg-[#F5EFE6] text-[#8C6B23] border border-[#E8DBC5] hover:bg-[#E8DBC5] transition-colors whitespace-nowrap inline-flex items-center ml-1"
                       >
-                        <PlusIcon className="mr-1 h-4 w-4" /> Upload Project
+                        <PlusIcon className="mr-1 h-4 w-4" /> Upload
                       </NavLink>
                     </>
                   ) : (
@@ -151,10 +152,10 @@ export const Navbar = () => {
                         <NavLink to="/my-downloads" className={navLinkClass}>My Downloads</NavLink>
                       )}
                       <NavLink
-                        to="/become-seller"
+                        to="/upload"
                         className="px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors whitespace-nowrap inline-flex items-center"
                       >
-                        Become a Seller
+                        Upload
                       </NavLink>
                     </>
                   )}
@@ -175,7 +176,7 @@ export const Navbar = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search projects..."
-                  className="w-full pl-8 pr-6 py-1.5 text-xs xl:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-slate-400 rounded-lg placeholder:text-slate-400 focus:outline-none transition-all"
+                  className="w-full pl-8 pr-6 py-2 text-xs xl:text-sm bg-slate-50 hover:bg-slate-100/70 focus:bg-white border border-slate-200 focus:border-gold rounded-full placeholder:text-slate-400 focus:outline-none transition-all"
                 />
 
                 <div className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
@@ -191,13 +192,13 @@ export const Navbar = () => {
             {role !== 'admin' && (
               <Link
                 to="/cart"
-                className="relative p-2.5 rounded-lg border border-slate-200/90 hover:bg-slate-50 text-slate-700 hover:text-slate-900 transition-colors shrink-0"
+                className="relative p-2.5 rounded-full border border-slate-200/90 hover:bg-gold-soft text-slate-700 hover:text-navy transition-colors shrink-0"
                 title="Cart &amp; Orders"
                 aria-label="View shopping cart"
               >
                 <CartIcon className="h-5 w-5" />
                 {cartCount > 0 && (
-                  <span className="absolute -top-1.5 -right-1.5 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center bg-slate-900 text-white shadow-xs">
+                    <span className="absolute -top-1.5 -right-1.5 text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center bg-gold text-white shadow-xs">
                     {cartCount}
                   </span>
                 )}
@@ -329,20 +330,21 @@ export const Navbar = () => {
                     { to: '/admin/contact-settings', label: 'Contact Settings' }
                   ]
                 : [
-                    { to: '/browse', label: 'Browse Projects' },
+                    { to: '/browse', label: 'Project' },
                     { to: '/notes', label: 'Subject Notes' },
-                    { to: '/custom-request', label: 'Custom Project Request' },
+                    { to: '/resume-templates', label: 'Resume & CV Templates' },
+                    { to: '/custom-request', label: 'Project Request' },
                     { to: '/how-it-works', label: 'How It Works' },
                     { to: '/academic-integrity', label: 'Academic Integrity' },
                     { to: '/team', label: 'Our Team' },
                     { to: '/contact', label: 'Contact Us' },
                     ...(role === 'seller' ? [
                       { to: '/seller/my-projects', label: 'My Projects' },
-                      { to: '/seller/add-project', label: 'Upload Project' }
+                      { to: '/upload', label: 'Upload' }
                     ] : []),
                     ...(role === 'buyer' ? [
                       { to: '/my-downloads', label: 'My Downloads' },
-                      { to: '/become-seller', label: 'Become a Seller' }
+                      { to: '/upload', label: 'Upload' }
                     ] : [])
                   ]
               ).map(({ to, label,}) => (

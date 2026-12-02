@@ -43,7 +43,7 @@ export const Home = () => {
   const selectedDegreeMeta = DEGREES.find((d) => d.id === activeCurriculumTab) || DEGREES[0];
 
   return (
-    <div className="space-y-20 pb-20">
+    <div className="space-y-16 pb-20">
 
       {/* ── 1. ASYMMETRICAL EDITORIAL HERO SECTION ── */}
       <section className="border-b border-slate-200/90 bg-white">
@@ -140,15 +140,15 @@ export const Home = () => {
 
             {/* Right 5 Columns: Realistic "Package Dossier" Live Specimen */}
             <div className="lg:col-span-5">
-              <div className="bg-slate-900 rounded-lg text-slate-200 border border-slate-800 shadow-elevated overflow-hidden font-sans">
+              <div className="bg-white rounded-xl text-slate-700 border border-slate-200 shadow-elevated overflow-hidden">
 
                 {/* Dossier Header Bar */}
-                <div className="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs">
+                <div className="px-4 py-3 bg-navy border-b border-navy-mid flex items-center justify-between text-xs">
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                    <span className="font-mono text-slate-400 text-[11px]">SPECIMEN-DOSSIER #SB-402</span>
+                    <span className="font-semibold text-white/75 text-[11px]">FEATURED PACKAGE #SB-402</span>
                   </div>
-                  <span className="text-[10px] font-mono text-amber-300 bg-amber-950/80 border border-amber-800/80 px-2 py-0.5 rounded">
+                    <span className="text-[10px] font-semibold text-white bg-gold px-2.5 py-1 rounded-full">
                     VERIFIED &bull; READY
                   </span>
                 </div>
@@ -158,24 +158,24 @@ export const Home = () => {
                   <div>
                     <div className="flex items-center justify-between text-[11px] text-slate-400 mb-1">
                       <span>BSCS &bull; Semester 6 &bull; Web Engineering</span>
-                      <span className="text-slate-300 font-mono">Rs. 3,000 PKR</span>
+                      <span className="text-gold-dark font-semibold">Rs. 3,000 PKR</span>
                     </div>
-                    <h2 className="text-base font-semibold text-white tracking-tight">
+                    <h2 className="text-base font-semibold text-navy tracking-tight">
                       PlayArena: Sports Turf Booking &amp; Tournament System
                     </h2>
-                    <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-slate-500 mt-1 leading-relaxed">
                       Complete full-stack booking application with slot collision locking, JWT auth, and admin dashboard.
                     </p>
                   </div>
 
                   {/* Included Deliverable File Tree Breakdown */}
-                  <div className="bg-slate-950/80 rounded border border-slate-800 p-3 space-y-2 text-xs font-mono">
-                    <div className="text-[11px] text-slate-400 font-sans uppercase tracking-wider font-semibold">
+                  <div className="bg-slate-50 rounded-lg border border-slate-200 p-3 space-y-2 text-xs">
+                    <div className="text-[11px] text-slate-500 font-sans uppercase tracking-wider font-semibold">
                       Deliverables Manifest
                     </div>
 
                     <div className="space-y-1.5 text-[11px]">
-                      <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center justify-between text-slate-600">
                         <span className="flex items-center gap-2">
 
                           <span>/src (React 18 + Node Express)</span>
@@ -183,7 +183,7 @@ export const Home = () => {
                         <span className="text-emerald-400 text-[10px]">Zero Errors</span>
                       </div>
 
-                      <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center justify-between text-slate-600">
                         <span className="flex items-center gap-2">
 
                           <span>/schema.sql (PostgreSQL 3NF DDL)</span>
@@ -191,7 +191,7 @@ export const Home = () => {
                         <span className="text-slate-400 text-[10px]">Sample Seeds</span>
                       </div>
 
-                      <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center justify-between text-slate-600">
                         <span className="flex items-center gap-2">
 
                           <span>IEEE-SRS-Documentation.docx</span>
@@ -199,7 +199,7 @@ export const Home = () => {
                         <span className="text-slate-400 text-[10px]">42 Pages</span>
                       </div>
 
-                      <div className="flex items-center justify-between text-slate-300">
+                      <div className="flex items-center justify-between text-slate-600">
                         <span className="flex items-center gap-2">
 
                           <span>Viva-Presentation-Deck.pptx</span>
@@ -230,13 +230,13 @@ export const Home = () => {
                   </div>
 
                   {/* CTA row inside specimen */}
-                  <div className="pt-2 border-t border-slate-800 flex items-center justify-between">
-                    <span className="text-xs text-slate-400">
+                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
+                    <span className="text-xs text-slate-500">
                       Standard Package Delivery
                     </span>
                     <Link
                       to="/browse"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-amber-300 hover:text-amber-200 transition-colors"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-gold-dark hover:text-navy transition-colors"
                     >
                       <span>Explore verified library</span>
 
@@ -258,10 +258,10 @@ export const Home = () => {
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-slate-200">
             <div>
-              <span className="text-xs font-mono uppercase tracking-wider text-[#C89D42] font-semibold">
+              <span className="marketplace-eyebrow">
                 Degree Pathways
               </span>
-              <h2 className="text-2xl font-bold text-slate-900 tracking-tight mt-1">
+              <h2 className="text-2xl font-bold text-navy tracking-tight mt-1">
                 Browse by Academic Curriculum
               </h2>
             </div>
@@ -292,7 +292,7 @@ export const Home = () => {
           </div>
 
           {/* Curriculum Focus Details Table */}
-          <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-subtle grid grid-cols-1 md:grid-cols-12 gap-6">
+          <div className="marketplace-panel rounded-xl p-6 shadow-subtle grid grid-cols-1 md:grid-cols-12 gap-6">
             <div className="md:col-span-4 space-y-3 pr-0 md:pr-4 md:border-r border-slate-200">
               <span className="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Selected Curriculum</span>
               <h3 className="text-xl font-bold text-slate-900">{selectedDegreeMeta.name}</h3>
