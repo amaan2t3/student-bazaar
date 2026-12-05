@@ -60,7 +60,7 @@ export const TemplatePreviewModal = ({ template, onClose, onUse }) => {
           {isPdf && template.file_url && <div className="overflow-hidden rounded-xl bg-white"><iframe title={`${template.title} PDF`} src={`${template.file_url}#view=FitH`} className="h-[72vh] min-h-[520px] w-full" /></div>}
           {!isImage && !isPdf && <div className="mx-auto max-w-xl rounded-xl bg-white p-12 text-center"><p className="text-sm text-slate-600">This DOC/DOCX template can be downloaded and edited in Microsoft Word or another compatible editor.</p></div>}
         </div>
-        <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 px-5 py-4"><a href={template.file_url} download target="_blank" rel="noreferrer" className="inline-flex items-center rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-navy hover:bg-slate-50">Download original</a><button type="button" onClick={() => { onUse(template.id); onClose(); }} className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Edit in CV builder</button></div>
+        <div className="flex flex-wrap justify-end gap-2 border-t border-slate-200 px-5 py-4"><a href={template.file_url} download target="_blank" rel="noreferrer" className="inline-flex items-center rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-navy hover:bg-slate-50">Download original</a><button type="button" onClick={() => { onUse(template.id); }} className="rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800">Edit CV</button></div>
       </div>
     </div>
   );

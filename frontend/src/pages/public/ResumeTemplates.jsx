@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 
 import Button from '../../components/common/Button';
 import resumeTemplateService from '../../services/resumeTemplateService';
@@ -44,6 +44,11 @@ export const ResumeTemplates = () => {
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [pricingFilter, setPricingFilter] = useState('All');
   const [previewTemplate, setPreviewTemplate] = useState(null);
+  const editorRef = useRef(null);
+  const [customAccent, setCustomAccent] = useState('');
+  const [fontScale, setFontScale] = useState(1);
+  const [canvasZoom, setCanvasZoom] = useState(1);
+  const [activeField, setActiveField] = useState('name');
   const selectedTemplate = templates.find((item) => item.id === template) || templates[0];
   const style = selectedTemplate ? {
     name: selectedTemplate.title,
@@ -57,6 +62,14 @@ export const ResumeTemplates = () => {
     pricingType: selectedTemplate.pricing_type,
     featured: selectedTemplate.is_featured
   } : null;
+  const accent = customAccent || style?.accent || '#0F172A';
+
+  useEffect(() => {
+    setCustomAccent('');
+    setFontScale(1);
+    setCanvasZoom(1);
+    setActiveField('name');
+  }, [selectedTemplate?.id]);
 
   const categories = useMemo(() => ['All', ...new Set(templates.map((item) => item.category).filter(Boolean))], [templates]);
   const visibleTemplates = useMemo(() => templates.filter((item) => {
@@ -84,6 +97,19 @@ export const ResumeTemplates = () => {
 
   const updateField = (field, value) => setResume((current) => ({ ...current, [field]: value }));
 
+  const editable = (field) => ({
+    contentEditable: true,
+    suppressContentEditableWarning: true,
+    onFocus: () => setActiveField(field),
+    onBlur: (event) => updateField(field, event.currentTarget.textContent || '')
+  });
+
+  const startEditing = (id) => {
+    setTemplate(id);
+    setPreviewTemplate(null);
+    window.setTimeout(() => editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  };
+
   const downloadJpeg = () => {
     if (!style) return;
     const canvas = document.createElement('canvas');
@@ -93,10 +119,10 @@ export const ResumeTemplates = () => {
     const padding = 100;
     context.fillStyle = '#ffffff';
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = style.accent;
+    context.fillStyle = accent;
     context.fillRect(0, 0, canvas.width, style.layout === 'sidebar' ? canvas.height : 22);
     if (style.layout === 'sidebar') {
-      context.fillStyle = style.accent;
+      context.fillStyle = accent;
       context.fillRect(0, 0, 390, canvas.height);
       context.fillStyle = '#ffffff';
       context.font = '700 54px Arial';
@@ -111,13 +137,13 @@ export const ResumeTemplates = () => {
       context.fillText('Profile', 470, 150);
       context.font = '400 24px Arial';
       let mainY = drawWrappedText(context, resume.summary, 470, 200, 800, 36, 6);
-      context.fillStyle = style.accent;
+      context.fillStyle = accent;
       context.font = '700 28px Arial';
       context.fillText('Experience', 470, mainY + 55);
       context.fillStyle = '#1e293b';
       context.font = '400 24px Arial';
       mainY = drawWrappedText(context, resume.experience, 470, mainY + 105, 800, 36, 12);
-      context.fillStyle = style.accent;
+      context.fillStyle = accent;
       context.font = '700 28px Arial';
       context.fillText('Education', 470, mainY + 55);
       context.fillStyle = '#1e293b';
@@ -135,7 +161,7 @@ export const ResumeTemplates = () => {
       context.fillText(`${resume.email} · ${resume.phone} · ${resume.location}`, padding, 245);
       let y = 350;
       ['Profile', 'Skills', 'Education', 'Experience'].forEach((section) => {
-        context.fillStyle = style.accent;
+        context.fillStyle = accent;
         context.font = '700 25px Arial';
         context.fillText(section, padding, y);
         context.fillStyle = '#1e293b';
@@ -175,7 +201,7 @@ export const ResumeTemplates = () => {
       {!loadingTemplates && !style && <div className="marketplace-panel p-10 text-center"><h2 className="text-lg font-semibold text-navy">Templates are coming soon</h2><p className="mt-2 text-sm text-slate-500">The admin team has not published a CV template yet.</p></div>}
 
       {style && <div className="grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-        <section className="marketplace-panel p-5 sm:p-6">
+        <section ref={editorRef} id="cv-editor" className="marketplace-panel scroll-mt-24 p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <h2 className="text-lg font-semibold text-navy">Edit your template</h2>
@@ -208,11 +234,16 @@ export const ResumeTemplates = () => {
                 <span className="mt-1 block text-[10px] leading-4 text-slate-500">{item.description || 'Ready-made editable CV design'}</span>
                 <span className="mt-2 flex gap-1.5"><span className="rounded-full bg-slate-100 px-2 py-0.5 text-[9px] text-slate-600">{item.category}</span><span className={`rounded-full px-2 py-0.5 text-[9px] ${item.pricing_type === 'premium' ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'}`}>{item.pricing_type === 'premium' ? 'Premium' : 'Free'}</span></span>
               </button>
-              <button type="button" onClick={() => setPreviewTemplate(item)} className="mt-2 text-[11px] font-semibold text-navy-mid hover:text-navy">Preview uploaded file →</button>
+              <div className="mt-2 flex items-center gap-3"><button type="button" onClick={() => setPreviewTemplate(item)} className="text-[11px] font-semibold text-navy-mid hover:text-navy">Preview uploaded file</button><button type="button" onClick={() => startEditing(item.id)} className="text-[11px] font-semibold text-gold-dark hover:text-navy">Edit CV →</button></div>
               </div>
             ))}
           </div>
           {!visibleTemplates.length && <p className="mt-4 rounded-lg bg-slate-50 p-4 text-center text-xs text-slate-500">No templates match your filters.</p>}
+
+          <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+            <div><p className="text-xs font-semibold text-navy">Edit on the canvas</p><p className="mt-1 text-[11px] text-slate-500">Click any name, title, or section in the CV to type directly.</p></div>
+            <button type="button" onClick={() => { setCustomAccent(''); setFontScale(1); setCanvasZoom(1); }} className="shrink-0 text-[11px] font-semibold text-slate-500 hover:text-navy">Reset design</button>
+          </div>
 
           <div className="mt-5 space-y-3">
             {[
@@ -250,23 +281,24 @@ export const ResumeTemplates = () => {
               <Button size="sm" variant="outline" onClick={downloadJpeg}>Download JPEG</Button>
             </div>
           </div>
-          <article className={`resume-print-sheet resume-template-${style.layout} min-h-[680px] bg-white p-6 shadow-sm sm:p-10 ${style.layout === 'sidebar' ? 'grid grid-cols-[150px_minmax(0,1fr)] gap-6 sm:grid-cols-[190px_minmax(0,1fr)]' : ''}`} style={style.layout === 'sidebar' ? { borderLeft: `8px solid ${style.accent}` } : style.layout === 'minimal' ? { borderTop: `1px solid ${style.accent}` } : { borderTop: `5px solid ${style.accent}` }}>
-            {style.layout === 'sidebar' && <aside className="-ml-6 -my-6 bg-slate-900 px-4 py-8 text-white sm:-ml-10 sm:-my-10 sm:px-6 sm:py-10"><h1 className="break-words text-2xl font-bold sm:text-3xl">{resume.name}</h1><p className="mt-2 text-xs leading-5 text-white/70">{resume.role}</p><p className="mt-6 break-words text-[11px] leading-5 text-white/65">{resume.email}<br />{resume.phone}<br />{resume.location}</p><h3 className="mt-8 border-b border-white/20 pb-2 text-[10px] font-bold uppercase tracking-wider text-white/70">Skills</h3><div className="mt-3 space-y-2 text-[11px] text-white/80">{skills.map((skill) => <p key={skill}>{skill}</p>)}</div></aside>}
+          <div className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs"><span className="mr-auto font-semibold text-slate-600">Design controls</span><label className="flex items-center gap-1.5 text-slate-500">Accent <input type="color" value={accent} onChange={(event) => setCustomAccent(event.target.value)} className="h-6 w-7 cursor-pointer rounded border-0 p-0" /></label><label className="flex items-center gap-1.5 text-slate-500">Text size <select value={fontScale} onChange={(event) => setFontScale(Number(event.target.value))} className="rounded border border-slate-200 px-1.5 py-1"><option value="0.9">Small</option><option value="1">Normal</option><option value="1.12">Large</option></select></label><label className="flex items-center gap-1.5 text-slate-500">Canvas <select value={canvasZoom} onChange={(event) => setCanvasZoom(Number(event.target.value))} className="rounded border border-slate-200 px-1.5 py-1"><option value="0.85">85%</option><option value="1">100%</option><option value="1.15">115%</option></select></label></div>
+          <div className="overflow-auto rounded-xl bg-slate-200/70 p-3 sm:p-6"><article className={`resume-print-sheet resume-template-${style.layout} mx-auto min-h-[680px] origin-top bg-white p-6 shadow-sm transition-transform sm:p-10 ${style.layout === 'sidebar' ? 'grid grid-cols-[150px_minmax(0,1fr)] gap-6 sm:grid-cols-[190px_minmax(0,1fr)]' : ''}`} style={{ transform: `scale(${canvasZoom})`, marginBottom: `${(canvasZoom - 1) * 680}px`, fontSize: `${fontScale}em`, ...(style.layout === 'sidebar' ? { borderLeft: `8px solid ${accent}` } : style.layout === 'minimal' ? { borderTop: `1px solid ${accent}` } : { borderTop: `5px solid ${accent}` }) }}>
+            {style.layout === 'sidebar' && <aside className="-ml-6 -my-6 bg-slate-900 px-4 py-8 text-white sm:-ml-10 sm:-my-10 sm:px-6 sm:py-10"><h1 {...editable('name')} className={`break-words text-2xl font-bold outline-none sm:text-3xl ${activeField === 'name' ? 'ring-1 ring-gold/60' : ''}`}>{resume.name}</h1><p {...editable('role')} className={`mt-2 text-xs leading-5 text-white/70 outline-none ${activeField === 'role' ? 'ring-1 ring-gold/60' : ''}`}>{resume.role}</p><p className="mt-6 break-words text-[11px] leading-5 text-white/65">{resume.email}<br />{resume.phone}<br />{resume.location}</p><h3 className="mt-8 border-b border-white/20 pb-2 text-[10px] font-bold uppercase tracking-wider text-white/70">Skills</h3><div className="mt-3 space-y-2 text-[11px] text-white/80">{skills.map((skill) => <p key={skill}>{skill}</p>)}</div></aside>}
             <div className={style.layout === 'sidebar' ? '' : ''}>
-              {style.layout !== 'sidebar' && <div className={style.layout === 'creative' ? 'rounded-xl p-5 text-white' : style.layout === 'modern' ? 'rounded-xl bg-amber-50 p-5' : style.layout === 'minimal' ? 'border-b border-slate-200 pb-6' : ''} style={style.layout === 'creative' ? { backgroundColor: style.accent } : undefined}><h1 className={`text-3xl font-bold ${style.layout === 'creative' ? 'text-white' : 'text-navy'}`}>{resume.name}</h1><p className="mt-1 font-semibold" style={{ color: style.layout === 'creative' ? '#ffffff' : style.accent }}>{resume.role}</p><p className={`mt-3 text-xs leading-5 ${style.layout === 'creative' ? 'text-white/75' : 'text-slate-500'}`}>{resume.email} · {resume.phone} · {resume.location}</p></div>}
+              {style.layout !== 'sidebar' && <div className={style.layout === 'creative' ? 'rounded-xl p-5 text-white' : style.layout === 'modern' ? 'rounded-xl bg-amber-50 p-5' : style.layout === 'minimal' ? 'border-b border-slate-200 pb-6' : ''} style={style.layout === 'creative' ? { backgroundColor: accent } : undefined}><h1 {...editable('name')} className={`text-3xl font-bold outline-none ${style.layout === 'creative' ? 'text-white' : 'text-navy'} ${activeField === 'name' ? 'ring-1 ring-gold/60' : ''}`}>{resume.name}</h1><p {...editable('role')} className={`mt-1 font-semibold outline-none ${activeField === 'role' ? 'ring-1 ring-gold/60' : ''}`} style={{ color: style.layout === 'creative' ? '#ffffff' : accent }}>{resume.role}</p><p className={`mt-3 text-xs leading-5 ${style.layout === 'creative' ? 'text-white/75' : 'text-slate-500'}`}>{resume.email} · {resume.phone} · {resume.location}</p></div>}
               <div className={`${style.layout === 'sidebar' ? 'mt-0' : 'mt-8'} space-y-6 text-sm text-slate-600`}>
-                {style.layout === 'sidebar' && <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: style.accent }}>Profile</h3><p className="mt-3 leading-7">{resume.summary}</p></div>}
-                {style.layout !== 'sidebar' && <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: style.accent }}>Profile</h3><p className="mt-3 leading-7">{resume.summary}</p></div>}
-                {style.layout !== 'sidebar' && <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: style.accent }}>Skills</h3><div className="mt-3 flex flex-wrap gap-2">{skills.map((skill) => <span key={skill} className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700">{skill}</span>)}</div></div>}
-                <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: style.accent }}>Education</h3><p className="mt-3 whitespace-pre-line leading-7">{resume.education}</p></div>
-                <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: style.accent }}>Experience</h3><p className="mt-3 whitespace-pre-line leading-7">{resume.experience}</p></div>
+                {style.layout === 'sidebar' && <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: accent }}>Profile</h3><p {...editable('summary')} className={`mt-3 leading-7 outline-none ${activeField === 'summary' ? 'ring-1 ring-gold/60' : ''}`}>{resume.summary}</p></div>}
+                {style.layout !== 'sidebar' && <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: accent }}>Profile</h3><p {...editable('summary')} className={`mt-3 leading-7 outline-none ${activeField === 'summary' ? 'ring-1 ring-gold/60' : ''}`}>{resume.summary}</p></div>}
+                {style.layout !== 'sidebar' && <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: accent }}>Skills</h3><div className="mt-3 flex flex-wrap gap-2">{skills.map((skill) => <span key={skill} className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-700">{skill}</span>)}</div></div>}
+                <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: accent }}>Education</h3><p {...editable('education')} className={`mt-3 whitespace-pre-line leading-7 outline-none ${activeField === 'education' ? 'ring-1 ring-gold/60' : ''}`}>{resume.education}</p></div>
+                <div><h3 className="border-b border-slate-200 pb-2 text-xs font-bold uppercase tracking-wider" style={{ color: accent }}>Experience</h3><p {...editable('experience')} className={`mt-3 whitespace-pre-line leading-7 outline-none ${activeField === 'experience' ? 'ring-1 ring-gold/60' : ''}`}>{resume.experience}</p></div>
               </div>
             </div>
-          </article>
+          </article></div>
         </section>
       </div>}
 
-      {previewTemplate && <TemplatePreviewModal template={previewTemplate} onClose={() => setPreviewTemplate(null)} onUse={(id) => setTemplate(id)} />}
+      {previewTemplate && <TemplatePreviewModal template={previewTemplate} onClose={() => setPreviewTemplate(null)} onUse={startEditing} />}
     </div>
   );
 };
